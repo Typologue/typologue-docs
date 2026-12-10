@@ -52,7 +52,7 @@ flowchart LR
 
 ## 3. 规范化 UI 截图资产策略
 
-所有通过无头浏览器自动化访问的 UI 页面均按统一文件名自动输出至 [`docs/screenshots/`](../screenshots/)，新版本验证时直接原地覆盖同名文件，保证仓库内始终只保留当前版本的完整实机截图且避免历史二进制膨胀。
+所有通过无头浏览器自动化访问的 UI 页面均按统一文件名自动输出至 `content/screenshots/`，新版本验证时直接原地覆盖同名文件，保证仓库内始终只保留当前版本的完整实机截图且避免历史二进制膨胀。
 
 生成与刷新命令（通过 Chrome 158 与 ChromeDriver 无头采集 Web 30 张与 Flutter 17 张，共计 47 张实机截图；支持 `--candidate-dir` 或 `--web-tar` / `--flutter-tar` + `--pack-from-tar`）：
 
@@ -60,7 +60,7 @@ flowchart LR
 python3 app/scripts/capture_docs_screenshots.py \
   --web-tar app/artifacts/browser/web/release/Typologue-browser-web-linux-x64.tar \
   --flutter-tar app/artifacts/browser/flutter/release/Typologue-browser-flutter-linux-x64.tar \
-  --out docs/screenshots
+  --out docs/content/screenshots
 ```
 
 如需单独刷新单一前端，可附加 `--frontend web` 或 `--frontend flutter`。

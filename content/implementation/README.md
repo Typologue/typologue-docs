@@ -52,7 +52,7 @@ flowchart LR
 
 ## 3. Canonical UI Screenshot Asset Policy
 
-All UI screens visited via headless browser automation are written automatically under canonical filenames into [`docs/screenshots/`](../screenshots/). During verification of a new release, existing files are overwritten in place so the repository always keeps a complete set of real screenshots for the current version while avoiding historical binary bloat.
+All UI screens visited via headless browser automation are written automatically under canonical filenames into `content/screenshots/`. During verification of a new release, existing files are overwritten in place so the repository always keeps a complete set of real screenshots for the current version while avoiding historical binary bloat.
 
 Generation and refresh command (uses headless Chrome 158 and ChromeDriver to capture 30 Web screenshots and 17 Flutter screenshots—47 real screenshots in total; supports `--candidate-dir` or `--web-tar` / `--flutter-tar` + `--pack-from-tar`):
 
@@ -60,7 +60,7 @@ Generation and refresh command (uses headless Chrome 158 and ChromeDriver to cap
 python3 app/scripts/capture_docs_screenshots.py \
   --web-tar app/artifacts/browser/web/release/Typologue-browser-web-linux-x64.tar \
   --flutter-tar app/artifacts/browser/flutter/release/Typologue-browser-flutter-linux-x64.tar \
-  --out docs/screenshots
+  --out docs/content/screenshots
 ```
 
 To refresh only a single frontend, append `--frontend web` or `--frontend flutter`.

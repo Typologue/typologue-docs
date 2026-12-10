@@ -1,5 +1,6 @@
 site_name: Typologue Documentation
 site_description: Offline-first multilingual typing and reading study app — User Guide, Product Design, Technical Implementation, and Verification
+site_url: https://typologue.github.io/typologue-docs/
 repo_url: https://github.com/Typologue
 repo_name: Typologue
 edit_uri: ""
