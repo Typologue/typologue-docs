@@ -1,6 +1,6 @@
 # Product Design
 
-Typologue is a reading and language-learning application built around typing authentic foreign-language texts. Instead of drilling isolated flashcards or skimming translations passively, you read original stories, dialogues, and articles by typing them sentence by sentence, with readings, dictionary senses, grammar explanations, and audio playback directly alongside the passage.
+Typologue is a reading and language-learning application built around typing authentic foreign-language texts. Instead of drilling isolated flashcards or skimming translations passively, you read original stories, dialogues, and articles by typing them sentence by sentence, with readings, dictionary senses, grammar explanations, and audio playback directly alongside the passage. Long-form literature builds sustained reading endurance, while short situational dialogues help you notice turn-taking, spoken phrasing, and politeness shifts that you can shadow aloud.
 
 ## Why the Name Typologue
 
@@ -10,8 +10,8 @@ Typologue is a reading and language-learning application built around typing aut
 
 - Calm, non-competitive reading: Typologue is built for comprehension, never for racing. There are no leaderboards, countdown timers, speed challenges, or personal-best badges anywhere in the product. Typing speed and active reading time are measured locally only to estimate how long your next study portion will take, and all numbers disappear completely in Focus Mode.
 - Local-first ownership and privacy: Your reading progress, mistake history, favorites, and study notes live in a local SQLite database on your device and can be exported as a portable `.zip` archive at any time. Typologue has no backend servers, user accounts, or telemetry. Network requests happen only when you refresh public feeds, fetch a public article URL, enable allowlisted public dictionary lookup for unfamiliar words, or connect your own third-party LLM endpoint.
-- Lightweight app with external resources: The application installs and runs without bundling large corpora, dictionaries, or audio files. You can paste or import your own Japanese, English, or Korean texts immediately, and import `.typopack` language packs, offline translation models, neural voices, or local language models whenever you want them.
-- Desktop and mobile parity: A single shared Rust engine powers responsive layouts across Windows, Linux, macOS, Android, and iOS — adapting from compact portrait screens ($< 768\text{ px}$) to widescreen tablet and desktop layouts ($\ge 768\text{ px}$). On desktop systems, the same engine and UI can also run as a local loopback server on `127.0.0.1` for reading in Chrome or Firefox.
+- Lightweight app with external resources: The application installs and runs without bundling large corpora, dictionaries, or audio files. You can paste or import your own Japanese, English, or Korean texts immediately (with underlying data structures kept extensible to European languages such as French, German, and Spanish), and import `.typopack` language packs, offline translation models, neural voices, or local language models whenever you want them.
+- Desktop and mobile parity: A single shared Rust engine powers responsive layouts across Windows, Linux, macOS, Android, and iOS — adapting from compact portrait screens ($< 768\text{ px}$) to widescreen tablet and desktop layouts ($\ge 768\text{ px}$). On desktop systems, the same engine and UI can also run as a local loopback server on `127.0.0.1` for reading in Chrome or Firefox (a pure zero-install WebAssembly/WebGPU browser build without the native engine binary is intentionally left out of current scope).
 
 ## How This Section Is Organized
 
