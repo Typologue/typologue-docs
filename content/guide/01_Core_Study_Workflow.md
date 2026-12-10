@@ -1,8 +1,8 @@
-# 01. Core Study Workflow: Picking Lessons, Typing, Lenient Input, and Long-Work Portions
+# Core Study Workflow: Picking Lessons, Typing, Lenient Input, and Long-Work Portions
 
 Using the built-in Japanese situational dialogue *お茶をください* and Natsume Sōseki's public-domain novel *吾輩は猫である* as examples, this chapter walks through the complete workflow from choosing a lesson to finishing an immersive study session.
 
-## 1.1 Choosing a Lesson: Starting from "My Practice" or "Discover Articles"
+## Choosing a Lesson: Starting from "My Practice" or "Discover Articles"
 
 When you launch Typologue, it opens to **My Practice** by default:
 
@@ -18,7 +18,7 @@ In the Flutter widescreen or split-pane preview layout, clicking any article car
 
 ![Split-pane preview panel on the right side of Discover articles](../screenshots/flutter-discover-wide.png)
 
-## 1.2 Read Before You Type: Article Overview
+## Read Before You Type: Article Overview
 
 Click any short lesson to open the **Article overview** screen. Here you can read through the full text structure, speaker turns, and reading annotations before typing:
 
@@ -30,7 +30,7 @@ Click any short lesson to open the **Article overview** screen. Here you can rea
 
 ![Article overview screen in portrait layout](../screenshots/web-overview-tea-portrait.png)
 
-## 1.3 Standard Study Mode: Listening, Looking Up Words, and Checking Grammar as You Type
+## Standard Study Mode: Listening, Looking Up Words, and Checking Grammar as You Type
 
 In Standard Study Mode, the workspace is divided into a top progress bar, a paper-style typing sheet on the left, and a study reference pane on the right (on mobile portrait screens, this automatically folds into an **Article summary** trigger at the top and **Words** / **Grammar** tabs below):
 
@@ -48,7 +48,7 @@ In Standard Study Mode, the workspace is divided into a top progress bar, a pape
 
 ![Standard Study Mode in dark theme](../screenshots/web-study-tea-dark-wide.png)
 
-## 1.4 Lenient Japanese Romaji Matching and System IME Switching
+## Lenient Japanese Romaji Matching and System IME Switching
 
 In Japanese **Direct romaji input** mode, Typologue enables the full lenient Japanese romaji matching rules bundled in the base language pack by default, letting you type smoothly according to your own habits without conforming to a single romanization system:
 
@@ -57,7 +57,7 @@ In Japanese **Direct romaji input** mode, Typologue enables the full lenient Jap
 - **Smart disambiguation for moraic nasal `ん`**: Before ordinary consonants (such as `すみません` or `せんぱい`), both single `n` and double `nn` are accepted; before vowels, at the end of a word, or before `y`-row kana, type `nn` to mark the boundary clearly.
 - **Strict mode and system IME**: If you want to practice one strict romanization style, turn off **Lenient matching** under **Settings -> Japanese options**. If you prefer using your operating system's native Japanese kana/kanji IME (such as Mozc, macOS Japanese IME, or Windows MS-IME), switch **Input method** in the same section to **Japanese input method editor (IME)**, and a dedicated composition bar will appear at the bottom.
 
-## 1.5 Focus Mode: Distraction-Free Immersive Reading and Typing
+## Focus Mode: Distraction-Free Immersive Reading and Typing
 
 Click the **Focus Mode** button in the top-right corner of Standard Study Mode to hide the sidebar navigation, the right-hand Words/Grammar panel, and the top CPM / accuracy / error counters, leaving only a clean passage sheet and a subtle progress line along the top:
 
@@ -73,7 +73,7 @@ In Focus Mode:
 - If you encounter an unfamiliar word, you can still click it to open a lightweight temporary word-lookup overlay that closes cleanly without breaking your flow.
 - Click **Exit Focus Mode** in the top-right corner or press `Esc` at any time to return to Standard Study Mode.
 
-## 1.6 Long-Work Portion Study: Read Complete Classics at Your Own Pace
+## Long-Work Portion Study: Read Complete Classics at Your Own Pace
 
 For full public-domain literary works running to hundreds or thousands of sentences (such as *吾輩は猫である* with 9,106 sentences or *猫の事務所* with 221 sentences), click **Choose a study portion** from **My Practice** or **Discover articles** to open the interactive portion planner:
 

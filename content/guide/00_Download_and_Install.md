@@ -1,4 +1,4 @@
-# 00. Download and Install: Application and Offline Language Packs
+# Download and Install: Application and Offline Language Packs
 
 Typologue is published publicly under the [Typologue GitHub Organization](https://github.com/Typologue), organized into three independent repositories:
 
@@ -10,7 +10,7 @@ Typologue is published publicly under the [Typologue GitHub Organization](https:
 
 Typologue distributes the **application** and **offline language resources** separately. The installer stays lightweight and ships without bundled corpora or language packs: you can paste text or import an article immediately after launch, and download official language packs, offline translation models, or neural speech voices whenever you need them.
 
-## 1. Download and Install the Application
+## Download and Install the Application
 
 Download the release package for your platform from [Typologue/typologue-app](https://github.com/Typologue/typologue-app):
 
@@ -52,11 +52,11 @@ node typologue/launch.mjs
 node typologue/launch.mjs --port 18420 --data-dir ~/TypologueData
 ```
 
-## 2. Download and Import Offline Language Packs (`.typopack`)
+## Download and Import Offline Language Packs (`.typopack`)
 
 Offline language packs add curated graded lessons, complete public-domain literary works, indexed offline dictionaries (JMdict / Tomoshi, ECDICT / WordNet / CMUdict, KRDict), KanjiVG component decompositions, grammar catalogs, lenient Japanese romaji rules, and bundled lesson recordings.
 
-### Step 1: Download a Language Pack
+### Download a Language Pack
 
 Download a `.typopack` archive and its `SHA256SUMS` file from [Typologue/typologue-resources](https://github.com/Typologue/typologue-resources):
 
@@ -78,7 +78,7 @@ Optionally verify the download checksum before importing:
 sha256sum -c --ignore-missing SHA256SUMS
 ```
 
-### Step 2: Import Inside Typologue
+### Import Inside Typologue
 
 1. Launch Typologue and open **Resources** in the main navigation.
 2. Select **Import resource** and choose the downloaded `.typopack` file in the system file picker.
@@ -87,14 +87,14 @@ sha256sum -c --ignore-missing SHA256SUMS
 
 > Tip: You can enable automatic removal of the source archive after verified installation, or delete the original `.typopack` file manually once the import succeeds.
 
-## 3. Optional Offline Models
+## Optional Offline Models
 
 Beyond language packs, Typologue supports three optional offline model families, all managed through **Resources -> Import resource**:
 
 - Dedicated offline translation models (`TranslationModel`, `.tar`): Download directly from [typologue-resources/releases](https://github.com/Typologue/typologue-resources/releases) or via Git LFS under [typologue-resources/translation-models](https://github.com/Typologue/typologue-resources/tree/main/translation-models) (`ja-en`, `en-zh-CN`, and `ko-en` INT8 CTranslate2 archives, ~83–86 MB each). Pair with a local CTranslate2 runner to translate arbitrary sentences offline without a large language model.
 - Offline neural speech packs (`SpeechModel`, `.tar`): Download directly from [typologue-resources/releases](https://github.com/Typologue/typologue-resources/releases) or via Git LFS under [typologue-resources/speech-models](https://github.com/Typologue/typologue-resources/tree/main/speech-models) (English VCTK and Korean Mimic 3 KSS Sherpa-ONNX VITS archives, ~64–77 MB each). When no neural voice is installed, Typologue automatically falls back to packaged audio or OS system voices.
-- Local language models (`LanguageModel`, GGUF): Enables completely offline passage overviews, contextual sense disambiguation, and contextual grammar suggestions (Qwen2.5-1.5B or Qwen3-4B Q4_K_M recommended). Fetch and package weights using [typologue-resources/scripts/fetch.py](https://github.com/Typologue/typologue-resources/blob/main/scripts/fetch.py) and [typologue-resources README](https://github.com/Typologue/typologue-resources#download-and-run-local-models), or configure an optional remote LLM API / provider subscription under **Settings -> Remote Models** instead (see [03. Import Content, Resources, Remote Models, and Backup](03_Import_Resources_Settings_and_Backup.md)).
+- Local language models (`LanguageModel`, GGUF): Enables completely offline passage overviews, contextual sense disambiguation, and contextual grammar suggestions (Qwen2.5-1.5B or Qwen3-4B Q4_K_M recommended). Fetch and package weights using [typologue-resources/scripts/fetch.py](https://github.com/Typologue/typologue-resources/blob/main/scripts/fetch.py) and [typologue-resources README](https://github.com/Typologue/typologue-resources#download-and-run-local-models), or configure an optional remote LLM API / provider subscription under **Settings -> Remote Models** instead (see [Import Content, Resources, Remote Models, and Backup](03_Import_Resources_Settings_and_Backup.md)).
 
 ## Next Step
 
-Once Typologue (and any desired language pack) is installed, continue to [01. Core Study Workflow](01_Core_Study_Workflow.md) to start your first typing session.
+Once Typologue (and any desired language pack) is installed, continue to [Core Study Workflow](01_Core_Study_Workflow.md) to start your first typing session.

@@ -1,4 +1,4 @@
-# 00. 下载与安装：软件本体与离线语言包
+# 下载与安装：软件本体与离线语言包
 
 Typologue 全部开源代码、离线资源与文档均公开托管在 [Typologue GitHub 组织](https://github.com/Typologue) 下，按职责划分为三个独立仓库：
 
@@ -10,7 +10,7 @@ Typologue 全部开源代码、离线资源与文档均公开托管在 [Typologu
 
 Typologue 将**软件本体**与**离线语言资源**解耦分发：软件安装包轻量化，首次启动不强制内置任何语料或语言包；你可以立即粘贴外语文本或导入文章开始练习，也可以随时下载官方语言包、离线翻译模型与神经语音包并在软件内一键导入。
 
-## 1. 下载与安装软件本体
+## 下载与安装软件本体
 
 前往 [Typologue/typologue-app](https://github.com/Typologue/typologue-app) 下载对应平台安装包：
 
@@ -52,11 +52,11 @@ node typologue/launch.mjs
 node typologue/launch.mjs --port 18420 --data-dir ~/TypologueData
 ```
 
-## 2. 下载并导入离线语言包（`.typopack`）
+## 下载并导入离线语言包（`.typopack`）
 
 离线语言包为 Typologue 提供精选分级短课、完整公版文学长文、离线词典（JMdict / Tomoshi、ECDICT / WordNet / CMUdict、KRDict）、汉字部件拆分、语法规则、日语宽容罗马音映射表以及随包朗读音频。
 
-### 第一步：下载语言包
+### 下载语言包
 
 前往 [Typologue/typologue-resources](https://github.com/Typologue/typologue-resources) 发布页下载 `.typopack` 归档及校验文件 `SHA256SUMS`：
 
@@ -78,7 +78,7 @@ node typologue/launch.mjs --port 18420 --data-dir ~/TypologueData
 sha256sum -c --ignore-missing SHA256SUMS
 ```
 
-### 第二步：在 Typologue 中导入语言包
+### 在 Typologue 中导入语言包
 
 1. 启动 Typologue，点击主导航中的 **资源**。
 2. 点击 **导入资源**，在系统文件选择器中选中下载好的 `.typopack` 文件。
@@ -87,14 +87,14 @@ sha256sum -c --ignore-missing SHA256SUMS
 
 > 提示：导入完成后你可以勾选「安装成功后删除原始下载文件」，或在确认无误后手动清理原始 `.typopack` 归档以释放存储空间。
 
-## 3. 按需获取其他可选离线模型
+## 按需获取其他可选离线模型
 
 除基础语言包外，Typologue 还支持三类完全可选的本地扩展模型，均通过 **资源 -> 导入资源** 统一管理：
 
 - 专用离线翻译模型（`TranslationModel`，`.tar`）：可直接从 [typologue-resources/releases](https://github.com/Typologue/typologue-resources/releases) 下载，或通过 Git LFS 从 [typologue-resources/translation-models](https://github.com/Typologue/typologue-resources/tree/main/translation-models) 获取（含 `ja-en`、`en-zh-CN`、`ko-en` 三个 INT8 量化 OPUS-MT 归档，每个约 83–86 MB）。导入后配合本地 CTranslate2 运行程序即可在无大模型时离线翻译任意句子。
 - 离线神经朗读语音包（`SpeechModel`，`.tar`）：可直接从 [typologue-resources/releases](https://github.com/Typologue/typologue-resources/releases) 下载，或通过 Git LFS 从 [typologue-resources/speech-models](https://github.com/Typologue/typologue-resources/tree/main/speech-models) 获取（含英语 VCTK 与韩语 Mimic 3 KSS 两个 Sherpa-ONNX VITS 归档，每个约 64–77 MB）。未安装时应用会自动回退至随包音频或操作系统自带语音。
-- 本地离线语言模型（`LanguageModel`，GGUF）：用于完全离线生成整篇课文概览、上下文词义消歧与语境语法提示（推荐 Qwen2.5-1.5B 或 Qwen3-4B Q4_K_M）。可参考 [typologue-resources/scripts/fetch.py](https://github.com/Typologue/typologue-resources/blob/main/scripts/fetch.py) 与 [typologue-resources README](https://github.com/Typologue/typologue-resources#download-and-run-local-models) 获取并封装导入；如果不希望占用本地算力与磁盘，也可以直接在 **设置 -> 远端大模型** 中配置第三方大模型 API 或订阅登录，详见 [03. 导入内容、资源、远端模型与备份](03_Import_Resources_Settings_and_Backup.md)。
+- 本地离线语言模型（`LanguageModel`，GGUF）：用于完全离线生成整篇课文概览、上下文词义消歧与语境语法提示（推荐 Qwen2.5-1.5B 或 Qwen3-4B Q4_K_M）。可参考 [typologue-resources/scripts/fetch.py](https://github.com/Typologue/typologue-resources/blob/main/scripts/fetch.py) 与 [typologue-resources README](https://github.com/Typologue/typologue-resources#download-and-run-local-models) 获取并封装导入；如果不希望占用本地算力与磁盘，也可以直接在 **设置 -> 远端大模型** 中配置第三方大模型 API 或订阅登录，详见 [导入内容、资源、远端模型与备份](03_Import_Resources_Settings_and_Backup.md)。
 
 ## 下一步
 
-安装好软件本体（以及可选语言包）后，请继续阅读 [01. 核心学习流程：选课、打字、宽容输入与长文分段](01_Core_Study_Workflow.md) 开始第一篇练习。
+安装好软件本体（以及可选语言包）后，请继续阅读 [核心学习流程：选课、打字、宽容输入与长文分段](01_Core_Study_Workflow.md) 开始第一篇练习。

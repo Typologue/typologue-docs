@@ -1,8 +1,8 @@
-# 02. Review, Mistake Words, and Personal Records
+# Review, Mistake Words, and Personal Records
 
 Finishing typing an article is just the starting point of comprehension. Once you complete a passage, Typologue transitions automatically to "Review article" and connects your mistyped words, favorited entries, personal notes, and recurring cross-article language elements into a local personal knowledge base built for ongoing review.
 
-## 2.1 Post-Practice Review: Intensive Review of Article, Words, and Grammar
+## Post-Practice Review: Intensive Review of Article, Words, and Grammar
 
 After you finish typing the final sentence of a short lesson or a long-work portion, the app opens "Review article" automatically (you can also reopen it anytime via "My Practice -> Studied articles -> Review"). The summary metrics card at the top displays your study time, pace, accuracy, input errors, character count, word count, and sentence count for that session.
 
@@ -24,7 +24,7 @@ Filter the grammar points covered in the lesson by sentence number (All / First 
 
 ![Article Review · Grammar tab with original sentence highlighting](../screenshots/web-review-grammar-wide.png)
 
-## 2.2 Word Detail Page: Variants, Source Passages, Favorites, and Notes
+## Word Detail Page: Variants, Source Passages, Favorites, and Notes
 
 Whether you click "View word" in the right panel during Standard Study Mode or open an entry from "Review article", Typologue opens the dedicated "Word" detail page:
 
@@ -37,7 +37,7 @@ On the detail page, you can:
 - Click "Favorite" to save the entry to your personal Favorites, or click "Edit note" to jot down your own mnemonics, example sentences, or usage distinctions.
 - Click any card under "Appears in" below to jump directly back to the full original passage where the word occurs.
 
-## 2.3 Mistake Words: Targeted Practice for Frequently Mistyped Words
+## Mistake Words: Targeted Practice for Frequently Mistyped Words
 
 Whenever a keystroke error occurs on a word during regular practice, the engine automatically adds it to the mistake queue for that learning language. Click "Mistake Words" at the top of "My Practice" to start a targeted drill:
 
@@ -47,7 +47,7 @@ Whenever a keystroke error occurs on a word during regular practice, the engine 
 - If you are unsure, click "Skip word" to revisit it later, or click "Appears in" below to review the word in its original context.
 - If you want to organize your records externally, you can also export your mistake list as a standard CSV file under "Settings -> Backup and restore".
 
-## 2.4 Favorites and Study Notes
+## Favorites and Study Notes
 
 Click "Favorites" in the left navigation bar to open your personal records hub, organized into four category tabs at the top: "Words", "Grammar", "Sentences", and "Notes":
 
@@ -59,7 +59,7 @@ Click "Favorites" in the left navigation bar to open your personal records hub, 
 
 ![Favorites page on the Flutter client](../screenshots/flutter-personal-wide.png)
 
-## 2.5 Language Elements: Cross-Article Search and Relationship Graph
+## Language Elements: Cross-Article Search and Relationship Graph
 
 Click "Language elements" in the top-right corner of "Review article" for structured review across Words, Grammar, and Sentences from either the current article or all studied articles:
 

@@ -1,8 +1,8 @@
-# 03. Importing Custom Content, Offline Resources, Remote LLMs, and Backups
+# Importing Custom Content, Offline Resources, Remote LLMs, and Backups
 
 Typologue launches in a lightweight, pack-free state by default. It lets you import any foreign-language reading material of your own along with external offline language packs, voices, and model resources. You can also optionally configure third-party LLM APIs or provider subscription accounts to invoke proprietary LLMs flexibly per task while staying strictly local-first, alongside fine-grained study settings and full database backup and restore.
 
-## 3.1 Importing Articles: Pasted Text, Local Files, and Public Web Pages
+## Importing Articles: Pasted Text, Local Files, and Public Web Pages
 
 On the **Discover** page, click the purple **Import text** button to open the import editor, which offers three import methods at the top:
 
@@ -17,7 +17,7 @@ On the **Discover** page, click the purple **Import text** button to open the im
 
 All custom imported articles support editing the title or body later. Typologue retains previous revisions so that existing study records, favorites, and notes always trace back accurately to their original text.
 
-## 3.2 Offline Resources and Storage Management
+## Offline Resources and Storage Management
 
 Click **Resources** in the left navigation bar to open the **Offline resources** page, where you can import on demand and manage all four categories of external offline resources (language packs, local language models, dedicated offline translation models, and neural voice packs) alongside system offline speech:
 
@@ -36,7 +36,7 @@ Click **View storage details** to open the **Storage** management page (responsi
 - The top capacity bar visually breaks down total usage and proportions across 6 categories: language packs, language models, translation models, read-aloud voices, article cache, and other local data.
 - Click **Article cache -> Manage** to inspect offline analysis cache usage per article, trim or clear individual articles, clear all caches, or rebuild caches in one click. Every cleanup action previews the estimated space to be freed beforehand and never deletes your typing progress checkpoints, favorites, or notes.
 
-## 3.3 Personalized Settings
+## Personalized Settings
 
 Click **Settings** in the left navigation bar to open global preferences (both the Web and Flutter clients support the exact same options and light/dark themes):
 
@@ -62,13 +62,13 @@ Core settings sections:
   - Click **Keyboard shortcuts** to view or customize key bindings for reading the current sentence aloud, reading the current word aloud, entering/exiting Focus Mode, and more.
 - **Article analysis**: Independently toggle **Article summary**, **Grammar**, and **Dictionary definitions**. Click the arrow on the right of the section header to enter the advanced **Article analysis** page, where you can manage reference languages, local language packs and models, task-based model routing, and remote API profiles.
 
-## 3.4 Remote LLM APIs, Subscription Sign-In, and Task-Based Model Routing
+## Remote LLM APIs, Subscription Sign-In, and Task-Based Model Routing
 
 Typologue runs completely offline by default. If you want higher-quality proprietary LLM assistance for sentence translation, article summaries, contextual words and grammar, segmentation and tokenization of imported articles, or spelling and reading lookup for unfamiliar words, you can connect third-party APIs or sign in with provider subscription accounts under **Settings -> Article analysis**.
 
 ![Model routing and Remote API profiles entries in Article analysis settings](../screenshots/web-analysis-settings-wide.png)
 
-### 1. Managing Remote API Profiles
+### Managing Remote API Profiles
 
 Click **Remote API profiles** to open the unified profile list, where you can maintain multiple profiles across different providers and protocols (such as OpenAI-compatible, Anthropic, and Google Gemini) and inspect each profile's default model, thinking depth, and credential status at a glance:
 
@@ -90,7 +90,7 @@ Setup steps:
 4. Configure **Thinking depth**, **Timeout (seconds)**, and **Max output tokens**: **Thinking depth** defaults to **Off** so reasoning models do not slow down your reading flow with lengthy thinking traces. When sending requests remotely, Typologue automatically attaches strict grammar constraints (JSON Schema / forced tool schema / `responseSchema`) so only the structured fields required for the active task are returned.
 5. Click **Test connection** to verify network reachability, authentication credentials, and server compliance with structured output constraints. Once you see the green **Connected and structured output verified** indicator, click **Save** to apply.
 
-### 2. Assigning Models Per Task
+### Assigning Models Per Task
 
 Return to **Article analysis** and open **Model routing** (or click **Assign models by task** directly from the **Remote API profiles** page). You can independently assign either the local engine or any enabled remote profile to each of the 5 LLM task scenarios, and override the model name and thinking depth per task:
 
@@ -106,7 +106,7 @@ Return to **Article analysis** and open **Model routing** (or click **Assign mod
 - **Fall back to local when remote unavailable**: Recommended to keep enabled. When you are offline, experience a remote timeout, or run out of quota, Typologue seamlessly falls back to local dictionaries, tokenizers, or local models so your typing practice is never interrupted.
 - **Local model public dictionary lookup**: Disabled by default to keep local usage strictly offline with zero outbound requests. If you use the local engine (Local Language Mini-Agent) and want to automatically query the language pack's built-in allowlist of free public dictionaries (such as Jisho.org, Free Dictionary API, and Wiktionary) for trending slang, loanwords, or unlisted proper nouns, you can enable this toggle manually. Lookups transmit only the current unfamiliar term, results are cached locally for 30 days, and Japanese kana readings along with the complete set of lenient Japanese romaji input keys are deterministically generated by local rules.
 
-## 3.5 Backup and Restore
+## Backup and Restore
 
 Under **Settings -> Data and content -> Backup and restore**, you can export all of your local study data into a single ZIP archive:
 
