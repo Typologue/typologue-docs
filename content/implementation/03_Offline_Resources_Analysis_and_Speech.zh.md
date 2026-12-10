@@ -4,9 +4,9 @@ Typologue 应用本体默认不捆绑任何语料库（以 `Pack::empty` 干净�
 
 ## 四类外部离线资源与原子安装事务
 
-`typologue-resources` 顶层目录与四类外部资源一一对应：`language-packs/`（多语种 `starter`、`expanded` 及单语种交换包 `.typopack`）、`language-models/`（GGUF 模型归档）、`translation-models/`（由 Git LFS 托管的 `ja-en`、`en-zh-CN`、`ko-en` 三个 `CTranslate2` INT8 `.tar` 归档）以及 `speech-models/`（由 Git LFS 托管的英语 VCTK 与韩语 Mimic 3 KSS 两个 `Sherpa-ONNX` VITS `.tar` 归档）。
+`typologue-resources` 顶层目录与四类外部资源一一对应：`language-packs/`（严格按语种独立构建的全量语言包 `typologue-lang-<lang>.typopack` 与可选语料包 `typologue-corpus-<lang>.typopack`）、`language-models/`（GGUF 模型归档）、`translation-models/`（由 Git LFS 托管的 `ja-en`、`en-zh-CN`、`ko-en` 三个 `CTranslate2` INT8 `.tar` 归档）以及 `speech-models/`（由 Git LFS 托管的英语 VCTK 与韩语 Mimic 3 KSS 两个 `Sherpa-ONNX` VITS `.tar` 归档）。
 
-多语种基础 `.typopack` 内含 14 篇日/英/韩分级短课、2 部完整日语公版长篇小说、索引化 SQLite 词典（`JMdict` / `Tomoshi`、`ECDICT` / `WordNet 3.1` / `CMUdict`、`KRDict`、`KANJIDIC2`）、`Lindera` IPADIC 分词数据、语法与分级目录、`romaji/japanese-romaji.json`、`harness/*.json` 小模型规则配置以及 `48 kHz` WAV 与原声 MP3 音频。
+各语种语言包内含完整离线 SQLite 词典（日语 `JMdict` / `Tomoshi` / `KANJIDIC2` / `OpenJLPT`、英语 `ECDICT` / `WordNet 3.1` / `CMUdict`、韩语 `KRDict`）、`Tatoeba` 双语例句、语法与分级目录及对应文字模块（如日语 `Lindera` IPADIC 分词数据与 `romaji/japanese-romaji.json`）；可选语料包则独立封装该语种的短课、情景对话、完整公版名著及 `48 kHz` WAV / 原声 MP3 音频。引擎通过 `Pack::open_many`、只读 SQLite `ATTACH DATABASE` 联合视图与多激活包记录（`active-packs`）同时加载并叠加任意组合的分语种资源包。
 
 在 `app/src-tauri/src/resource_install/`（`resource_install.rs`、`releases.rs`、`journal.rs`、`progress.rs`）中，所有资源导入共用一套可取消、防中断的原子安装流程：
 

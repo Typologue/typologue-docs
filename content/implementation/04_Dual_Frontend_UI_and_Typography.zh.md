@@ -28,7 +28,7 @@ Typologue 在同一个 Rust 核心引擎与同一套中英文词条目录（`app
 
 - 自动折叠空白注音行：Web 端 `.reading-core` 默认采用 `15px 16px auto` 三行网格（罗马音 / 假名 / 正文），遇到纯假名或关闭罗马音的词项自动切换为 `.no-kana`（`15px 0px auto`）或 `.no-romaji`（`0px 16px auto`）；Flutter 端 `ReadingWord` 仅在对应注音非空时分配 $16\text{ px}$ 槽位，使 `いらっしゃいませ`、`ください` 等纯假名词上方的罗马音紧贴假名，不再悬空 $16\text{ px}$。
 - 消除 CSS `inline-grid` 匿名行框撑高：CSS 规范将 `inline-grid` 的基线定在第一行（`.reading-romaji`），若外层 `.reading-group` 使用 `inline-block`，继承的行高会把整个词块向下顶出 $27\text{--}50\text{ px}$，导致说话人（`店員` / `客`）与正文脱节。改为 `display: inline-flex; align-items: flex-end` 后彻底消除了基线撑高，标准学习与专注模式下说话人至罗马音间距稳定收紧至 `5.81 px`。
-- 统一 $18\text{ px}$ 底部提示槽：所有可键入词项与行尾标点底部均预留等高的 $18\text{ px}$ 提示槽（Web `.reading-keyline`、Flutter `SizedBox(height: 18)`），实测标点与词项底边像素差为 `0.000 px`，提示在 `irasshaimase` 与 `iraltusyaimase` 之间切换时垂直跳动为 `0.000 px`。
+- 正文上方大号滑动打字序列条：摒弃原先词下方偏小的 $11\text{--}12\text{ px}$ 行内按键提示，Web 端（`window.typologueInputPreview.slidingWindow` 与 `.focus-typing-strip`）与 Flutter 端（`TypingSequenceWindow.compute` 与 `FocusTypingStrip`）在标准学习模式和专注模式的正文上方统一渲染固定高度的大号等宽滑动序列条（手机竖屏 `26 px`、上限 `6` 字母；宽屏桌面 `28–36 px`、上限 `12` 字母）。窗口以当前待敲字母为中心并保持其全不透明，截断边界字母按 `0.24` / `0.56` / `0.80` 透明度渐隐，当日语宽容罗马音在 `irasshaimase` 与 `iraltusyaimase` 之间动态切换时下方正文行保持零垂直跳动。
 
 ### 3. 窄屏长词按读音切片安全折行
 

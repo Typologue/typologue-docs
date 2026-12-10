@@ -23,7 +23,7 @@ Open `Resources` from the main navigation to manage your `.typopack` language pa
 
 ![Offline resources management screen](../screenshots/web-resources-wide.png)
 
-- Language packs: Displays the active pack name, revision, disk size, and status. Click `Import resource` to install a downloaded `.typopack` (such as `typologue-starter.typopack` or `typologue-expanded.typopack`), switch safely between installed revisions, or roll back without losing study checkpoints.
+- Language packs and corpus packs: Displays each installed per-language Language Pack and optional Corpus Pack with its revision, disk size, and active status. Click `Import resource` to install downloaded `.typopack` files (such as `typologue-lang-ja.typopack` alongside `typologue-corpus-ja.typopack` or `typologue-lang-en.typopack`), layering multiple languages simultaneously without losing study checkpoints.
 - Models and voices: Lists packaged lesson audio, zero-footprint OS speech voices (with per-language preview), and any imported local language models, dedicated translation models, or neural voice packs.
 - Open-source attributions: Lists upstream dictionary, corpus, and grammar licenses transparently at the bottom of the screen.
 
@@ -46,7 +46,7 @@ Open `Settings` to customize per-language study options and shared preferences a
 
 ![Settings screen in mobile portrait layout](../screenshots/flutter-settings-portrait.png)
 
-- Top quick controls: Choose the learning language whose options you want to edit (`Japanese`, `English`, and `Korean` in the current starter pack, plus any additional language provided by imported packs), set your daily study target (with live personal reading-time estimates), configure up to two ordered reference languages per learning language (independently of `English` / `简体中文` UI language), and switch between `Follow system`, `Light`, and `Dark` themes.
+- Top quick controls: Choose the learning language whose options you want to edit (matching your installed per-language packs or any imported text), set your daily study target (with live personal reading-time estimates), configure up to two ordered reference languages per learning language (independently of `English` / `简体中文` UI language), and switch between `Follow system`, `Light`, and `Dark` themes.
 - Language-specific options: Toggle Japanese furigana, romaji hints, lenient matching, and direct romaji vs. system IME; toggle English `IPA` phonetic display.
 - General typing and shortcuts: Toggle `Auto-skip punctuation`, `Haptic feedback`, `Hide the on-screen keyboard when a keyboard is connected`, live `Typing statistics` (`CPM` / `WPM`), and custom `Keyboard shortcuts`.
 - Article analysis: Toggle `Article summary`, `Grammar`, and `Words`, or open the dedicated `Article analysis` page to configure model routing, optional public dictionary lookup, and remote API profiles.

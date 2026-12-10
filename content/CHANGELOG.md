@@ -2,6 +2,12 @@
 
 This changelog summarizes Typologue's public releases, major feature milestones, language-pack updates, and retired early prototype designs. Point-in-time benchmark logs and platform verification archives live under [Testing and Verification](DEVELOPMENT_PROGRESS.md).
 
+## Sliding Focus Typing Strip and Per-Language Pack Architecture (2026-12)
+
+- Top-of-passage sliding focus typing strip: Replaced cramped inline key hints beneath passage words with a large, dedicated monospace sliding key sequence strip above the passage in both Standard Study Mode and Focus Mode (Web and Flutter, portrait and widescreen). The window caps visible keys to `<= 6` letters on portrait phones and `<= 12` letters on widescreen desktops, keeps the next expected key centered and highlighted at full opacity, fades letters approaching clipped left or right edges, and updates live for lenient Japanese romaji paths.
+- Per-language Language Packs and optional Corpus Packs (`r38`): Retired the early monolithic `starter` and `expanded` cross-language bundles and restructured `typologue-resources` releases strictly by language into full Language Packs (`typologue-lang-ja.typopack`, `typologue-lang-en.typopack`, `typologue-lang-ko.typopack`) and optional Corpus Packs (`typologue-corpus-ja.typopack`, `typologue-corpus-en.typopack`, `typologue-corpus-ko.typopack`). Updated the Rust engine (`Pack::open_many`, multi-DB SQLite dictionary/translation layering, and multi-pack active set persistence) so multiple per-language Language Packs and Corpus Packs load and stay active simultaneously.
+- iOS CI archive destination hardening: Updated the GitHub Actions iOS build workflow to pair the selected Xcode `iphoneos` SDK against available iOS runtimes and verify an eligible `Any iOS Device` archive destination before building.
+
 ## `v0.1.0` — Initial Public Release across Three Repositories (2026-12)
 
 - Three-repository open-source release under [github.com/Typologue](https://github.com/Typologue):

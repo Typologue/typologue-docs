@@ -2,6 +2,12 @@
 
 本页汇总 Typologue 的公开版本发布、核心功能演进、语言包更新历史以及已退役的早期原型方案。各单项性能测试与历史平台构建记录归档于 [测试与验证](DEVELOPMENT_PROGRESS.md)。
 
+## 顶部滑动打字序列条与分语种资源包架构（2026-12）
+
+- 顶部大号滑动打字序列条：将原先正文词面下方偏小的行内按键提示升级为正文上方独立的大号等宽滑动按键序列条，覆盖 Web 与 Flutter 双前端的标准学习模式与专注模式。手机竖屏窗口上限 `6` 字母、桌面宽屏上限 `12` 字母，当前待敲字母居中高亮保持全不透明，贴近窗口截断边缘的字母柔和淡化透明，并实时响应日语宽容罗马音拼写变化。
+- 按语种独立分发的语言包与可选语料包（`r38`）：正式退役早期测试阶段的跨语种捆绑 `starter` / `expanded` 包，将 `typologue-resources` 发行物按语种彻底拆分为全量语言包（`typologue-lang-ja.typopack`、`typologue-lang-en.typopack`、`typologue-lang-ko.typopack`）与可选语料包（`typologue-corpus-ja.typopack`、`typologue-corpus-en.typopack`、`typologue-corpus-ko.typopack`）。同步升级 Rust 核心引擎（`Pack::open_many`、多库 SQLite 词典与例句联合挂载、多激活包持久化），支持同时激活并叠加任意组合的分语种语言包与语料包。
+- iOS 在线构建归档目标加固：修复 GitHub Actions `macos-15` 上 Xcode SDK 与已安装 iOS 运行时版本错配导致的 `xcodebuild` 退出码 70 故障，构建前自动匹配一致的 Xcode 并校验可用的 `Any iOS Device` 归档目标。
+
 ## `v0.1.0` —— 三仓独立架构与首个公开发布版（2026-12）
 
 - 在 [github.com/Typologue](https://github.com/Typologue) 组织下完成三仓开源发布：

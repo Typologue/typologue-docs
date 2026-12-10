@@ -26,7 +26,7 @@ This view belongs to the app’s [shared navigation](../../README.md).
 
 ## Layout and Interaction
 
-Show the Korean starter recommendation from the bundled release catalog. Display its published archive length and use the scoped file picker. When the release is installed, show its measured occupied size on the installed card.
+Show per-language Language Packs and optional Corpus Packs separately from the bundled release catalog (never bundling multiple languages together). Display published archive lengths before import and measured occupied sizes once installed; multiple per-language packs stay active simultaneously.
 
 Place the 32 logical pixel Manage button below 已安装 with at least 8 logical pixels of visible space and a 44 logical pixel touch target.
 

@@ -5,7 +5,7 @@ Typologue is open source and hosted under the [Typologue GitHub Organization](ht
 | Repository | Contents | Quick Links |
 | --- | --- | --- |
 | [Typologue/typologue-app](https://github.com/Typologue/typologue-app) | Application source code and 5-platform installers (Web and Flutter) | [Latest Release](https://github.com/Typologue/typologue-app/releases/latest) · [All Releases](https://github.com/Typologue/typologue-app/releases) · [CI Builds](https://github.com/Typologue/typologue-app/actions) · [Build Guide](https://github.com/Typologue/typologue-app#readme) |
-| [Typologue/typologue-resources](https://github.com/Typologue/typologue-resources) | Offline `.typopack` language packs, translation models, and neural voice packs | [Latest Release](https://github.com/Typologue/typologue-resources/releases/latest) · [All Releases](https://github.com/Typologue/typologue-resources/releases) · [Translation Models](https://github.com/Typologue/typologue-resources/tree/main/translation-models) · [Speech Models](https://github.com/Typologue/typologue-resources/tree/main/speech-models) |
+| [Typologue/typologue-resources](https://github.com/Typologue/typologue-resources) | Per-language `.typopack` language packs, optional corpus packs, translation models, and neural voices | [Latest Release](https://github.com/Typologue/typologue-resources/releases/latest) · [All Releases](https://github.com/Typologue/typologue-resources/releases) · [Translation Models](https://github.com/Typologue/typologue-resources/tree/main/translation-models) · [Speech Models](https://github.com/Typologue/typologue-resources/tree/main/speech-models) |
 | [Typologue/typologue-docs](https://github.com/Typologue/typologue-docs) | English and Simplified Chinese documentation | [GitHub Repository](https://github.com/Typologue/typologue-docs) |
 
 The application and offline language resources are distributed separately so the installer stays small. Right after installing the app, you can paste text or import your own files to start reading, and import official language packs, offline translation models, or neural voices whenever you want them.
@@ -52,26 +52,32 @@ node typologue/launch.mjs
 node typologue/launch.mjs --port 18420 --data-dir ~/TypologueData
 ```
 
-## Download and Import Offline Language Packs (`.typopack`)
+## Download and Import Per-Language Packs and Corpus Packs (`.typopack`)
 
-A language pack adds graded short lessons, full public-domain books, offline dictionaries (`JMdict` / `Tomoshi`, `ECDICT` / `WordNet` / `CMUdict`, `KRDict`), `KanjiVG` character components, grammar catalogs, lenient Japanese romaji tables, and lesson audio.
+Offline packs are published strictly **by language** — never bundled across languages — and split cleanly into two complementary kinds that can be installed simultaneously in any combination:
 
-### Choose a Language Pack
+- **Language Pack (`typologue-lang-<lang>.typopack`)**: Full offline dictionary, lexical relations, exam/level tags, grammar catalogs, parallel example sentences, and language-specific rules (such as Japanese `Lindera` IPADIC morphology and IME-grade lenient romaji rules).
+- **Corpus Pack (`typologue-corpus-<lang>.typopack`, optional)**: Curated short lessons, situational dialogues, complete public-domain books, and lesson audio for that language.
 
-Download a `.typopack` file (and optional `SHA256SUMS`) from [typologue-resources/releases/latest](https://github.com/Typologue/typologue-resources/releases/latest) (or browse [all releases](https://github.com/Typologue/typologue-resources/releases); source definitions and build scripts live under [language-packs/definitions](https://github.com/Typologue/typologue-resources/tree/main/language-packs/definitions) and [scripts](https://github.com/Typologue/typologue-resources/tree/main/scripts)):
+### Choose Your Packs by Language
 
-| Pack Edition | Typical Size | What It Includes |
-| --- | --- | --- |
-| `typologue-starter.typopack` (recommended) | ~170–180 MB | 14 short lessons across Japanese, English, and Korean, 2 complete public-domain Japanese works, core offline dictionaries, lenient Japanese romaji rules, and lesson audio. |
-| `typologue-expanded.typopack` | ~840–850 MB | Everything in `starter` plus complete unabridged offline dictionaries and `Tatoeba` bilingual example sentences. |
-| Single-language exchange packs (e.g., `typologue-korean-starter-*.typopack`) | ~12 MB+ | Starter lessons and dictionary for a single target language when disk space is tight. |
+Download the `.typopack` files you want (and optional `SHA256SUMS`) from [typologue-resources/releases/latest](https://github.com/Typologue/typologue-resources/releases/latest) (or browse [all releases](https://github.com/Typologue/typologue-resources/releases); source definitions and build scripts live under [language-packs/definitions](https://github.com/Typologue/typologue-resources/tree/main/language-packs/definitions) and [scripts](https://github.com/Typologue/typologue-resources/tree/main/scripts)):
+
+| Artifact | Kind | Language | What It Includes |
+| --- | --- | --- | --- |
+| `typologue-lang-ja.typopack` | Language Pack | Japanese (`ja`) | Full `JMdict` (`ja/en`), `Tomoshi` (`ja/zh-CN`), `KANJIDIC2`, `OpenJLPT`, `Lindera` IPADIC morphology, Japanese grammar & expression catalogs, lenient romaji rules, and `Tatoeba` Japanese pairs. |
+| `typologue-corpus-ja.typopack` | Corpus Pack | Japanese (`ja`) | *I Am a Cat* and *The Cat Office* (complete Aozora Bunko works), short lessons, Japanese café dialogues, and Open JTalk lesson audio. |
+| `typologue-lang-en.typopack` | Language Pack | English (`en`) | Full `ECDICT` (`en/zh-CN`), `Princeton WordNet 3.1` (`en/en`), `CMUdict` pronunciations, exam tags, and `Tatoeba` English pairs. |
+| `typologue-corpus-en.typopack` | Corpus Pack | English (`en`) | `VOA Learning English` Level 1 Lessons 1–6 (with original publisher MP3s and Piper clips), *Welcome!*, and Kirkham's *English Grammar in Familiar Lectures*. |
+| `typologue-lang-ko.typopack` | Language Pack | Korean (`ko`) | Full NIKL `KRDict` (`ko/en`, `ko/zh-CN`, `ko/ja`), inflections, lexical relations, and Korean grammar & expression catalogs. |
+| `typologue-corpus-ko.typopack` | Corpus Pack | Korean (`ko`) | Beginner Korean library dialogue sequence (*도서관에 가요*, *책을 빌려요*). |
 
 ### Import Inside Typologue
 
 1. Open Typologue and select `Resources` in the main navigation.
-2. Click `Import resource` and pick your downloaded `.typopack` file.
+2. Click `Import resource` and pick a downloaded `.typopack` file (you can import both a Language Pack and its optional Corpus Pack, plus packs for additional languages — they layer together automatically).
 3. Check the pack name, version, checksum status, and estimated installed size on the preview screen (you can optionally check `Delete original file after import`), then confirm.
-4. Restart Typologue (or reload the browser tab) when prompted. Your lessons, books, and offline dictionaries will appear under `Practice` and `Discover`.
+4. Restart Typologue (or reload the browser tab) when prompted. Your imported dictionaries, rules, lessons, and books will be active under `Practice` and `Discover`.
 
 ## Optional Offline Translation, Voice, and Language Models
 

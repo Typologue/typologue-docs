@@ -25,7 +25,7 @@ Building a five-platform, local-first language-reading app that stays lightweigh
 - Interactive typing, lookup, and layout metrics (Linux `Intel Core i5-12500H`, AVX2, no GPU):
   - Single-keystroke visual round-trip: `6.4–8.6 ms`.
   - Dynamic lenient-romaji hint switch vertical shift: `0.000 px`; trailing punctuation baseline delta: `0.000 px`; dialogue speaker-to-romaji gap: `5.81 px`.
-  - Indexed SQLite dictionary lookup: `0.30–1.97 ms` warm across 9,192 queries (`< 5 ms` target across both `starter` and `expanded` packs).
+  - Indexed SQLite dictionary lookup: `0.30–1.97 ms` warm across 9,192 queries (`< 5 ms` target across full per-language dictionary databases).
 - Local model and allowlisted public dictionary benchmarks (`typologue-daemon` + `WarmServer` + `Qwen2.5-1.5B` / `Qwen3-4B` `Q4_K_M`):
   - `0` model child processes at app startup; lazy `llama-server` spawns on first request and unloads back to `0` after the idle TTL.
   - Warm two-word disambiguation on `パンを食べた。`: `0.810 s`; fact-checked translation of `田中さんは駅に行きませんでした。`: `1.057 s` (`"Tanaka did not go to the station."`, `11/11` benchmark suite fidelity).

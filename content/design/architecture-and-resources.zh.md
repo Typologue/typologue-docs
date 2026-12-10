@@ -52,11 +52,16 @@ Typologue 由三个彼此独立的公开仓库组成——软件本体 `typologu
 
 ## 空包轻量启动与四类外部离线资源
 
-全新安装的 Typologue 启动时加载轻量的内存空资源壳（`typologue-empty`），不携带任何预置课文、词典数据库或录音文件，仅随应用附带一份零存储占用的推荐资源元数据目录（`app/shared/configs/recommended_packs.json`）；打开软件即可粘贴外语段落、导入 `.txt` / `.md` / `.epub` 文件、提取公开网页正文，或接入远端大模型 API。需要内置课程、离线词典、离线翻译与高质量朗读时，可在`资源 -> 导入资源`中按需导入以下四类本地归档：
+全新安装的 Typologue 启动时加载轻量的内存空资源壳（`typologue-empty`），不携带任何预置课文、词典数据库或录音文件，仅随应用附带一份零存储占用的分语种推荐资源元数据目录（`app/shared/configs/recommended_packs.json`）；打开软件即可粘贴外语段落、导入 `.txt` / `.md` / `.epub` 文件、提取公开网页正文，或接入远端大模型 API。需要离线词典、语法、精选课文、离线翻译或高质量朗读时，可在`资源 -> 导入资源`中按需叠加导入以下四类本地归档：
 
-### 1. 便携语言包（`.typopack`）
+### 1. 按语种独立分发的语言包与可选语料包（`.typopack`）
 
-`.typopack` 是与具体语种无关的未压缩 `USTAR` 归档文件，以 UTF-8 `manifest.json`（`schemaVersion: 1`）开头。清单声明语言包 `id`、正整数 `revision`、任意 BCP 47 目标语与参考语组合的 `{id, target, reference}` 学习语向、带有署名与许可证的 `sources`（支持通过 `discoverGroup` 将多节系列课归入同一个发现页筛选标签）、可选的连续课程序列 `lessonSequences`（驱动完成页的`下一课`跳转），以及包内每个文件的精确字节数和小写 `SHA-256` 校验值（其中 `morphology` 与 `romaji` 等特定文字模块均为按需选配项）：
+`.typopack` 是与具体语种无关的未压缩 `USTAR` 归档文件，以 UTF-8 `manifest.json`（`schemaVersion: 1`）开头。清单声明包标识 `id`、可选包类型 `packKind`（`"language"` 语言包或 `"corpus"` 语料包）、目标语言标签 `language`、正整数 `revision`、`{id, target, reference}` 学习语向、带有署名与许可证的 `sources`（支持通过 `discoverGroup` 将多节系列课归入同一个发现页筛选标签）、可选的连续课程序列 `lessonSequences`（驱动完成页的`下一课`跳转），以及包内每个文件的精确字节数和小写 `SHA-256` 校验值。
+
+所有 `.typopack` 严格**按语种独立发布、绝不跨语种捆绑**，引擎支持同时激活并叠加多个分语种包：
+
+- 语言包（`typologue-lang-<lang>.typopack`，`packKind: "language"`）：单语种完整语言基础设施，包含该语种的全量离线词典（`dictionary.sqlite3`）、词汇关联、分级与考试标签、语法目录、`Tatoeba` 双语例句库（`translations.sqlite3`），以及该语种所需的形态学分词与宽容输入规则（如日语 `Lindera` `IPADIC` 与宽容罗马音表）。
+- 语料包（`typologue-corpus-<lang>.typopack`，`packKind: "corpus"`）：单语种可选阅读语料，包含精选短课、情景对话（`lessons.json`）、完整公版文学名著（`works.json`）及配套课程朗读音频（`voice/`）。
 
 | 载荷类型 | 包内相对路径 | 具体内容 |
 | --- | --- | --- |
@@ -68,11 +73,11 @@ Typologue 由三个彼此独立的公开仓库组成——软件本体 `typologu
 | `classification` | `classification/*.json` | 独立版本化、精确关联到词典义项与语法句型的阅读课程与考试等级目录 |
 | `romaji` | `romaji/japanese-romaji.json` | 完整覆盖平文式、训令式、日本式、`x-`/`l-` 小假名、促音、语境单 `n` 及拗音组合的日语宽容罗马音表 |
 | `harness` | `harness/*.json` | 本地小模型分档配置、词义消歧词法提示、翻译事实提取规则、GBNF 模板与公开辞典白名单 |
-| `translations` | `translations.sqlite3` | 带贡献者署名的双语对齐例句库（收录于 `expanded` 扩展包，支持通过 `examples` 查询最多 4 条精确匹配例句） |
+| `translations` | `translations.sqlite3` | 带贡献者署名的双语对齐例句库（随对应语种的语言包提供，支持通过 `examples` 查询最多 4 条精确匹配例句） |
 | `voice` | `voice/<lesson>/*` | `48 kHz` 单声道离线 `WAV` 词句与摘要合成音频（`<sentence>-<unit>.wav`、`passage.wav`、`summary.wav`）以及上限 `2 MiB` 的发布方原声 `passage.mp3` 课文录音 |
 | `notice` | `notices/*.txt` | 上游词典、公版语料与音频的完整署名及开源许可协议文本 |
 
-除预编译好的多语种入门包（`typologue-starter.typopack`）与扩展包（`typologue-expanded.typopack`）外，引擎还支持导入以 UTF-8 `dictionary.jsonl` 分发的轻量单语种交换包（`typologue-language-exchange`，`exchangeVersion: 1`，每行记录 `target`、`reference`、`form`、`headword`、`reading`、`gloss`、`source`、`entry`、`locator`、`rank`），并在安装期间自动在本机编译出带索引的 `SQLite` 词典。
+除预编译的分语种语言包（`typologue-lang-<lang>.typopack`）与可选语料包（`typologue-corpus-<lang>.typopack`）外，引擎还支持导入以 UTF-8 `dictionary.jsonl` 分发的轻量单语种交换包（`typologue-language-exchange`，`exchangeVersion: 1`，每行记录 `target`、`reference`、`form`、`headword`、`reading`、`gloss`、`source`、`entry`、`locator`、`rank`），并在安装期间自动在本机编译出带索引的 `SQLite` 词典。
 
 ### 2. 本地语言模型归档（`.tar`）
 
@@ -92,5 +97,5 @@ Typologue 由三个彼此独立的公开仓库组成——软件本体 `typologu
 
 - 日语：`JMdict` / `Tomoshi` 与 `KANJIDIC2`（`EDRDG`，`CC BY-SA 4.0`）、`KanjiVG`（`CC BY-SA 3.0`）、`IPADIC 2.7.0`（`Lindera`）、`OpenJLPT`、青空文库完整公版名著（夏目漱石《我是猫》全 11 章 9,106 句 318,338 非空白字符、宫泽贤治《猫事务所》221 句 6,210 字符，全部汉字读音经三轮校订实现 100% 键位覆盖）与两节原创咖啡馆情景对话，以及 `NHK News` 官方 RSS、`Yahoo! Japan News` RSS 与日文维基百科精选条目 Atom 源。
 - 英语：`ECDICT`（`MIT`）、`Princeton WordNet 3.1`（`BSD`）、`CMU Pronouncing Dictionary`、连续 6 课 `VOA Learning English` Level 1 情景对话及原声录音，以及 `BBC News`、`NPR` 与英文维基百科精选条目 Atom 源。
-- 韩语：韩国国立国语院《韩国语基础辞典》`KRDict`（`CC BY-SA 2.0 KR`，入门包收录初级词条、扩展包收录全部常规词头及活用词形与出版方等级，覆盖英、简中、日三语对应释义）、原创礼貌体日常会话，以及韩联社（`Yonhap`）RSS、韩民族日报（`Hankyoreh`）RSS、`KBS WORLD Radio` 韩文新闻 RSS 与通过 `MediaWiki` 分类接口（`wikipedia_category`）抓取导言段落的韩文维基百科典范条目。
-- 双语例句与更多语种扩展：扩展语言包收录 `Tatoeba`（`CC BY 2.0 FR`）双语对齐例句库，并结合 `Kaikki.org` 预解析 `Wiktionary` JSONL 词表、各语向 `OPUS-MT` 模型以及 `Sherpa-ONNX` VITS / `eSpeak NG` 语音作为通用开源资源栈，无需改动应用架构即可封装法语、德语、西班牙语、俄语等各类目标语言的 `.typopack` 与 `.tar` 资源包。
+- 韩语：韩国国立国语院《韩国语基础辞典》`KRDict`（`CC BY-SA 2.0 KR`，在 `typologue-lang-ko` 中收录全部常规词头、活用词形与出版方等级，覆盖英、简中、日三语对应释义）、在 `typologue-corpus-ko` 中收录原创礼貌体日常会话，以及韩联社（`Yonhap`）RSS、韩民族日报（`Hankyoreh`）RSS、`KBS WORLD Radio` 韩文新闻 RSS 与通过 `MediaWiki` 分类接口（`wikipedia_category`）抓取导言段落的韩文维基百科典范条目。
+- 双语例句与更多语种扩展：各语种语言包按需收录 `Tatoeba`（`CC BY 2.0 FR`）双语对齐例句库，并结合 `Kaikki.org` 预解析 `Wiktionary` JSONL 词表、各语向 `OPUS-MT` 模型以及 `Sherpa-ONNX` VITS / `eSpeak NG` 语音作为通用开源资源栈，无需改动应用架构即可按语种独立封装法语、德语、西班牙语、俄语等各类目标语言的 `.typopack` 与 `.tar` 资源包。

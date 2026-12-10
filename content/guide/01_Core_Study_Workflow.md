@@ -40,7 +40,7 @@ Standard Study Mode places a paper-like typing sheet beside your live reference 
 
 ### Everyday Controls
 
-- Type right away: No need to click an input field first — simply start pressing keys. The active word highlights in soft lavender with a continuous key hint directly below: accepted keys turn dark, the next expected key is underlined, and remaining keys stay light.
+- Type right away with the large top sliding key strip: No need to click an input field first — simply start pressing keys. Directly above the passage, a large monospace sliding strip displays the focus sentence's real-time key sequence (up to `6` letters on portrait phones and `12` letters on widescreen desktops): accepted keys appear in dark ink, the next key to press is bold, accented, and underlined in the center, and letters nearing clipped left or right edges fade smoothly in opacity while the active word inside the passage highlights in soft lavender.
 - Automatic punctuation skipping: `Auto-skip punctuation` is on by default so the cursor glides past periods (`。`), commas (`、`), and quotation marks automatically. Turn it off under `Settings -> General typing` if you prefer typing punctuation yourself.
 - Instant word lookup and kanji components: Click any word in the active sentence to inspect its reading, offline dictionary definitions, and source citations in the `Words` panel. For Japanese words with kanji, the panel also shows `KanjiVG` component groups alongside `KANJIDIC2` stroke counts, *on* readings, *kun* readings, and meanings; click `View word` for the full detail page.
 - Contextual audio: Click the speaker icon on the passage sheet (`Alt+S`) to hear the current sentence, or the speaker beside the headword (`Alt+W`) to hear that word alone.
@@ -53,7 +53,7 @@ Standard Study Mode places a paper-like typing sheet beside your live reference 
 In Japanese `Direct romaji input` mode, Typologue enables full IME-grade lenient romaji matching by default so you can type naturally without memorizing one rigid romanization table:
 
 - Mix Hepburn, Kunrei-shiki, and Nihon-shiki freely: `ち` accepts `chi` or `ti`, `し` accepts `shi` or `si`, `つ` accepts `tsu` or `tu`, `ふ` accepts `fu` or `hu`, and `しゃ` accepts `sha`, `sya`, or `shya`.
-- Sokuon (`っ`) and small-kana decomposition: `いらっしゃいませ` accepts `irasshaimase`, `irassyaimase`, or explicit small-kana spellings such as `iraltusyaimase` and `iraxtusyaimase`. As soon as you type `iraltusy`, the hint underneath switches smoothly to `iraltusyaimase` and underlines `a` next.
+- Sokuon (`っ`) and small-kana decomposition: `いらっしゃいませ` accepts `irasshaimase`, `irassyaimase`, or explicit small-kana spellings such as `iraltusyaimase` and `iraxtusyaimase`. As soon as you type `iraltusy`, the sliding focus strip above the passage switches smoothly to `iraltusyaimase`, centers on `a`, and gently fades boundary letters as the window advances.
 - Smart `ん` handling: Before ordinary consonants (such as `すみません` or `せんぱい`), either single `n` or double `nn` works; before vowels, `y`-row kana, or at word end, type `nn` to mark the syllable break clearly.
 - Strict mode or native OS IME: Turn off `Lenient matching` under `Settings -> Japanese` if you want to drill a single fixed spelling, or switch `Input method` to `Japanese input method editor (IME)` to compose kana and kanji through Mozc, macOS Japanese IME, or Windows MS-IME.
 

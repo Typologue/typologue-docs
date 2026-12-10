@@ -40,7 +40,7 @@
 
 | 操作名称 | 用途与核心行为 |
 | --- | --- |
-| `lookup`、`lookupKanji`、`examples` | `< 5 ms` 索引化词义与词形还原检索（返回涵盖 `partOfSpeech`、`entity`、`lexical`、`publisherGrade` 与 `levelAssignments` 的多维分级）、日语词内各汉字 KANJIDIC2 笔画音训查询，以及扩展包最多 4 条带贡献者署名的 Tatoeba 双语例句检索。 |
+| `lookup`、`lookupKanji`、`examples` | `< 5 ms` 索引化词义与词形还原检索（返回涵盖 `partOfSpeech`、`entity`、`lexical`、`publisherGrade` 与 `levelAssignments` 的多维分级）、日语词内各汉字 KANJIDIC2 笔画音训查询，以及已安装语言包中最多 4 条带贡献者署名的 Tatoeba 双语例句检索。 |
 | `speak`、`speakOverview`、`speakPersonalSource`、`speakPersonalWord` | 按“随包原声录音 -> `Sherpa-ONNX` 神经语音 -> 系统离线语音”优先级（支持日语 `speechReading` 口语长音及主题助词 `wa` 读法）返回单词、句子、整段课文（或有序 `sentenceClips`）、经 `speechDigest` 校验的生成摘要以及收藏/词典词条的音频数据 URL。 |
 | `reviewVocabulary`、`reviewGrammarNotes`、`setReviewUnfamiliar` | 按词典义项（或未消歧词形+读音）归并全文词汇，按 `1..24` 句批次拉取已就绪语境语法说明，并幂等更新学习者的生词标记。 |
 | `listArticleElements`、`listPersonalOccurrences`、`listRelatedExpressions`、`getRelatedGrammarSuggestions`、`listLexicalRelations`、`setCrossArticleReview` | 在`本篇`或`已学课文`范围内按每页最多 40 条检索词汇与语法（支持 `wordGroup`、`expressionsOnly`、`level` 及 `appearance`/`form` 排序，返回索引 `coverage` 与 `omittedSources`）；查询最多 8 处跨篇出现位置（区分 `confirmed` 与 `candidate`）、目录语法关联、按需本地模型相近句型对比以及词典/WordNet/CMUdict 词汇关系；开关跨课文复习索引。 |

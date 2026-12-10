@@ -4,9 +4,9 @@ Typologue builds and starts without bundled corpora (`Pack::empty`), loading all
 
 ## Four External Resource Packages and Atomic Installation
 
-`typologue-resources` organizes external packages into `language-packs/` (`starter`, `expanded`, and single-language exchange `.typopack` builds), `language-models/` (GGUF archives), `translation-models/` (Git-LFS-tracked `CTranslate2` INT8 `.tar` archives for `ja-en`, `en-zh-CN`, and `ko-en`), and `speech-models/` (Git-LFS-tracked `Sherpa-ONNX` VITS `.tar` archives for English VCTK and Korean Mimic 3 KSS).
+`typologue-resources` organizes external packages strictly by language into `language-packs/` (per-language full Language Packs `typologue-lang-<lang>.typopack` and optional per-language Corpus Packs `typologue-corpus-<lang>.typopack`), `language-models/` (GGUF archives), `translation-models/` (Git-LFS-tracked `CTranslate2` INT8 `.tar` archives for `ja-en`, `en-zh-CN`, and `ko-en`), and `speech-models/` (Git-LFS-tracked `Sherpa-ONNX` VITS `.tar` archives for English VCTK and Korean Mimic 3 KSS).
 
-The standard multilingual `.typopack` bundles 14 graded Japanese/English/Korean short lessons, 2 complete public-domain Japanese novels, indexed SQLite dictionaries (`JMdict` / `Tomoshi`, `ECDICT` / `WordNet 3.1` / `CMUdict`, `KRDict`, `KANJIDIC2`), `Lindera` IPADIC morphology, grammar and level catalogs, `romaji/japanese-romaji.json`, `harness/*.json` model rules, and `48 kHz` WAV / publisher MP3 audio.
+Each Language Pack carries a complete offline SQLite dictionary (`JMdict` / `Tomoshi` / `KANJIDIC2` / `OpenJLPT` for `ja`, `ECDICT` / `WordNet 3.1` / `CMUdict` for `en`, `KRDict` for `ko`), `Tatoeba` sentence pairs, grammar and level catalogs, and script-specific modules (`Lindera` IPADIC morphology and `romaji/japanese-romaji.json` for `ja`). Optional Corpus Packs add graded short lessons, situational dialogues, complete public-domain novels, and `48 kHz` WAV / publisher MP3 audio. The engine (`Pack::open_many`) layers any combination of active per-language packs simultaneously via read-only `ATTACH DATABASE` views and per-pack active markers (`active-packs`).
 
 Under `app/src-tauri/src/resource_install/` (`resource_install.rs`, `releases.rs`, `journal.rs`, `progress.rs`), every archive import runs an interruptible, crash-recoverable transaction:
 

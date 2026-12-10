@@ -39,7 +39,7 @@ Place the optional live pace, accuracy and rejected-input count between the time
 
 Use the sentence, word-card and grammar tabs in the panel below the passage.
 
-Keep kana and display romaji aligned to both cells of 吾輩. Keep contextual words together when possible, use verified slices on a forced break, and render neko as dark n, focused underlined e and lighter ko. Show `ha (wa)` above the topic particle は and `ha` in its direct key hint. Show `nn` in the direct key hint for ん. Use contextual speaker icons and keep pace informational.
+Place the large sliding focus typing sequence strip directly above the passage lines beside the current-sentence speaker (`<= 6` letters on portrait phones, centered around the active key, with edge letters fading smoothly in opacity while the next expected key stays bold, underlined, and at full opacity). Keep kana and display romaji aligned to both cells of 吾輩 above the passage text, without cramped inline key hints underneath words. Keep contextual words together when possible, use verified slices on a forced break, show `ha (wa)` above the topic particle は, and map `ha` / `nn` in the sliding key sequence. Use contextual speaker icons and keep pace informational.
 
 When resuming or typing, keep the active word and its key hint in the visible passage. Manual scrolling can browse elsewhere in the passage. Continue following the target on the next input gesture.
 

@@ -20,19 +20,19 @@
   <text x="216" y="52" font-size="26" font-weight="700" fill="#25233A" text-anchor="start">离线资源</text>
   <rect x="1036" y="20" width="132" height="44" rx="9" fill="#EEEBFE"/>
   <text x="1102.0" y="47.0" font-size="14" font-weight="650" fill="#5142BA" text-anchor="middle">导入资源</text>
-  <text x="216" y="113" font-size="16" font-weight="700" fill="#25233A" text-anchor="start">语言包</text>
+  <text x="216" y="113" font-size="16" font-weight="700" fill="#25233A" text-anchor="start">语言包与语料包</text>
   <text x="730" y="113" font-size="16" font-weight="700" fill="#25233A" text-anchor="start">模型与语音</text>
   <rect x="216" y="129" width="484" height="100" rx="13" fill="#FFFFFF" stroke="#E2E1EB"/>
-  <text x="231" y="155" font-size="16" font-weight="700" fill="#25233A" text-anchor="start">日语资料包</text>
-  <text x="231" y="176" font-size="13" font-weight="400" fill="#5C5A72" text-anchor="start">辞典 · 语法 · 分级</text>
+  <text x="231" y="155" font-size="16" font-weight="700" fill="#25233A" text-anchor="start">日语语言包</text>
+  <text x="231" y="176" font-size="13" font-weight="400" fill="#5C5A72" text-anchor="start">辞典 · 语法 · 罗马音 · 分级</text>
   <text x="231" y="198" font-size="13" font-weight="550" fill="#25233A" text-anchor="start">占用 853.8 MB</text>
   <g transform="translate(609 142) scale(0.7083)" fill="#23684E" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></g>
   <text x="632" y="156" font-size="13" font-weight="550" fill="#23684E" text-anchor="start">已安装</text>
   <rect x="614" y="175" width="74" height="44" rx="9" fill="#FFFFFF" stroke="#E2E1EB"/>
   <text x="651.0" y="202.0" font-size="14" font-weight="650" fill="#25233A" text-anchor="middle">管理</text>
   <rect x="216" y="242" width="484" height="100" rx="13" fill="#FFFFFF" stroke="#E2E1EB"/>
-  <text x="231" y="268" font-size="16" font-weight="700" fill="#25233A" text-anchor="start">韩语资料包</text>
-  <text x="231" y="289" font-size="13" font-weight="400" fill="#5C5A72" text-anchor="start">辞典 · 入门对话</text>
+  <text x="231" y="268" font-size="16" font-weight="700" fill="#25233A" text-anchor="start">日语语料包</text>
+  <text x="231" y="289" font-size="13" font-weight="400" fill="#5C5A72" text-anchor="start">课文 · 名著 · 朗读音频</text>
   <text x="231" y="311" font-size="13" font-weight="550" fill="#25233A" text-anchor="start">发布包 12.3 MB</text>
   <rect x="614" y="288" width="74" height="44" rx="9" fill="#EEEBFE"/>
   <text x="651.0" y="315.0" font-size="14" font-weight="650" fill="#5142BA" text-anchor="middle">导入</text>

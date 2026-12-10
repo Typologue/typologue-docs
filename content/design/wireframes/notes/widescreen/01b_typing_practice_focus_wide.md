@@ -29,7 +29,7 @@ Keep dialogue turns readable on the same passage sheet. Show the source speaker'
 
 Hide the navigation rail and analytical sidebar. Keep the title, exit button and progress line at the top while the passage scrolls. Align the title and exit to the window edges above the centered reading sheet. The exit includes Esc. Keyboard exit returns focus to the visible Standard Study mode button.
 
-Preserve the same word alignment, partial input and nn rule. Keep only number-free progress, retry, lookup, localized speaker and explicit exit in the passage view.
+Preserve the large top-of-passage sliding focus typing strip (`<= 12` letters on widescreen desktops with edge opacity fade), word alignment, partial input, and `nn` rule. Keep only number-free progress, retry, lookup, localized speaker, and explicit exit in the passage view.
 
 When resuming or typing, keep the active word and its key hint in the visible passage below the header. Manual scrolling can browse elsewhere in the passage. Continue following the target on the next input gesture.
 
