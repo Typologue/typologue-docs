@@ -1,4 +1,4 @@
-# 离线副本已移除 (Portrait)
+# Offline Copy Removed (Portrait)
 
 [SVG](../../mobile/02h_removed_copy.svg) · [Widescreen](../widescreen/02h_removed_copy_wide.md) · [Gallery](../../preview.html#removed-copy)
 

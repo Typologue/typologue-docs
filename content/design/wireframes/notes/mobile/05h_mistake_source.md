@@ -1,4 +1,4 @@
-# 错词原句 (Portrait)
+# Mistake Source (Portrait)
 
 Inspect the exact source occurrence for the word in the current drill.
 

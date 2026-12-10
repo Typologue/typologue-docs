@@ -1,4 +1,4 @@
-# 课文解读设置 (Widescreen)
+# Passage Analysis Settings (Widescreen)
 
 Manage summary, grammar and vocabulary visibility and open supporting resources.
 

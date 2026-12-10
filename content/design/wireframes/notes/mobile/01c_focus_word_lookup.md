@@ -1,4 +1,4 @@
-# 专注查词 (Portrait)
+# Focus Word Lookup (Portrait)
 
 Inspect the active word in a transient card while staying in Focus Mode.
 

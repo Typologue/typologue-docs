@@ -1,4 +1,4 @@
-# 模型路由 (Widescreen)
+# Model Routing (Widescreen)
 
 Assign each LLM-assisted scenario independently to a local provider or a configured remote API profile, model, and thinking-depth setting.
 

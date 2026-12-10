@@ -1,4 +1,4 @@
-# 远端 API 配置 (Widescreen)
+# Remote API Profiles (Widescreen)
 
 Manage optional third-party LLM API keys and subscription sign-in profiles in one unified place.
 

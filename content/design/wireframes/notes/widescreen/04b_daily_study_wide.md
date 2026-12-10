@@ -1,4 +1,4 @@
-# 每日学习量 (Widescreen)
+# Daily Study Target (Widescreen)
 
 Set the target in characters or words for a selected learning language.
 

@@ -1,4 +1,4 @@
-# 正在导入 (Portrait)
+# Importing Resource (Portrait)
 
 Track validation and the local installation of the selected resource.
 

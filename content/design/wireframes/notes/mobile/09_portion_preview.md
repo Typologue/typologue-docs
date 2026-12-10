@@ -1,4 +1,4 @@
-# 长文选段 (Portrait)
+# Portion Preview (Portrait)
 
 Preview and edit a long-work study range before beginning a new portion.
 

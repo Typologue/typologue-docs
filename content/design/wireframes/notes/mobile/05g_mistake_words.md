@@ -1,4 +1,4 @@
-# 错词练习 (Portrait)
+# Mistake Words (Portrait)
 
 Retry a word from the learner's committed mistakes and inspect its original occurrences.
 

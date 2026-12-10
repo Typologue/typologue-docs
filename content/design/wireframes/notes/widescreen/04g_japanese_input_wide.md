@@ -1,4 +1,4 @@
-# 日语输入方式 (Widescreen)
+# Japanese Input Mode (Widescreen)
 
 Set the input mode for future Japanese practice plans.
 

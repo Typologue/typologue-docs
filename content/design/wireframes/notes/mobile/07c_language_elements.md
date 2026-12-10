@@ -1,4 +1,4 @@
-# 语言要素 (Portrait)
+# Language Elements (Portrait)
 
 Explore optional groups and related expressions within an article or across studied articles.
 

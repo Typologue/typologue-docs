@@ -1,4 +1,4 @@
-# 存储管理 (Widescreen)
+# Storage Management (Widescreen)
 
 Inspect local data totals and open details for individual resources or article caches.
 

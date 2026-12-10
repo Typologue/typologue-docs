@@ -1,4 +1,4 @@
-# 语法准备中 (Widescreen)
+# Grammar Pending (Widescreen)
 
 Show a valid grammar card while further points for the same sentence arrive.
 

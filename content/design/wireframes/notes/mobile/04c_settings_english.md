@@ -1,4 +1,4 @@
-# 设置（英语） (Portrait)
+# Settings — English (Portrait)
 
 Edit shared preferences and the selected English learning profile.
 

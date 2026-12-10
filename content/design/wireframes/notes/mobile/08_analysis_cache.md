@@ -1,4 +1,4 @@
-# 文章缓存 (Portrait)
+# Article Cache (Portrait)
 
 Compare article sizes and choose cache actions for an article or the entire cache.
 

@@ -1,4 +1,4 @@
-# 确认清除解读 (Portrait)
+# Confirm Clear Analysis (Portrait)
 
 Confirm removal of disposable analysis for the selected scope.
 

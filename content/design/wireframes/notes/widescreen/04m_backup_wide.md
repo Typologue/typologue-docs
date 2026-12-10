@@ -1,4 +1,4 @@
-# 备份与恢复 (Widescreen)
+# Backup and Restore (Widescreen)
 
 Export a portable backup, restore one, or export a separate mistake report.
 

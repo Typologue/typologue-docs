@@ -1,4 +1,4 @@
-# 语言要素 (Widescreen)
+# Language Elements (Widescreen)
 
 Explore optional groups and related expressions within an article or across studied articles.
 

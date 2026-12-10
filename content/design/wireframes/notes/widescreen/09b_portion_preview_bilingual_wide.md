@@ -1,4 +1,4 @@
-# 双语选段 (Widescreen)
+# Bilingual Portion Preview (Widescreen)
 
 Inspect the same selection using source text and one translation.
 

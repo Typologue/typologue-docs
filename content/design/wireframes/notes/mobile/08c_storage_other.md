@@ -1,4 +1,4 @@
-# 其他本地数据 (Portrait)
+# Other Local Data (Portrait)
 
 Explain the remaining occupied bytes through item sizes for preserved and temporary local data.
 

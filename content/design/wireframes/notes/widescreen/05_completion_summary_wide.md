@@ -1,4 +1,4 @@
-# 课文回顾 (Widescreen)
+# Article Review (Widescreen)
 
 Review the original passage, completion information and any ready overview.
 

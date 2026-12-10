@@ -1,4 +1,4 @@
-# 设置（英语） (Widescreen)
+# Settings — English (Widescreen)
 
 Edit shared preferences and the selected English learning profile.
 

@@ -1,4 +1,4 @@
-# 存储管理 (Portrait)
+# Storage Management (Portrait)
 
 Inspect local data totals and open details for individual resources or article caches.
 

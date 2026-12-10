@@ -1,4 +1,4 @@
-# 管理朗读语音包 (Portrait)
+# Manage Voice Pack (Portrait)
 
 Manage the installed 日语朗读语音 selected from the catalog or storage.
 

@@ -1,4 +1,4 @@
-# 收藏与跨篇复习 (Portrait)
+# Saved Items and Cross-Article Review (Portrait)
 
 Read a saved word and connect its attested occurrences across articles.
 

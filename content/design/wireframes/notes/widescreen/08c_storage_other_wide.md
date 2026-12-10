@@ -1,4 +1,4 @@
-# 其他本地数据 (Widescreen)
+# Other Local Data (Widescreen)
 
 Explain the remaining occupied bytes through item sizes for preserved and temporary local data.
 

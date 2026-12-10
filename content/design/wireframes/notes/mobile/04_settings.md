@@ -1,4 +1,4 @@
-# 设置（日语） (Portrait)
+# Settings — Japanese (Portrait)
 
 Edit shared preferences and the selected Japanese learning profile.
 

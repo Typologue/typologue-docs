@@ -1,4 +1,4 @@
-# 确认清除解读 (Widescreen)
+# Confirm Clear Analysis (Widescreen)
 
 Confirm removal of disposable analysis for the selected scope.
 

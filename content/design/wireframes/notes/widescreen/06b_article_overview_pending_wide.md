@@ -1,4 +1,4 @@
-# 摘要准备中 (Widescreen)
+# Summary Pending (Widescreen)
 
 Open an article before its overview is available.
 

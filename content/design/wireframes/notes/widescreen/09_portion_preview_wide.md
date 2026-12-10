@@ -1,4 +1,4 @@
-# 长文选段 (Widescreen)
+# Long-Work Portion Preview (Widescreen)
 
 Preview and edit a long-work study range before beginning a new portion.
 

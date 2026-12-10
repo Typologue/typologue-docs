@@ -1,4 +1,4 @@
-# 编辑笔记 (Portrait)
+# Edit Note (Portrait)
 
 Create or edit a personal note anchored to a known element or occurrence.
 

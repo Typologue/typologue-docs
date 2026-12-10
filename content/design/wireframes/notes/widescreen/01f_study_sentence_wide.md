@@ -1,4 +1,4 @@
-# 当前句子 (Widescreen)
+# Current Sentence (Widescreen)
 
 Open the sentence panel for the active target in Standard Study.
 

@@ -1,4 +1,4 @@
-# 摘要准备中 (Portrait)
+# Summary Pending (Portrait)
 
 Open an article before its overview is available.
 

@@ -1,4 +1,4 @@
-# 语法回顾 (Widescreen)
+# Grammar Review (Widescreen)
 
 Review all available constructions and their anchored sentences.
 

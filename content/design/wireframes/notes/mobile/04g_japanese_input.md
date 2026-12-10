@@ -1,4 +1,4 @@
-# 日语输入方式 (Portrait)
+# Japanese Input Mode (Portrait)
 
 Set the input mode for future Japanese practice plans.
 

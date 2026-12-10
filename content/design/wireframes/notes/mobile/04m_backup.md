@@ -1,4 +1,4 @@
-# 备份与恢复 (Portrait)
+# Backup & Restore (Portrait)
 
 Export a portable backup, restore one, or export a separate mistake report.
 

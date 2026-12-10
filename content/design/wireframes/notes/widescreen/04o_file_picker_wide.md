@@ -1,4 +1,4 @@
-# 选择备份文件 (Widescreen)
+# Choose Backup File (Widescreen)
 
 Show the host open-file handoff for a portable backup.
 

@@ -1,4 +1,4 @@
-# 课文原句 (Widescreen)
+# Passage Occurrence (Widescreen)
 
 Open the real source sentence anchored by a card, note or grammar point.
 

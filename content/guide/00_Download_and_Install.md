@@ -1,0 +1,82 @@
+# 00. Download and Install: Application and Offline Language Packs
+
+Typologue distributes the **application** and **offline language resources** separately. The installer stays lightweight and ships without bundled corpora or language packs: you can paste text or import an article immediately after launch, and download official language packs, offline translation models, or neural speech voices whenever you need them.
+
+## 1. Download and Install the Application
+
+Download the package for your platform from the official application repository:
+
+- Official releases: [Typologue App Releases (GitHub)](https://github.com/Typologue/typologue-app/releases)
+- Latest CI build artifacts: [Typologue App Actions (GitHub)](https://github.com/Typologue/typologue-app/actions)
+
+### Choosing Between Web and Flutter Editions
+
+Every platform ships both **Web** and **Flutter** editions with identical features and the same shared Rust engine:
+
+- **Web edition (recommended for most learners)**: Smaller download size and native desktop font rendering.
+- **Flutter edition**: Pixel-consistent rendering across desktop and mobile platforms.
+
+### Platform Installation Guide
+
+| Platform | Recommended Package | Installation and Launch |
+| --- | --- | --- |
+| Windows | `Typologue_*_x64-setup.exe` or `.msi` | Run the installer and launch Typologue from the Start menu, or use the portable browser `.tar` package. |
+| macOS | `Typologue_*_aarch64.dmg` / `x64.dmg` | Open the disk image and drag `Typologue.app` into Applications, or use the portable browser `.tar` package. |
+| Linux (Debian / Ubuntu 22.04+) | `Typologue_*_amd64-web.deb` / `-flutter.deb` | Install via `sudo apt install ./Typologue_0.1.5_amd64-web.deb` and launch from your application menu. |
+| Linux / Cross-Desktop Browser Mode | `Typologue-browser-web-*.tar` | No desktop GUI runtime required. Extract and run `node typologue/launch.mjs`, then open the printed loopback URL (`127.0.0.1`) in Chrome or Firefox. |
+| Android (11+ / ARM64) | `Typologue_*_aarch64-web.apk` / `-flutter.apk` | Transfer to your phone or tablet and install. Supports both Bluetooth/USB physical keyboards and virtual IMEs. |
+| iOS / iPadOS (ARM64) | `Typologue_*_arm64-web.ipa` / `-flutter.ipa` | Sideload with your own signing certificate or sign and install locally via Xcode. |
+
+Example for Linux portable browser mode:
+
+```bash
+mkdir typologue && tar -xf Typologue-browser-web-x86_64-unknown-linux-gnu.tar -C typologue
+node typologue/launch.mjs
+# Optional custom port and data directory:
+node typologue/launch.mjs --port 18420 --data-dir ~/TypologueData
+```
+
+## 2. Download and Import Offline Language Packs (`.typopack`)
+
+Offline language packs add curated graded lessons, complete public-domain literary works, indexed offline dictionaries (JMdict / Tomoshi, ECDICT / WordNet / CMUdict, KRDict), KanjiVG component decompositions, grammar catalogs, lenient Japanese romaji rules, and bundled lesson recordings.
+
+### Step 1: Download a Language Pack
+
+Download a `.typopack` archive and its `SHA256SUMS` file from the official resources repository:
+
+- Language pack releases: [Typologue Resources Releases (GitHub)](https://github.com/Typologue/typologue-resources/releases)
+
+Choose the edition that fits your needs:
+
+| Edition | Typical Size | Contents and Recommended Audience |
+| --- | --- | --- |
+| `typologue-starter-*.typopack` (recommended) | ~170–180 MB | 14 curated lessons across Japanese, English, and Korean, 2 complete public-domain Japanese works, core offline dictionaries, lenient Japanese romaji rules, and lesson audio. Best for most learners. |
+| `typologue-expanded-*.typopack` | ~840–850 MB | Everything in `starter` plus complete full-size offline dictionaries and the searchable Tatoeba parallel sentence corpus for advanced lookup. |
+| Single-language exchange packs (for example `typologue-korean-starter-*.typopack`) | ~12 MB+ | Dictionary and starter lessons for a single target language to minimize disk usage. |
+
+Optionally verify the download checksum before importing:
+
+```bash
+sha256sum -c SHA256SUMS
+```
+
+### Step 2: Import Inside Typologue
+
+1. Launch Typologue and open **Resources** in the main navigation.
+2. Select **Import resource** and choose the downloaded `.typopack` file in the system file picker.
+3. Review the pack title, version, integrity check, and estimated storage size, then confirm the import.
+4. Restart Typologue (or reload the page in browser mode) when prompted. Your lessons, complete works, and offline dictionaries are now ready under **Practice** and **Discover**.
+
+> Tip: You can enable automatic removal of the source archive after verified installation, or delete the original `.typopack` file manually once the import succeeds.
+
+## 3. Optional Offline Models
+
+Beyond language packs, Typologue supports three optional offline model families, all managed through **Resources -> Import resource**:
+
+- **Dedicated offline translation models (`TranslationModel`, `.tar`)**: Hosted via Git LFS under [typologue-resources/translation-models](https://github.com/Typologue/typologue-resources/tree/main/translation-models) (`ja-en`, `en-zh-CN`, and `ko-en` INT8 CTranslate2 archives, ~83–86 MB each). Pair with a local CTranslate2 runner to translate arbitrary sentences offline without a large language model.
+- **Offline neural speech packs (`SpeechModel`, `.tar`)**: Hosted via Git LFS under [typologue-resources/speech-models](https://github.com/Typologue/typologue-resources/tree/main/speech-models) (English VCTK and Korean Mimic 3 KSS Sherpa-ONNX VITS archives, ~64–77 MB each). When no neural voice is installed, Typologue automatically falls back to packaged audio or OS system voices.
+- **Local language models (`LanguageModel`, GGUF)**: Enables completely offline passage overviews, contextual sense disambiguation, and contextual grammar suggestions (Qwen2.5-1.5B or Qwen3-4B Q4_K_M recommended). Fetch and package weights with the scripts in `typologue-resources`, or configure an optional remote LLM API / provider subscription under **Settings -> Remote Models** instead (see [03. Import Content, Resources, Remote Models, and Backup](03_Import_Resources_Settings_and_Backup.md)).
+
+## Next Step
+
+Once Typologue (and any desired language pack) is installed, continue to [01. Core Study Workflow](01_Core_Study_Workflow.md) to start your first typing session.

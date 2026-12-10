@@ -1,4 +1,4 @@
-# 每日学习量 (Portrait)
+# Daily Study Target (Portrait)
 
 Set the target in characters or words for a selected learning language.
 

@@ -1,4 +1,4 @@
-# 添加参考语言 (Widescreen)
+# Add Reference Language (Widescreen)
 
 Add a language to the global reference library.
 

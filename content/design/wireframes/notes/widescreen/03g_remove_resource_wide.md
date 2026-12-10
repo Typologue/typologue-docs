@@ -1,4 +1,4 @@
-# 确认卸载资源 (Widescreen)
+# Confirm Resource Uninstall (Widescreen)
 
 Confirm uninstall of the exact installed release selected on a management screen.
 

@@ -1,4 +1,4 @@
-# 确认恢复备份 (Widescreen)
+# Confirm Backup Restore (Widescreen)
 
 Confirm the scoped replacement after the selected backup has been validated.
 

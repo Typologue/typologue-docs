@@ -1,4 +1,4 @@
-# 课文原句 (Portrait)
+# Original Sentence (Portrait)
 
 Open the real source sentence anchored by a card, note or grammar point.
 

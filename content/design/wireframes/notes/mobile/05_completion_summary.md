@@ -1,4 +1,4 @@
-# 课文回顾 (Portrait)
+# Article Review (Portrait)
 
 Review the original passage, completion information and any ready overview.
 

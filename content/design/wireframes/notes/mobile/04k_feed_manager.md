@@ -1,4 +1,4 @@
-# 资讯来源 (Portrait)
+# Feed Sources (Portrait)
 
 Manage public feed preferences and open the local source editor.
 

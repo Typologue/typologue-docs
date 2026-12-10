@@ -1,4 +1,4 @@
-# 发现与导入 (Portrait)
+# Discover and Import (Portrait)
 
 Find saved-source articles or start a local text or URL import.
 

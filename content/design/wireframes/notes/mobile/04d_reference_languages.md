@@ -1,4 +1,4 @@
-# 参考语言 (Portrait)
+# Reference Languages (Portrait)
 
 Maintain the ordered global library and per-learning-language override.
 

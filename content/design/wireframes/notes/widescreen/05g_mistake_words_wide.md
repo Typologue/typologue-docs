@@ -1,4 +1,4 @@
-# 错词练习 (Widescreen)
+# Mistake Words (Widescreen)
 
 Retry a word from the learner's committed mistakes and inspect its original occurrences.
 

@@ -1,4 +1,4 @@
-# 添加参考语言 (Portrait)
+# Add Reference Language (Portrait)
 
 Add a language to the global reference library.
 

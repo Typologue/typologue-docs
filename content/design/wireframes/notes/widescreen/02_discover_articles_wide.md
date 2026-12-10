@@ -1,4 +1,4 @@
-# 发现与导入 (Widescreen)
+# Discover and Import (Widescreen)
 
 Find saved-source articles or start a local text or URL import.
 

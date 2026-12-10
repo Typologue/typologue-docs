@@ -1,4 +1,4 @@
-# 打字统计 (Widescreen)
+# Typing Statistics (Widescreen)
 
 Set the shared visibility and pace unit for live typing statistics during Standard Study.
 

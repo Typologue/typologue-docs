@@ -1,4 +1,4 @@
-# 选择资源文件 (Widescreen)
+# Choose Resource File (Widescreen)
 
 Choose a manually obtained resource file using the system file picker.
 

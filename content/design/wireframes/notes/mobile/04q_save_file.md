@@ -1,4 +1,4 @@
-# 保存导出文件 (Portrait)
+# Save Export File (Portrait)
 
 Choose a local filename and destination for a backup or CSV report.
 

@@ -1,4 +1,4 @@
-# 设置（韩语） (Widescreen)
+# Settings — Korean (Widescreen)
 
 Edit shared preferences and the selected Korean learning profile.
 

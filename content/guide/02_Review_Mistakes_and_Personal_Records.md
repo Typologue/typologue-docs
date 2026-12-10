@@ -1,70 +1,70 @@
-# 02. 巩固复习、错词练习与个人记录
+# 02. Review, Mistake Words, and Personal Records
 
-打完一篇课文只是理解的起点。Typologue 在练完课文后自动衔接到「课文回顾」，并将你练过的错词、收藏的词条、写下的笔记以及跨课出现的语言要素串联成可持续复盘的个人本地知识库。
+Finishing typing an article is just the starting point of comprehension. Once you complete a passage, Typologue transitions automatically to "Review article" and connects your mistyped words, favorited entries, personal notes, and recurring cross-article language elements into a local personal knowledge base built for ongoing review.
 
-## 2.1 完成回顾：课文、单词与语法三栏精读
+## 2.1 Post-Practice Review: Intensive Review of Article, Words, and Grammar
 
-完成一篇短课或长文片段的最后一句后，软件自动跳转至「课文回顾」（日后也可从「我的练习 -> 已学课文 -> 查看回顾」随时重新打开）。顶部指标卡展示本次练习的用时、节奏、准确率、错误输入次数、字符数、词数与句数。
+After you finish typing the final sentence of a short lesson or a long-work portion, the app opens "Review article" automatically (you can also reopen it anytime via "My Practice -> Studied articles -> Review"). The summary metrics card at the top displays your study time, pace, accuracy, input errors, character count, word count, and sentence count for that session.
 
-### 课文页
+### Article Tab
 
-重温整篇已练课文、读音注音与语言包摘要，支持一键整篇朗读；如果本课属于系列课程（如 VOA 英语连续课程或日语咖啡馆对话），顶部会直接出现「下一课」按钮方便无缝续学：
+Revisit the full practiced passage along with reading annotations and the language-pack summary, with one-click read-aloud for the entire article. If the lesson belongs to a multi-lesson series (such as sequential VOA English lessons or Japanese café dialogues), a "Next lesson" button appears directly at the top so you can continue seamlessly:
 
-![课文回顾 · 课文页](../screenshots/web-review-passage-wide.png)
+![Article Review · Article tab](../screenshots/web-review-passage-wide.png)
 
-### 单词页
+### Words Tab
 
-集中列出本课出现的全部词汇。点击任意词项查看完整释义、允许的输入变体与出现原句；对仍感生疏的词可以标记为「不熟悉」以便重点复盘：
+Lists every word appearing in the lesson in one place. Click any entry to view its full definitions, accepted input variants, and original sentences; words that still feel unfamiliar can be marked as unfamiliar ("Mark unfamiliar") for focused follow-up review:
 
-![课文回顾 · 单词页](../screenshots/web-review-vocab-wide.png)
+![Article Review · Words tab](../screenshots/web-review-vocab-wide.png)
 
-### 语法页
+### Grammar Tab
 
-按句号（全部 / 第一句 / 第二句…）和课程等级筛选本课涉及的语法点。选中任意语法卡片后，右侧「原句」面板会高亮对应的原文区间，点击「查看课文」可一键跳回该句所在的完整上下文：
+Filter the grammar points covered in the lesson by sentence number (All / First sentence / Second sentence…) and curriculum level. Selecting any grammar card highlights the matching span in the "Original sentence" panel on the right, and clicking "View article" jumps straight back to that sentence in its full passage context:
 
-![课文回顾 · 语法页与原句高亮](../screenshots/web-review-grammar-wide.png)
+![Article Review · Grammar tab with original sentence highlighting](../screenshots/web-review-grammar-wide.png)
 
-## 2.2 单词详情页：变体、出处、收藏与笔记
+## 2.2 Word Detail Page: Variants, Source Passages, Favorites, and Notes
 
-无论是在标准练习右侧点击「查看单词」，还是在课文回顾中点进词条，都会打开独立的「单词」详情页：
+Whether you click "View word" in the right panel during Standard Study Mode or open an entry from "Review article", Typologue opens the dedicated "Word" detail page:
 
-![单词详情页（含发音、允许变体、收藏与编辑笔记）](../screenshots/web-word-detail-wide.png)
+![Word detail page (pronunciation, accepted variants, Favorites, and note editor)](../screenshots/web-word-detail-wide.png)
 
-在详情页你可以：
+On the detail page, you can:
 
-- 点击右上角喇叭反复跟读发音。
-- 查看「罗马字直输 · 允许变体」区域，直观了解该词可接受的常见拼法。
-- 点击「收藏」将词条收入个人收藏夹，或点击「编辑笔记」记录你自己的助记口诀、例句或易混辨析。
-- 点击下方「出现课文」卡片直接回看该词所在的完整原句段落。
+- Click the speaker icon in the top-right corner to replay the pronunciation and practice shadowing.
+- Inspect the "Direct romaji input · variants allowed" section to see all commonly accepted spellings for the word at a glance.
+- Click "Favorite" to save the entry to your personal Favorites, or click "Edit note" to jot down your own mnemonics, example sentences, or usage distinctions.
+- Click any card under "Appears in" below to jump directly back to the full original passage where the word occurs.
 
-## 2.3 错词练习：针对性攻克高频出错词
+## 2.3 Mistake Words: Targeted Practice for Frequently Mistyped Words
 
-日常练习中只要某词项出现过按键错误，引擎都会自动记录到对应学习语言的错词队列中。在「我的练习」顶部点击「错词练习」即可开启专项巩固：
+Whenever a keystroke error occurs on a word during regular practice, the engine automatically adds it to the mistake queue for that learning language. Click "Mistake Words" at the top of "My Practice" to start a targeted drill:
 
-![错词练习界面与来源课文跳转](../screenshots/web-mistakes-wide.png)
+![Mistake Words practice view and source-article navigation](../screenshots/web-mistakes-wide.png)
 
-- 页面逐一呈现曾打错的词条，直接输入对应按键后点击「检查」（或按回车键）核对；日语错词练习同样完整支持宽容罗马音匹配。
-- 拿不准时可点击「跳过此词」稍后再练，或点击下方「出现课文」回看该词在原文中的语境。
-- 如需外部整理，还可在「设置 -> 备份与恢复」中将错词记录导出为标准 CSV 表格。
+- Previously mistyped entries are presented one by one. Type the matching keys and click "Check" (or press Enter) to verify your answer; Japanese mistake practice also fully supports lenient Japanese romaji matching.
+- If you are unsure, click "Skip word" to revisit it later, or click "Appears in" below to review the word in its original context.
+- If you want to organize your records externally, you can also export your mistake list as a standard CSV file under "Settings -> Backup and restore".
 
-## 2.4 收藏与学习笔记
+## 2.4 Favorites and Study Notes
 
-点击左侧导航栏的「收藏」进入个人记录中心，顶部提供「单词」「语法」「句子」「笔记」四个分类标签：
+Click "Favorites" in the left navigation bar to open your personal records hub, organized into four category tabs at the top: "Words", "Grammar", "Sentences", and "Notes":
 
-![收藏页面（单词列表、详情、出现课文与笔记入口）](../screenshots/web-personal-favorites-wide.png)
+![Favorites page (word list, details, source passages, and notes access)](../screenshots/web-personal-favorites-wide.png)
 
-- 左侧列表显示已收藏项及其简要释义，选中后右侧同步展示朗读、允许变体、来源词典、出现课文以及已关联的个人笔记。
-- 点击右侧「笔记」卡片的铅笔图标即可随时补充或修改笔记；修改保存后自动关联到原始课文修订版，即便日后编辑原文也不会丢失定位。
-- Flutter 端与 Web 端保持相同的四标签结构与操作体验：
+- The left list displays your saved items along with brief definitions. Selecting an item updates the right panel with audio playback, accepted variants, source dictionary details, "Appears in" passages, and any attached personal notes.
+- Click the pencil icon on the "Notes" card on the right to add to or edit a note anytime. Saved changes stay anchored to the original article revision, so editing the article later will not lose the reference location.
+- The Flutter client shares the same four-tab structure and workflow as the Web client:
 
-![Flutter 端收藏页面](../screenshots/flutter-personal-wide.png)
+![Favorites page on the Flutter client](../screenshots/flutter-personal-wide.png)
 
-## 2.5 语言要素：跨课聚合检索与关系图谱
+## 2.5 Language Elements: Cross-Article Search and Relationship Graph
 
-在「课文回顾」右上角点击「语言要素」，即可对本篇或全部已学课文中的单词、语法和句子做结构化复盘：
+Click "Language elements" in the top-right corner of "Review article" for structured review across Words, Grammar, and Sentences from either the current article or all studied articles:
 
-![语言要素页面（范围切换、词性/等级/排序筛选与右栏详情）](../screenshots/web-elements-list-wide.png)
+![Language Elements page (scope switcher, part-of-speech/level/sort filters, and detail panel)](../screenshots/web-elements-list-wide.png)
 
-- 顶部可在「本篇」与「已学课文」之间切换范围。
-- 支持按词性分组（全部单词、名词、指示词及其他词性）、课程等级与排序方式（原文顺序等）快速筛查。
-- 当词条或语法点存在已收录的语义/语用对照关系（如日语礼貌请求与口语请求的对照）时，可切换至「图谱」视图直观浏览关联节点，并通过键盘方向键或点击在相关词条与原句间自由跳转。
+- Use the scope switcher at the top to toggle between "This article" and "Studied articles".
+- Quickly narrow entries by word group ("All words", "Noun", "Demonstrative", and "Other word groups"), curriculum level, and sort order (such as "Source order").
+- When a word or grammar point has cataloged semantic or pragmatic contrast relationships (such as polite vs. casual request forms in Japanese), switch to the "Graph" view to explore connected nodes visually and navigate freely between related items and their original sentences using arrow keys or clicks.

@@ -1,4 +1,4 @@
-# 课文解读设置 (Portrait)
+# Passage Analysis Settings (Portrait)
 
 Manage summary, grammar and vocabulary visibility and open supporting resources.
 

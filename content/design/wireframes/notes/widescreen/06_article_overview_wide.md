@@ -1,4 +1,4 @@
-# 课文概览 (Widescreen)
+# Article Overview (Widescreen)
 
 Show verified source text and a cached one-sentence summary before entering practice.
 

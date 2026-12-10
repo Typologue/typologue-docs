@@ -1,4 +1,4 @@
-# 收藏与跨篇复习 (Widescreen)
+# Saved Items and Cross-Article Review (Widescreen)
 
 Read a saved word and connect its attested occurrences across articles.
 

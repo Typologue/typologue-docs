@@ -1,62 +1,63 @@
-# Typologue 使用说明
+# Typologue User Guide
 
-Typologue 是一款本地优先、无干扰的外语阅读与打字学习应用。你可以通过逐句键入原版文学作品、日常情景对话或自行导入的外语文章，在沉浸阅读的同时同步完成听音、查词、语法理解与复习沉淀。所有学习进度、笔记、词典和离线语音全部保存在你的设备本地，无需注册账号，也不做任何速度竞赛或排行打扰。
+Typologue is a local-first, distraction-free foreign language reading and typing study app. By typing authentic literary works, everyday dialogues, or your own imported articles sentence by sentence, you can listen to audio, look up words, study grammar, and consolidate reviews alongside immersive reading. All study progress, notes, dictionaries, and offline speech live locally on your device—no account registration required, and no speed races or leaderboards to distract you.
 
-## 1. 获取与启动
+## 1. Installation and Launch
 
-Typologue 针对不同设备和使用习惯提供 Web 版（体积更轻、原生文本渲染）和 Flutter 版（跨平台像素级一致渲染）两套外观与功能完全对等的安装包。应用本身轻量化分发、初次启动不强制内置任何语料或语言包：你可以直接粘贴文本或导入 `.txt` / `.epub` / 网页开始练习，也可以随时在「资源 -> 导入资源」中按需加载外部获取的离线语言包（`.typopack`，如覆盖日语/英语/韩语课程、公版长文、离线词典与随包音频的 `starter` / `expanded` 包）、本地语言模型、专用翻译模型与神经朗读语音包。
+To suit different devices and preferences, Typologue offers two packages with identical appearance and full feature parity: the Web edition (smaller footprint with native text rendering) and the Flutter edition (pixel-consistent cross-platform rendering). The app itself ships lightweight with no mandatory bundled corpora or language packs on first launch: you can start practicing right away by pasting text or importing `.txt` / `.epub` / web pages, or load externally obtained offline language packs (`.typopack`, such as `starter` / `expanded` packs covering Japanese, English, and Korean lessons, public-domain long texts, offline dictionaries, and bundled audio), local language models, dedicated translation models, and neural TTS voice packs on demand via "Resources -> Import".
 
-### Linux 桌面原生安装包（`.deb`）
+### Linux Desktop Native Installer (`.deb`)
 
-适合 Ubuntu 22.04 LTS 及以上 Debian 系桌面用户，安装后直接从系统应用菜单启动：
+Designed for Ubuntu 22.04 LTS and newer Debian-based desktop distributions. After installation, launch Typologue directly from your system application menu:
 
 ```bash
-# Web 前端版（约 83 MB，推荐常规桌面使用）
+# Web frontend edition (~83 MB, recommended for standard desktop use)
 sudo apt install ./Typologue_0.1.5_amd64-web.deb
 
-# 或 Flutter 前端版（约 108 MB）
+# Or Flutter frontend edition (~108 MB)
 sudo apt install ./Typologue_0.1.5_amd64-flutter.deb
 ```
 
-### Linux 跨浏览器本地运行包（`.tar`）
+### Linux Cross-Browser Local Package (`.tar`)
 
-适合无需安装系统依赖、希望在 Chrome 或 Firefox 中使用的桌面用户。解压后运行启动脚本，终端会输出一次性本地访问地址（仅监听 `127.0.0.1`）：
+Designed for desktop users who prefer running Typologue in Chrome or Firefox without installing system dependencies. Extract the archive and run the launch script; the terminal prints a one-time local URL (listening only on `127.0.0.1`):
 
 ```bash
 mkdir typologue && tar -xf Typologue-browser-web-x86_64-unknown-linux-gnu.tar -C typologue
 node typologue/launch.mjs
 ```
 
-如需指定自定义数据目录或端口，可附加参数：
+To specify a custom data directory or port, pass the corresponding flags:
 
 ```bash
 node typologue/launch.mjs --port 18420 --data-dir ~/TypologueData
 ```
 
-### Android 手机与平板（ARM64 `.apk`）
+### Android Phones and Tablets (ARM64 `.apk`)
 
-将 `Typologue_0.1.5_aarch64-web.apk` 或 `Typologue_0.1.5_aarch64-flutter.apk` 传输到 Android 11（API 30）及以上 ARM64 设备并安装即可离线使用。手机端支持外接蓝牙/USB 物理键盘直打，也支持配合系统虚拟键盘与输入法练习。
+Transfer `Typologue_0.1.5_aarch64-web.apk` or `Typologue_0.1.5_aarch64-flutter.apk` to an ARM64 device running Android 11 (API 30) or later and install it for offline use. Mobile builds support direct typing with external Bluetooth/USB physical keyboards as well as practicing with the system virtual keyboard and IME.
 
-## 2. 界面布局与主导航
+## 2. Interface Layout and Main Navigation
 
-Typologue 会根据窗口宽度自动切换布局：宽屏（桌面、平板横屏）在左侧显示 5 项导航栏，窄屏（手机竖屏）自动切换到底部导航栏。
+Typologue automatically adapts its layout to the window width: widescreen views (desktops and landscape tablets) display a 5-item navigation rail on the left, while narrow views (portrait phones) switch automatically to a bottom navigation bar.
 
-![Typologue 主界面「我的练习」总览](../screenshots/web-practice-wide.png)
+![Typologue main screen overview showing My Practice](../screenshots/web-practice-wide.png)
 
-五个核心模块按日常学习流程串联：
+Five core sections connect your daily study workflow:
 
-- 练习：你的主工作台。集中展示「继续学习」断点、「已学课文」回顾入口、「可练习课文」、长文入口以及「错词练习」快捷按钮；右上角可随时切换当前学习语言（日语、英语、韩语）。
-- 发现：浏览内置分级短课、完整公版长文与 RSS/Atom 公开资讯源，支持关键词搜索、按来源筛选，并可通过「导入文本」添加自己的文本、TXT、EPUB 电子书或公开网页文章。
-- 收藏：集中管理学习过程中收藏的单词、语法、句子与个人笔记，随时点回原句上下文重温。
-- 资源：查看当前激活的语言包版本、朗读语音、系统/神经语音以及可选离线模型，进入「存储管理」按分类查看空间占用与清理缓存。
-- 设置：配置学习语言、每日学习量、参考语言顺序、界面语言、浅色/深色主题、日语注音与宽容匹配、通用打字选项、键盘快捷键、第三方远端大模型 API / 订阅登录与按场景模型路由以及本地备份与恢复。
+- Practice: Your main workspace. Brings together your "Continue Studying" resume point, "Studied Lessons" review entries, "Available Lessons", long-text entries, and a quick button for "Mistake Drill"; switch your active study language (Japanese, English, Korean) at any time from the top-right corner.
+- Discover: Browse graded short lessons, complete public-domain long texts, and public RSS/Atom feeds with keyword search and source filtering, or add your own text, TXT files, EPUB ebooks, or public web articles via "Import Text".
+- Collection: Manage all saved Words, Grammar, Sentences, and personal notes from your studies in one place, and jump back to the original sentence context at any time.
+- Resources: Inspect the active language pack version, narration audio, system/neural TTS voices, and optional offline models, or open "Storage Management" to view disk usage by category and clear caches.
+- Settings: Configure your study language, daily study volume, reference language priority, interface language, light/dark theme, Japanese reading annotations and lenient matching, general typing options, keyboard shortcuts, third-party remote LLM API / provider-subscription sign-in with per-task model routing, and local backup and restore.
 
-## 3. 推荐学习路径与章节导航
+## 3. Recommended Learning Path and Chapter Guide
 
-初次上手建议按以下顺序体验完整闭环：
+If you are new to Typologue, we recommend following this order to experience the full study loop:
 
-1. [01. 核心学习流程：选课、打字、宽容输入与长文分段](01_Core_Study_Workflow.md)：从「发现课文」打开一节短对话或公版长文，熟悉课文概览、标准练习、日语宽容罗马音提示、专注模式和长文片段拖拽规划。
-2. [02. 巩固复习、错词练习与个人记录](02_Review_Mistakes_and_Personal_Records.md)：练完一课后在「课文回顾」里精读词汇与语法、点查汉字拆分、通过「错词练习」消灭易错词，并用「收藏」「笔记」与「语言要素」沉淀跨课知识。
-3. [03. 导入自定义内容、离线资源、远端大模型与备份](03_Import_Resources_Settings_and_Backup.md)：导入你喜欢的 TXT/EPUB/网页文章与资讯源，配置可选第三方大模型 API 或订阅账号并按场景分配模型与思考深度，调整每日学习目标、参考语言与深色外观，管理本地存储空间并定期导出 ZIP 备份。
+1. [00. Download and Install: Application and Offline Language Packs](00_Download_and_Install.md): Download the installer for your platform and any `.typopack` language pack (plus optional offline translation models, neural speech packs, or local language models) and import them under "Resources -> Import resource".
+2. [01. Core Study Workflow: Lesson Selection, Typing, Lenient Input, and Long-Text Segmentation](01_Core_Study_Workflow.md): Open a short dialogue or public-domain long text from "Discover" to get familiar with the lesson overview, Standard Study Mode, lenient Japanese romaji hints, Focus Mode, and drag-based long-text passage planning.
+3. [02. Review, Mistake Drills, and Personal Records](02_Review_Mistakes_and_Personal_Records.md): After finishing a lesson, study Words and Grammar closely in "Lesson Review", tap to inspect kanji decompositions, eliminate tricky terms with "Mistake Drill", and build cross-lesson knowledge with "Collection", "Notes", and "Language Elements".
+4. [03. Importing Custom Content, Offline Resources, Remote LLMs, and Backups](03_Import_Resources_Settings_and_Backup.md): Import your favorite TXT/EPUB/web articles and feeds, configure optional third-party LLM APIs or subscription accounts with per-task model routing and reasoning depth, adjust daily study goals, reference languages, and dark appearance, manage local storage, and export regular ZIP backups.
 
-如需查阅底层架构、源码模块与工程设计取舍，请参阅配套的 [Typologue 实现文档](../implementation/README.md)。
+For underlying architecture, source modules, and engineering trade-offs, see the companion [Typologue Technical Implementation](../implementation/README.md).

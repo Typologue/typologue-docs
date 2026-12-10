@@ -1,4 +1,4 @@
-# 错词原句 (Widescreen)
+# Mistake Source (Widescreen)
 
 Inspect the exact source occurrence for the word in the current drill.
 

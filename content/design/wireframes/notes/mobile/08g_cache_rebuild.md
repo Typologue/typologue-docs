@@ -1,4 +1,4 @@
-# 重新解析 (Portrait)
+# Re-parse Article (Portrait)
 
 Show the explicit rebuild of the selected passage’s derived cache.
 

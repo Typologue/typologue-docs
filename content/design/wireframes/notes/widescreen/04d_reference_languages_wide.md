@@ -1,4 +1,4 @@
-# 参考语言 (Widescreen)
+# Reference Languages (Widescreen)
 
 Maintain the ordered global library and per-learning-language override.
 

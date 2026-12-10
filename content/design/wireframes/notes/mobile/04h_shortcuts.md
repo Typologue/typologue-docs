@@ -1,4 +1,4 @@
-# 键盘快捷键 (Portrait)
+# Keyboard Shortcuts (Portrait)
 
 Review and customize known typing and playback actions.
 

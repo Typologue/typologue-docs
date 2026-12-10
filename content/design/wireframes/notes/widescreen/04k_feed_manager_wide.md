@@ -1,4 +1,4 @@
-# 资讯来源 (Widescreen)
+# Feed Sources (Widescreen)
 
 Manage public feed preferences and open the local source editor.
 

@@ -1,4 +1,4 @@
-# 管理本地语言模型 (Portrait)
+# Manage Local Language Model (Portrait)
 
 Manage the installed 课文解读模型 selected from the catalog or storage.
 

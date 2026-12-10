@@ -1,4 +1,4 @@
-# 长文片段完成 (Widescreen)
+# Portion Completion (Widescreen)
 
 Finish an accepted long-work range and choose a review or a subsequent portion.
 

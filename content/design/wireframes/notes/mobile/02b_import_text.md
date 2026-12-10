@@ -1,4 +1,4 @@
-# 导入课文（粘贴） (Portrait)
+# Import Article — Paste Text (Portrait)
 
 Create a preview from pasted source text and an explicit learning language.
 

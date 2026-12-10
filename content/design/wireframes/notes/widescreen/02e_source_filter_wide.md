@@ -1,4 +1,4 @@
-# 筛选资讯来源 (Widescreen)
+# Source Filter (Widescreen)
 
 Select an existing source filter or open source management.
 

@@ -1,4 +1,4 @@
-# 选择学习语言 (Widescreen)
+# Choose Learning Language (Widescreen)
 
 Pick the learning language in Settings, discovery, the daily target, references, import or the source editor.
 

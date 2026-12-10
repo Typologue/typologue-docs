@@ -1,4 +1,4 @@
-# 导入课文（网址） (Widescreen)
+# Import Article — Article URL (Widescreen)
 
 Review an article URL and its learning language before extraction.
 

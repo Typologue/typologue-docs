@@ -1,4 +1,4 @@
-# 专注模式 (Portrait)
+# Focus Mode (Portrait)
 
 Provide an uninterrupted single reading sheet during an active session. When romaji is visible, show `ha (wa)` above the topic particle は. Its active key hint is `ha`.
 

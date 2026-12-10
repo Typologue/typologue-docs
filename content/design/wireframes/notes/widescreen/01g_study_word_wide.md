@@ -1,4 +1,4 @@
-# 当前单词 (Widescreen)
+# Current Word (Widescreen)
 
 Open the compact Standard Study word panel beside partial typing.
 

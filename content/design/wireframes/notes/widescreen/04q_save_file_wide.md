@@ -1,4 +1,4 @@
-# 保存导出文件 (Widescreen)
+# Save Export File (Widescreen)
 
 Choose a local filename and destination for a backup or CSV report.
 

@@ -1,4 +1,4 @@
-# 我的练习 (Portrait)
+# My Practice (Portrait)
 
 Open the Practice destination and find unfinished and completed passages.
 

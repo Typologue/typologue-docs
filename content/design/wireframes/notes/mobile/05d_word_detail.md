@@ -1,4 +1,4 @@
-# 单词详情 (Portrait)
+# Word Detail (Portrait)
 
 Read a word’s sense, reading and anchored occurrences after opening a word card.
 

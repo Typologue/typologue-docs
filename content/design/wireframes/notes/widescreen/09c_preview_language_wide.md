@@ -1,4 +1,4 @@
-# 选择译文语言 (Widescreen)
+# Choose Translation Language (Widescreen)
 
 Choose which active reference language the bilingual preview shows.
 

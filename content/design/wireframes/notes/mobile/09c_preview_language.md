@@ -1,4 +1,4 @@
-# 选择译文语言 (Portrait)
+# Select Translation Language (Portrait)
 
 Choose which active reference language the bilingual preview shows.
 

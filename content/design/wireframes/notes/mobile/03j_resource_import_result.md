@@ -1,4 +1,4 @@
-# 导入结果 (Portrait)
+# Resource Import Result (Portrait)
 
 Show the actual installed size and the final state of the original file.
 

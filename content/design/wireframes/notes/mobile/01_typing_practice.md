@@ -1,4 +1,4 @@
-# 常规精读 (Portrait)
+# Standard Study (Portrait)
 
 Read an original passage by typing it and consult its ready language aids without interrupting the typing loop.
 

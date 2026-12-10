@@ -1,4 +1,4 @@
-# 关系图 (Portrait)
+# Relationship Graph (Portrait)
 
 Inspect the published relations directly connected to the selected word sense or grammar construction.
 

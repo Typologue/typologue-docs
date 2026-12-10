@@ -1,4 +1,4 @@
-# 当前单词 (Portrait)
+# Current Word (Portrait)
 
 Open the compact Standard Study word panel beside partial typing.
 

@@ -1,4 +1,4 @@
-# 系统朗读语音 (Widescreen)
+# System Speech (Widescreen)
 
 View the system speech engine and audition its available languages.
 

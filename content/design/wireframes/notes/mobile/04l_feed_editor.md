@@ -1,4 +1,4 @@
-# 编辑资讯来源 (Portrait)
+# Edit Feed Source (Portrait)
 
 Add or update a source’s name, URL, learning language and enabled state.
 

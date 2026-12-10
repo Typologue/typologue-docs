@@ -1,4 +1,4 @@
-# 设置（日语） (Widescreen)
+# Settings — Japanese (Widescreen)
 
 Edit shared preferences and the selected Japanese learning profile.
 

@@ -1,4 +1,4 @@
-# 导入资源预览 (Portrait)
+# Resource Import Preview (Portrait)
 
 Confirm the selected resource and check storage use before starting import.
 

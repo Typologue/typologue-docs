@@ -1,4 +1,4 @@
-# 导入课文（文件） (Portrait)
+# Import Article — Local File (Portrait)
 
 Select a local text, Markdown or eligible EPUB chapter source.
 

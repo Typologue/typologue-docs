@@ -1,4 +1,4 @@
-# 导入资源预览 (Widescreen)
+# Resource Import Preview (Widescreen)
 
 Confirm the selected resource and check storage use before starting import.
 

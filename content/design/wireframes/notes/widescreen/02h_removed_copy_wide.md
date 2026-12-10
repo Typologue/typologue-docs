@@ -1,4 +1,4 @@
-# 离线副本已移除 (Widescreen)
+# Offline Copy Removed (Widescreen)
 
 [SVG](../../widescreen/02h_removed_copy_wide.svg) · [Portrait](../mobile/02h_removed_copy.md) · [Gallery](../../preview.html#removed-copy)
 

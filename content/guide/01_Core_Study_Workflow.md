@@ -1,89 +1,89 @@
-# 01. 核心学习流程：选课、打字、宽容输入与长文分段
+# 01. Core Study Workflow: Picking Lessons, Typing, Lenient Input, and Long-Work Portions
 
-本章以内置日语情景对话《お茶をください》和夏目漱石公版长文《吾輩は猫である》为例，串联从挑选课文到完成整篇沉浸练习的完整操作步骤。
+Using the built-in Japanese situational dialogue *お茶をください* and Natsume Sōseki's public-domain novel *吾輩は猫である* as examples, this chapter walks through the complete workflow from choosing a lesson to finishing an immersive study session.
 
-## 1.1 挑选课文：从「我的练习」或「发现课文」开始
+## 1.1 Choosing a Lesson: Starting from "My Practice" or "Discover Articles"
 
-打开软件后默认进入「我的练习」：
+When you launch Typologue, it opens to **My Practice** by default:
 
-- 顶部「继续学习」会自动置顶你上次未打完的课文，并显示当前停留在第几句，点击「继续练习」立即回到精确的字词断点。
-- 中部「已学课文」保留已完成课文的完成日期，点击「查看回顾」可随时重读全文、词汇与语法。
-- 下方「可练习课文」与「长文」列出当前学习语言下尚未开始的课程。
+- **Continue studying** at the top automatically pins your last unfinished lesson and shows the exact sentence you stopped on. Click **Resume practice** to jump straight back to the exact word and keystroke where you left off.
+- **Studied articles** in the middle records the completion date of each finished lesson. Click **Review** at any time to revisit the full text, words, and grammar.
+- **Available passages** and **Long works** below list lessons you have not started yet for your current learning language.
 
-如果想浏览更丰富的元信息（难度等级、字数、预计用时、开头预览与摘要），点击左侧「发现」进入「发现课文」：
+If you want to browse richer metadata (difficulty level, character count, estimated time, opening preview, and summary), click **Discover** in the left navigation bar to open **Discover articles**:
 
-![发现课文页面（含搜索、语言筛选、导入入口与短课/长文卡片）](../screenshots/web-discover-wide.png)
+![Discover articles screen showing search, language filters, import entry, and short-lesson/long-work cards](../screenshots/web-discover-wide.png)
 
-在 Flutter 宽屏或分栏预览状态下，单击任意一张课文卡片会在右侧直接展开预览面板，显示摘要、句数、预计耗时与一键「开始练习」/「选择学习片段」按钮：
+In the Flutter widescreen or split-pane preview layout, clicking any article card expands a preview pane directly on the right, showing the summary, sentence count, estimated time, and one-click **Start practice** / **Choose a study portion** buttons:
 
-![发现课文右侧分栏预览界面](../screenshots/flutter-discover-wide.png)
+![Split-pane preview panel on the right side of Discover articles](../screenshots/flutter-discover-wide.png)
 
-## 1.2 先读再练：课文概览
+## 1.2 Read Before You Type: Article Overview
 
-点击任一短课进入「课文概览」页面。在这里你可以先通览全文结构、说话人轮次与读音注音：
+Click any short lesson to open the **Article overview** screen. Here you can read through the full text structure, speaker turns, and reading annotations before typing:
 
-- 点击正文右上角的喇叭图标，离线朗读整篇课文（内置课程优先播放原生录音或预合成音频）。
-- 右侧「语言包摘要」用目标语言与你的参考语言（如中文、英语）概括本课大意，同样支持单独朗读。
-- 浏览完毕后点击「开始练习」（手机竖屏下按钮固定在底部导航栏上方，随时可点）进入打字练习。
+- Click the speaker icon in the top-right corner of the passage to listen to the entire article offline (built-in lessons prioritize native recordings or pre-synthesized audio).
+- On the right, **Course pack summary** outlines the main idea of the lesson in both the target language and your reference languages (such as Chinese or English), and can also be read aloud separately.
+- When you are ready, click **Start practice** (on mobile portrait screens, this button stays pinned above the bottom navigation bar for easy access) to begin typing practice.
 
-![课文概览宽屏界面](../screenshots/web-overview-tea-wide.png)
+![Article overview screen in widescreen layout](../screenshots/web-overview-tea-wide.png)
 
-![课文概览竖屏界面](../screenshots/web-overview-tea-portrait.png)
+![Article overview screen in portrait layout](../screenshots/web-overview-tea-portrait.png)
 
-## 1.3 标准练习：边打字边听音、查词与看语法
+## 1.3 Standard Study Mode: Listening, Looking Up Words, and Checking Grammar as You Type
 
-进入标准练习后，页面分为顶部进度条、左侧纸面打字区和右侧学习参考区（手机竖屏下自动折叠为顶部的「课文摘要」入口与下方的单词/语法标签切换）：
+In Standard Study Mode, the workspace is divided into a top progress bar, a paper-style typing sheet on the left, and a study reference pane on the right (on mobile portrait screens, this automatically folds into an **Article summary** trigger at the top and **Words** / **Grammar** tabs below):
 
-![标准练习宽屏界面（日语宽容罗马音实时提示）](../screenshots/web-study-tea-lenient-wide.png)
+![Standard Study Mode in widescreen layout with live lenient Japanese romaji hints](../screenshots/web-study-tea-lenient-wide.png)
 
-![标准练习竖屏界面](../screenshots/web-study-tea-portrait.png)
+![Standard Study Mode in portrait layout](../screenshots/web-study-tea-portrait.png)
 
-### 日常打字与操作要点
+### Everyday Typing and Study Tips
 
-- 直接键入：无需先用鼠标点击输入框，直接敲击键盘即可开始。当前词项以浅紫色高亮，词项正下方显示连续的按键提示，已输入按键变深、下一个待敲按键带下划线提示。
-- 标点处理：默认开启「自动跳过标点」，打完一个词后光标自动越过句号（`。`）、顿号（`、`）与引号等标点，保持连贯阅读节奏。如需手打标点，可在「设置 -> 通用打字」中关闭。
-- 点击查词与汉字构成：点击当前句中的任意词项，右侧「单词」面板立即切换为该词的读音、离线词典释义与出处链接；遇到含汉字的日语词汇时，面板还会展开 KanjiVG 汉字部件构成与 KANJIDIC2 笔画、音读和训读参考，点击「查看单词」可进入独立词条详情页。
-- 随时听音：点击纸面右上角喇叭朗读当前整句，点击右侧单词旁的喇叭朗读当前单词（也可使用键盘快捷键一键触发）。
-- 切换深色主题：在夜间阅读时可在「设置 -> 外观」切换为深色主题，练习纸面自动转为护眼低对比深灰底色：
+- **Start typing immediately**: You do not need to click an input box first—just press keys on your keyboard to begin. The active word is highlighted in soft lavender with continuous key hints directly underneath; keys you have already typed darken, while the next expected key is underlined.
+- **Punctuation handling**: **Auto-skip punctuation** is enabled by default, so after you finish typing a word, the cursor automatically glides past periods (`。`), commas (`、`), quotation marks, and other punctuation to preserve a smooth reading rhythm. If you prefer to type punctuation manually, turn this off under **Settings -> General typing**.
+- **Click-to-lookup and kanji breakdown**: Click any word in the current sentence to immediately display its reading, offline dictionary definitions, and source links in the **Words** panel on the right. For Japanese words containing kanji, the panel also expands KanjiVG component decompositions alongside KANJIDIC2 stroke counts, *on* readings, and *kun* readings. Click **View word** to open the dedicated word detail screen.
+- **On-demand audio**: Click the speaker icon in the top-right corner of the typing sheet to hear the entire current sentence, or click the speaker icon next to the word on the right to hear that word alone (both can also be triggered with keyboard shortcuts).
+- **Switch to dark theme**: For nighttime reading, switch to the dark theme under **Settings -> Appearance**; the practice sheet automatically adapts to an eye-friendly, low-contrast charcoal background:
 
-![深色主题下的标准练习界面](../screenshots/web-study-tea-dark-wide.png)
+![Standard Study Mode in dark theme](../screenshots/web-study-tea-dark-wide.png)
 
-## 1.4 日语宽容罗马音匹配与系统输入法切换
+## 1.4 Lenient Japanese Romaji Matching and System IME Switching
 
-在日语「罗马音直接输入」模式下，软件默认开启内嵌在基础语言包中的完整宽容匹配规则，你可以完全按自己的打字习惯流畅键入，无需刻意迁就某一种罗马音拼法：
+In Japanese **Direct romaji input** mode, Typologue enables the full lenient Japanese romaji matching rules bundled in the base language pack by default, letting you type smoothly according to your own habits without conforming to a single romanization system:
 
-- 赫本式、训令式与日本式自由混用：例如 `ち` 接受 `chi` / `ti`，`し` 接受 `shi` / `si`，`つ` 接受 `tsu` / `tu`，`ふ` 接受 `fu` / `hu`，`しゃ` 接受 `sha` / `sya` / `shya`。
-- 促音与小假名拆拼：例如 `いらっしゃいませ` 既可以直接键入 `irasshaimase`，也可以输入 `irassyaimase`，甚至直接拆拼促音与小假名 `iraltusyaimase` 或 `iraxtusyaimase`。当你输入前段 `iraltusy` 时，词项下方的提示会实时跟随切换为 `iraltusyaimase`，提示你接下来敲 `a`。
-- 拨音 `ん` 智能消歧：在普通辅音前（如 `すみません`、`せんぱい`）单键 `n` 与双键 `nn` 均可；在元音、词尾或 `y` 行前输入 `nn` 明确切分。
-- 严格模式与系统 IME：如果你希望强制训练某一种固定拼法，可在「设置 -> 日语专属」中关闭「宽容匹配」；如果你习惯使用系统自带的日语假名/汉字输入法（如 Mozc、macOS 日语输入法、Windows MS-IME），在同一位置点击「输入方式」切换为「日语输入法（IME）」即可，底部会自动浮现专用组合输入框。
+- **Freely mix Hepburn, Kunrei-shiki, and Nihon-shiki**: For example, `ち` accepts `chi` / `ti`, `し` accepts `shi` / `si`, `つ` accepts `tsu` / `tu`, `ふ` accepts `fu` / `hu`, and `しゃ` accepts `sha` / `sya` / `shya`.
+- **Sokuon (small っ) and explicit small-kana sequences**: For example, `いらっしゃいませ` accepts `irasshaimase` or `irassyaimase`, as well as explicit small-kana sequences such as `iraltusyaimase` or `iraxtusyaimase`. As you type the prefix `iraltusy`, the live hint underneath dynamically adapts to `iraltusyaimase` and prompts you to press `a` next.
+- **Smart disambiguation for moraic nasal `ん`**: Before ordinary consonants (such as `すみません` or `せんぱい`), both single `n` and double `nn` are accepted; before vowels, at the end of a word, or before `y`-row kana, type `nn` to mark the boundary clearly.
+- **Strict mode and system IME**: If you want to practice one strict romanization style, turn off **Lenient matching** under **Settings -> Japanese options**. If you prefer using your operating system's native Japanese kana/kanji IME (such as Mozc, macOS Japanese IME, or Windows MS-IME), switch **Input method** in the same section to **Japanese input method editor (IME)**, and a dedicated composition bar will appear at the bottom.
 
-## 1.5 专注模式：零干扰沉浸抄读
+## 1.5 Focus Mode: Distraction-Free Immersive Reading and Typing
 
-点击标准练习右上角的「专注模式」按钮，软件立即隐藏侧边导航栏、右侧单词/语法面板以及顶部的 CPM / 准确率 / 错误数统计，仅保留一张干净的纸面与微弱的顶部进度线：
+Click the **Focus Mode** button in the top-right corner of Standard Study Mode to hide the sidebar navigation, the right-hand Words/Grammar panel, and the top CPM / accuracy / error counters, leaving only a clean passage sheet and a subtle progress line along the top:
 
-![Web 端专注模式宽屏界面](../screenshots/web-focus-tea-wide.png)
+![Focus Mode in widescreen layout on Web](../screenshots/web-focus-tea-wide.png)
 
-![Web 端专注模式竖屏界面](../screenshots/web-focus-tea-portrait.png)
+![Focus Mode in portrait layout on Web](../screenshots/web-focus-tea-portrait.png)
 
-![Flutter 端专注模式宽屏界面](../screenshots/flutter-focus-tea-wide.png)
+![Focus Mode in widescreen layout on Flutter](../screenshots/flutter-focus-tea-wide.png)
 
-在专注模式下：
+In Focus Mode:
 
-- 所有打字进度与标准模式完全实时互通，切换模式不会丢失任何已键入字符。
-- 遇到生词仍可直接点击词项弹出轻量临时查词浮层，查完即关，不打断心流。
-- 点击右上角「退出专注模式」或直接按 `Esc` 键随时回到标准模式。
+- All typing progress stays synchronized in real time with Standard Study Mode—switching between modes never loses a single typed character.
+- If you encounter an unfamiliar word, you can still click it to open a lightweight temporary word-lookup overlay that closes cleanly without breaking your flow.
+- Click **Exit Focus Mode** in the top-right corner or press `Esc` at any time to return to Standard Study Mode.
 
-## 1.6 长文分段学习：按你的节奏读完原版名著
+## 1.6 Long-Work Portion Study: Read Complete Classics at Your Own Pace
 
-对于动辄数千句的完整公版文学（如《吾輩は猫である》9,106 句、《猫の事務所》221 句），在「我的练习」或「发现课文」点击「选择学习片段」即可进入交互式片段规划界面：
+For full public-domain literary works running to hundreds or thousands of sentences (such as *吾輩は猫である* with 9,106 sentences or *猫の事務所* with 221 sentences), click **Choose a study portion** from **My Practice** or **Discover articles** to open the interactive portion planner:
 
-![长文片段选择界面（夏目漱石《吾輩は猫である》含章节跳转）](../screenshots/web-portion-soseki-wide.png)
+![Long-work portion selector for Natsume Sōseki's 吾輩は猫である with chapter jumping](../screenshots/web-portion-soseki-wide.png)
 
-![长文片段选择竖屏界面](../screenshots/web-portion-soseki-portrait.png)
+![Long-work portion selector in portrait layout](../screenshots/web-portion-soseki-portrait.png)
 
-操作方法：
+How to use it:
 
-1. 设定单次量：在顶部「目标字数」中调整本次想练的字数并点击「应用」（或直接沿用设置里的每日学习量）；打开「优先略多于目标」时，系统会在自然句尾优先向上取整，关闭时优先向下取整。
-2. 章节跳转与双语对照：多章节作品可通过「章节」下拉框直接跳到指定章节；点击右上角「单语 / 双语」可在预览窗内按需查看句子对照译文，帮助你判断片段内容是否合适。
-3. 自由微调范围：预览窗口中浅紫色高亮区域为本次选定范围，上下灰字为相邻上下文。你可以直接拖动紫色的「起点」/「终点」标尺，或点击下方的 `起点 - / +` 与 `终点 - / +` 按钮以整句为单位精确增减；底部状态栏会实时更新句数、字数、根据你个人打字速度估算的用时以及全书累计学习进度。
-4. 开始与续练：点击「恢复建议」可随时还原系统推荐边界；确认范围后点击「开始学习」即进入该片段的练习。练完当前片段后，下次再打开该作品会自动从下一句顺延推荐。
+1. **Set the session amount**: Adjust **Target characters** at the top and click **Apply** (or keep the daily study amount from Settings). When **Prefer slightly above the target** is turned on, Typologue rounds up to the next natural sentence boundary; when turned off, it rounds down.
+2. **Chapter jumping and bilingual preview**: For multi-chapter works, use the **Chapter** dropdown to jump directly to a specific chapter. Click **Single language** / **Bilingual** in the top-right corner to view sentence-by-sentence translations inside the preview pane as needed, helping you decide whether the selected passage fits your session.
+3. **Fine-tune the boundaries freely**: In the preview pane, the soft lavender highlight marks your selected portion while the gray text above and below shows surrounding context. You can drag the lavender **Start** / **End** handles directly, or click the `Start - / +` and `End - / +` buttons below to adjust by whole sentences. The status bar at the bottom updates the sentence count, character count, estimated time based on your personal typing pace, and cumulative progress across the entire work in real time.
+4. **Start and continue smoothly**: Click **Restore suggestion** at any time to revert to the system-recommended boundaries. Once satisfied, click **Start studying** to begin practicing that portion. After you finish it, the next time you open the work, Typologue automatically recommends the next portion starting from the following sentence.

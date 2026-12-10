@@ -1,4 +1,4 @@
-# 管理语言资料包 (Widescreen)
+# Manage Language Pack (Widescreen)
 
 Manage the installed 日语资料包 selected from the catalog or storage.
 

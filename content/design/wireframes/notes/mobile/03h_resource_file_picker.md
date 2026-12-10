@@ -1,4 +1,4 @@
-# 选择资源文件 (Portrait)
+# Choose Resource File (Portrait)
 
 Choose a manually obtained resource file using the system file picker.
 

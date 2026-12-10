@@ -1,4 +1,4 @@
-# 修改快捷键 (Widescreen)
+# Edit Shortcut (Widescreen)
 
 Capture a hardware key chord for the selected command.
 

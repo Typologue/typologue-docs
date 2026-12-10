@@ -1,110 +1,110 @@
-# 04. 双前端实现、排版引擎与无头视觉回归
+# 04. Dual-Frontend Implementation, Typography Engine, and Headless Visual Regression
 
-Typologue 同时维护 Web（TypeScript + Vite）与 Flutter（Dart + CanvasKit/Skia）两套前端，共享同一 Rust 核心引擎与同一套中英文国际化词条库（`app/shared/i18n/`）。本章记录双前端的代码结构、响应式布局策略、中日韩注音与标点防孤立排版算法、主题系统以及无头自动化视觉回归机制。
+Typologue maintains two frontends in parallel—Web (TypeScript + Vite) and Flutter (Dart + CanvasKit/Skia)—sharing the same Rust core engine and the same Chinese/English internationalization catalog (`app/shared/i18n/`). This chapter documents the dual-frontend code structure, responsive layout strategy, CJK ruby annotation and orphan-prevention punctuation typography engine, theming system, and automated headless visual regression mechanism.
 
-## 4.1 双前端架构对照与共享逻辑复用
+## 4.1 Dual-Frontend Architecture Comparison and Shared Logic Reuse
 
-| 维度 | Web 前端（`app/web/`） | Flutter 前端（`app/flutter/`） |
+| Dimension | Web Frontend (`app/web/`) | Flutter Frontend (`app/flutter/`) |
 | --- | --- | --- |
-| 渲染管线 | 原生 HTML5 DOM + 零框架轻量模板 + CSS Grid/Flexbox（14,130 行） | Dart Widget 树 + CanvasKit/Skia 跨平台一致光栅化（27,976 行） |
-| 共享输入预览 | 直接加载 `app/web/public/typologue-input-preview.js` | `app/flutter/lib/input_preview.dart` 镜像同构算法并保持单元测试一致 |
-| 键盘与 IME 捕获 | `typologue-study-keyboard.js` 协调直接键入与隐藏/显式 IME 输入框 | `FocusNode` + 条件透明 `TextField`（物理键直通与触屏/IME 切换） |
-| 光标平滑动效 | Web Animations API（`movePassageCaret`，90 ms `ease-out`，尊重减少动效偏好） | `PassageCaret` 自定义渲染叠加层与平滑插值 |
-| 无包构建特性 | 轻量原生 WebView 壳，不含额外渲染引擎与 CJK 字体，包体最小 | 内置 Flutter CanvasKit 渲染器与 Noto Sans CJK 字体，跨平台像素级一致 |
+| Rendering Pipeline | Native HTML5 DOM + framework-free lightweight templates + CSS Grid/Flexbox (14,130 lines) | Dart widget tree + CanvasKit/Skia cross-platform consistent rasterization (27,976 lines) |
+| Shared Input Preview | Loads `app/web/public/typologue-input-preview.js` directly | `app/flutter/lib/input_preview.dart` mirrors the isomorphic algorithm and maintains unit-test parity |
+| Keyboard & IME Capture | `typologue-study-keyboard.js` coordinates direct typing with hidden/explicit IME input fields | `FocusNode` + conditional transparent `TextField` (switching between direct physical key passthrough and touch/IME input) |
+| Smooth Caret Animation | Web Animations API (`movePassageCaret`, 90 ms `ease-out`, honoring the reduced-motion preference) | `PassageCaret` custom rendering overlay with smooth interpolation |
+| Bundle Characteristics | Lightweight native WebView shell with no extra rendering engine or CJK fonts bundled, yielding the smallest binary size | Bundled Flutter CanvasKit renderer and Noto Sans CJK fonts for pixel-level consistency across platforms |
 
-两套前端在信息架构上严格 1:1 对齐：宽屏（`$\ge 768\text{ px}$`）采用左侧导航栏 + 主内容双栏/多列卡片布局；竖屏（`$< 768\text{ px}$`）切换为底部 5 项导航栏（练习 / 发现 / 收藏 / 资源 / 设置），长操作页（如课文概览的「开始练习」）固定吸底避免被底部导航遮挡。
+The two frontends maintain strict 1:1 parity in information architecture: widescreen layouts (`$\ge 768\text{ px}$`) use a left navigation rail paired with a two-column or multi-column card main area; portrait layouts (`$< 768\text{ px}$`) switch to a 5-item bottom navigation bar (Practice / Discover / Favorites / Resources / Settings), while long action pages (such as "Start practice" in Article Overview) pin their primary CTA to the bottom so it is never obscured by the bottom navigation bar.
 
-## 4.2 中日韩注音与标点集群排版引擎
+## 4.2 CJK Ruby Annotation and Punctuation Clustering Typography Engine
 
-外语阅读打字界面最常见的视觉瑕疵包括：行首出现孤立句号（`。`）、纯假名词汇上方罗马音悬空留白、说话人标签与正文之间出现巨大空白断层，以及宽容提示切换时整行文字上下跳动。Typologue 在 Web 与 Flutter 两端同步实现了确定性排版算法彻底消除这些问题。
+The most common visual defects in foreign-language reading and typing interfaces include orphaned periods (`。`) at the start of a line, floating romaji hovering above kana-only words with empty vertical gaps, oversized whitespace breaks between speaker labels and body text, and vertical line jitter when lenient typing hints switch. Typologue implements deterministic typography algorithms across both Web and Flutter to eliminate all of these issues.
 
-### 1. 尾随标点不可拆分集群（Trailing Punctuation Clustering）
+### 1. Non-Breaking Trailing Punctuation Clustering
 
-- Web 端（`app/web/src/reading.ts`）：`isTrailingPunctuation` 匹配全部中日韩与拉丁行尾标点（`。、！？．，：；」』）】〉》〕・…”’.,!?;:)]`），`groupTrailingPunctuation` 将紧随词汇单元的一个或多个尾随标点包裹进 `<span class="reading-cluster">`（`display: inline-flex; flex-wrap: nowrap; align-items: flex-end;`）。
-- Flutter 端（`app/flutter/lib/reading.dart`）：`groupTrailingPunctuationWidgets` 将相邻词项的最后一个片段与尾随标点组件绑定至不可折行的 `Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end)`。
-- 效果：在任何视口宽度或缩放比例下，折行永远发生在词与词之间，`ください。` 整体换行而不会产生孤立句号。
+- Web (`app/web/src/reading.ts`): `isTrailingPunctuation` matches all CJK and Latin trailing punctuation characters (`。、！？．，：；」』）】〉》〕・…”’.,!?;:)]`), and `groupTrailingPunctuation` wraps each word unit together with one or more immediately following trailing punctuation marks inside `<span class="reading-cluster">` (`display: inline-flex; flex-wrap: nowrap; align-items: flex-end;`).
+- Flutter (`app/flutter/lib/reading.dart`): `groupTrailingPunctuationWidgets` binds the final fragment of an adjacent word item and its trailing punctuation widgets into a non-wrapping `Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end)`.
+- Result: At any viewport width or zoom level, line wraps always occur between words—`ください。` wraps as a single indivisible unit without ever stranding an orphaned period.
 
-### 2. 空注音轨折叠与零基线断层
+### 2. Collapsing Empty Ruby Tracks and Eliminating Baseline Gaps
 
-- 折叠空轨道：Web 端 `.reading-core` 默认采用三行网格 `15px 16px auto`（罗马音 / 假名 / 正文），对纯假名或无罗马音词项附加 `.no-kana`（`15px 0px auto`）与 `.no-romaji`（`0px 16px auto`）；Flutter 端 `ReadingWord` 仅在对应注音非空时渲染 16 px 高度槽位。纯假名词汇（如 `いらっしゃいませ`、`すみません`、`ください`）上方的罗马音紧贴正文，不再悬空 16 px。
-- 消除 Web `inline-grid` 基线撑高断层：CSS 规范规定 `inline-grid` 的基线位于第一网格行（即 `.reading-romaji`）；当父级 `.reading-group` 使用 `display: inline-block` 时，内部匿名行框的 `line-height`（标准练习为 `1`，专注模式继承 `.line` 的 `2.15` 即 `90.8 px`）会将整个词块向下推移 27–50 px，造成说话人标签（`店員` / `客`）与正文严重脱节。将 `.reading-group` 改为 `display: inline-flex; align-items: flex-end;` 后完全消除了匿名行框基线撑高，实测标准练习与专注模式下的说话人至罗马音间距同步收紧至精确的 `5.81 px`。
-- 0 px 标点基线对齐与零跳动提示槽：所有可键入词项与尾随标点均预留一致的 `18 px` 底部按键提示槽（Web 为 `.reading-keyline` 配合 `.reading-cluster > .unit:not(.reading-item) { margin-bottom: 18px; }`，Flutter 为 `SizedBox(height: 18)`），实测标点与词项底边像素差 `0.000 px`，实时提示在 `irasshaimase` 与 `iraltusyaimase` 之间切换时垂直位移 `0.000 px`。
+- Collapsing empty tracks: On Web, `.reading-core` defaults to a three-row grid of `15px 16px auto` (romaji / kana / base text), attaching `.no-kana` (`15px 0px auto`) and `.no-romaji` (`0px 16px auto`) for kana-only or romaji-free items; on Flutter, `ReadingWord` renders a 16 px slot only when the corresponding annotation is non-empty. Romaji above kana-only words (such as `いらっしゃいませ`, `すみません`, and `ください`) sits directly against the base text instead of floating 16 px above it.
+- Eliminating Web `inline-grid` baseline strut gaps: The CSS specification defines an `inline-grid`'s baseline at its first grid row (`.reading-romaji`). When the parent `.reading-group` used `display: inline-block`, the `line-height` of the inner anonymous line box (`1` in Standard Study Mode, or inheriting `.line`'s `2.15`, i.e., `90.8 px`, in Focus Mode) pushed the entire word block downward by 27–50 px, causing severe visual disconnection between speaker labels (`店員` / `客`) and the body text. Changing `.reading-group` to `display: inline-flex; align-items: flex-end;` completely removes this anonymous line-box baseline strut, tightening the measured speaker-to-romaji gap to an exact `5.81 px` in both Standard Study Mode and Focus Mode.
+- 0 px punctuation baseline alignment and zero-jitter hint slot: Every typeable word item and trailing punctuation mark reserves an identical `18 px` bottom key-hint slot (`.reading-keyline` paired with `.reading-cluster > .unit:not(.reading-item) { margin-bottom: 18px; }` on Web, and `SizedBox(height: 18)` on Flutter). Measured baseline divergence between punctuation and word bottoms is `0.000 px`, and vertical shift when live hints switch between `irasshaimase` and `iraltusyaimase` is `0.000 px`.
 
-### 3. 长词自动拆片折行
+### 3. Automatic Fragment-Level Wrapping for Long Words
 
-当移动端窄屏下单个长词（含多个读音片段 `readingFragments`）超过容器宽度时，Web 的 `observeReadings`（`reading.ts`）与 Flutter 的 `ReadingWord.layout`（`reading.dart`）自动将整词切换为按语义读音片段拆分折行，同时保持光标位置、高亮态与键盘点击查词语义不变；若单个片段本身仍超出极窄视口，则降级为局部横向可滚动容器并保留裁剪光标指示器。
+When a single long word (containing multiple `readingFragments`) exceeds the container width on a narrow mobile screen, Web's `observeReadings` (`reading.ts`) and Flutter's `ReadingWord.layout` (`reading.dart`) automatically split and wrap the word along semantic reading fragments while preserving caret positioning, highlight states, and keyboard/click word-lookup semantics. If an individual fragment still overflows an extremely narrow viewport, it degrades gracefully into a locally horizontally scrollable container while retaining a clipped caret indicator.
 
-## 4.3 跨端视觉一致性与统一主题系统
+## 4.3 Cross-Frontend Visual Consistency and Unified Theming System
 
-Web 与 Flutter 双前端在主题色板、控件样式与布局细节上保持严格一致：
+The Web and Flutter frontends stay strictly aligned across theme palettes, control styling, and layout details:
 
-- 浅色与深色双主题色板：Web CSS 变量与 Flutter `StudyPalette`（`app/flutter/lib/appearance.dart`）共享完全一致的色值语义（浅色背景 `#f5f4f9`、纸面 `#fcfaf7`、卡片 `#ffffff`、柔和边框 `#e2dfeb`、主色 `#5141b8`；深色背景 `#171622`、纸面 `#25222c`、卡片 `#211f2d`、边框 `#49435b`、主色 `#bfb3ff` / 操作色 `#6651c2`）。
-- Flutter 统一控件主题：在 `StudyPalette._theme()` 中集中声明 `outline` / `outlineVariant`、`inputDecorationTheme`（9 px 圆角、面板填充色与柔和边框）、`outlinedButtonTheme`（统一 9 px 圆角与正文色）与 `switchTheme`（确保浅色模式下未开启开关轨道使用 `#8e8da2` 配合白色滑块，具备清晰对比度，与 Web 开关 1:1 一致）。
-- 卡片与表单布局对等：移除宽屏「我的练习」的 790 px 宽度上限；Flutter「发现课文」改用 `IntrinsicHeight` 等高行避免卡片参差不齐；设置页顶部三卡统一加粗标题，下方「界面语言 / 外观」双端均采用单行横向对齐；导入页多行「原文」输入框设置 `alignLabelWithHint: true` 顶部对齐；收藏页分段标签取消内部双重边框。
-- 远端 LLM 工作台双端工程细节：Web 端由独立模块化控制器 `app/web/src/remote-llm.ts` 托管 `#remote-llm-page`，并在全局 `app.addEventListener("change")` 中显式排除 `#remote-llm-page` 防止表单变更误触全局重绘，同时在 `api-profile-editor` 处于编辑态时抑制后台刷新覆盖用户输入；Flutter 端由 `app/flutter/lib/remote_llm.dart` 的 `RemoteLlmWorkspace` 承载全部 3 个子视图，下拉控件显式通过 `Theme.of(context).textTheme.bodyMedium?.copyWith(...)` 继承 `TypologueCJK` 字体族，避免 CanvasKit 下拉框内中文回退至无 CJK 字形的默认字体。
+- Light and dark dual-theme palette: Web CSS variables and Flutter's `StudyPalette` (`app/flutter/lib/appearance.dart`) share identical semantic color values (light theme: background `#f5f4f9`, paper surface `#fcfaf7`, card `#ffffff`, soft border `#e2dfeb`, primary accent `#5141b8`; dark theme: background `#171622`, paper surface `#25222c`, card `#211f2d`, border `#49435b`, primary accent `#bfb3ff` / action color `#6651c2`).
+- Unified Flutter control theming: `StudyPalette._theme()` centrally declares `outline` / `outlineVariant`, `inputDecorationTheme` (9 px corner radius, surface fill color, and soft borders), `outlinedButtonTheme` (consistent 9 px corner radius and body text color), and `switchTheme` (ensuring unchecked switches in light mode use a `#8e8da2` track with a white thumb for clear contrast, matching Web switches 1:1).
+- Card and form layout parity: Removed the 790 px maximum width cap on widescreen "My Practice"; updated Flutter's "Discover articles" view to use `IntrinsicHeight` equal-height rows to prevent uneven cards; standardized bold headings across the top three Settings cards and aligned "Interface language / Appearance" horizontally in a single row on both frontends; set `alignLabelWithHint: true` for top-aligned labels on the multi-line "Original text" field in the Import view; and removed redundant inner double borders on the segmented tabs in Favorites.
+- Dual-frontend engineering details for the Remote LLM workspace: On Web, the dedicated modular controller `app/web/src/remote-llm.ts` owns `#remote-llm-page`, explicitly excludes `#remote-llm-page` inside the global `app.addEventListener("change")` handler so form edits never trigger full-app re-renders, and suppresses background refreshes while `api-profile-editor` is actively being edited so user input is never overwritten. On Flutter, `RemoteLlmWorkspace` in `app/flutter/lib/remote_llm.dart` hosts all 3 subviews, with dropdown controls explicitly inheriting the `TypologueCJK` font family via `Theme.of(context).textTheme.bodyMedium?.copyWith(...)` to prevent Chinese text inside CanvasKit dropdown menus from falling back to a default font lacking CJK glyphs.
 
-## 4.4 响应式与双端界面实机截图对照
+## 4.4 Responsive and Cross-Frontend Live Screenshot Comparison
 
-### 课文概览（宽屏与竖屏）
+### Article Overview (Widescreen and Portrait)
 
-![Web 端课文概览宽屏](../screenshots/web-overview-tea-wide.png)
+![Web Article Overview (Widescreen)](../screenshots/web-overview-tea-wide.png)
 
-![Web 端课文概览竖屏](../screenshots/web-overview-tea-portrait.png)
+![Web Article Overview (Portrait)](../screenshots/web-overview-tea-portrait.png)
 
-### 专注模式（Web 宽屏、Web 竖屏与 Flutter 宽屏）
+### Focus Mode (Web Widescreen, Web Portrait, and Flutter Widescreen)
 
-![Web 端专注模式宽屏](../screenshots/web-focus-tea-wide.png)
+![Web Focus Mode (Widescreen)](../screenshots/web-focus-tea-wide.png)
 
-![Web 端专注模式竖屏](../screenshots/web-focus-tea-portrait.png)
+![Web Focus Mode (Portrait)](../screenshots/web-focus-tea-portrait.png)
 
-![Flutter 端专注模式宽屏](../screenshots/flutter-focus-tea-wide.png)
+![Flutter Focus Mode (Widescreen)](../screenshots/flutter-focus-tea-wide.png)
 
-### 移动端竖屏标准练习与深色主题练习
+### Mobile Portrait Standard Study Mode and Dark Theme Study
 
-![Web 端竖屏标准练习](../screenshots/web-study-tea-portrait.png)
+![Web Standard Study Mode (Portrait)](../screenshots/web-study-tea-portrait.png)
 
-![Web 端深色主题标准练习](../screenshots/web-study-tea-dark-wide.png)
+![Web Standard Study Mode in Dark Theme (Widescreen)](../screenshots/web-study-tea-dark-wide.png)
 
-### 设置界面双端对等（浅色、深色与竖屏）
+### Settings Screen Parity Across Frontends (Light, Dark, and Portrait)
 
-![Web 端设置浅色宽屏](../screenshots/web-settings-wide.png)
+![Web Settings in Light Theme (Widescreen)](../screenshots/web-settings-wide.png)
 
-![Flutter 端设置浅色宽屏](../screenshots/flutter-settings-wide.png)
+![Flutter Settings in Light Theme (Widescreen)](../screenshots/flutter-settings-wide.png)
 
-![Web 端设置深色宽屏](../screenshots/web-settings-dark-wide.png)
+![Web Settings in Dark Theme (Widescreen)](../screenshots/web-settings-dark-wide.png)
 
-![Flutter 端设置深色宽屏](../screenshots/flutter-settings-dark-wide.png)
+![Flutter Settings in Dark Theme (Widescreen)](../screenshots/flutter-settings-dark-wide.png)
 
-![Flutter 端设置竖屏](../screenshots/flutter-settings-portrait.png)
+![Flutter Settings (Portrait)](../screenshots/flutter-settings-portrait.png)
 
-### 导入、发现与收藏界面双端对等
+### Import, Discover, and Favorites Screen Parity Across Frontends
 
-![Web 端发现课文](../screenshots/web-discover-wide.png)
+![Web Discover Articles](../screenshots/web-discover-wide.png)
 
-![Flutter 端发现课文与分栏预览](../screenshots/flutter-discover-wide.png)
+![Flutter Discover Articles with Split Preview](../screenshots/flutter-discover-wide.png)
 
-![Web 端导入课文](../screenshots/web-import-wide.png)
+![Web Import Article](../screenshots/web-import-wide.png)
 
-![Flutter 端导入课文](../screenshots/flutter-import-wide.png)
+![Flutter Import Article](../screenshots/flutter-import-wide.png)
 
-![Web 端收藏与笔记详情](../screenshots/web-personal-favorites-wide.png)
+![Web Favorites and Note Details](../screenshots/web-personal-favorites-wide.png)
 
-![Flutter 端收藏标签页](../screenshots/flutter-personal-wide.png)
+![Flutter Favorites Tab](../screenshots/flutter-personal-wide.png)
 
-### 远端 API 配置、编辑器与模型路由（宽屏与竖屏对等）
+### Remote API Profiles, Editor, and Model Routing (Widescreen and Portrait Parity)
 
-![Flutter 端课文解读设置入口](../screenshots/flutter-analysis-settings-wide.png)
+![Flutter Article Analysis Settings Entry](../screenshots/flutter-analysis-settings-wide.png)
 
-![Web 端 API 配置编辑器手机竖屏](../screenshots/web-api-profile-editor-portrait.png)
+![Web API Profile Editor (Mobile Portrait)](../screenshots/web-api-profile-editor-portrait.png)
 
-![Web 端模型路由手机竖屏](../screenshots/web-model-routing-portrait.png)
+![Web Model Routing (Mobile Portrait)](../screenshots/web-model-routing-portrait.png)
 
-![Flutter 端模型路由手机竖屏](../screenshots/flutter-model-routing-portrait.png)
+![Flutter Model Routing (Mobile Portrait)](../screenshots/flutter-model-routing-portrait.png)
 
-## 4.5 键盘焦点状态机与无头视觉回归
+## 4.5 Keyboard Focus State Machine and Headless Visual Regression
 
-两套前端均针对纯键盘用户维护显式焦点恢复锚点（Web 使用 `data-study-focus` 标记与焦点恢复表，Flutter 使用按业务键索引的 `FocusNode` 映射）：
+Both frontends maintain explicit focus-restoration anchors for keyboard-only users (Web uses `data-study-focus` attributes paired with a focus restoration map; Flutter uses a `FocusNode` map indexed by semantic business keys):
 
-- 从课文回顾进入「语言要素」或「原句上下文」再按「返回」时，焦点精确回到触发按钮并恢复列表滚动位置。
-- 在 200% 浏览器缩放下的窄屏标准练习中，Web 通过 `:root.standard-study { scroll-padding-block-end: var(--compact-navigation-space); }` 防止聚焦语法按钮被底部导航遮挡。
-- 无头测试与截图闭环：`app/scripts/smoke_linux.py`（13,593 行）驱动真实 Tauri WebKitGTK 窗口与 Chrome/Firefox 浏览器验证全部关键交互；`app/scripts/capture_docs_screenshots.py` 自动对全部 47 个核心页面（含远端 API 配置、编辑器、连接校验与模型路由的宽屏/竖屏视图）截图并原地覆写 `docs/screenshots/`，结合 DOM 几何断言（如 `speakerToRomajiGap < 10 px`、`baseToPunctDiff <= 1.0 px`）将排版质量纳入发布门禁。
+- When navigating from Article Review into "Language elements" or "Original sentence" context and then pressing "Back", focus returns precisely to the triggering button and the list's scroll position is restored.
+- In narrow-screen Standard Study Mode at 200% browser zoom, Web applies `:root.standard-study { scroll-padding-block-end: var(--compact-navigation-space); }` to prevent focused grammar buttons from being covered by the bottom navigation bar.
+- Headless testing and screenshot verification loop: `app/scripts/smoke_linux.py` (13,593 lines) drives real Tauri WebKitGTK windows alongside Chrome and Firefox browsers to verify all critical interactions; `app/scripts/capture_docs_screenshots.py` automatically captures all 47 core screens (including widescreen and portrait views of remote API profiles, the profile editor, connection verification, and model routing) and overwrites `docs/screenshots/` in place, combining DOM geometry assertions (such as `speakerToRomajiGap < 10 px` and `baseToPunctDiff <= 1.0 px`) to enforce typography quality as a release gate.

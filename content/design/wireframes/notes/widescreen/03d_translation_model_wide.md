@@ -1,4 +1,4 @@
-# 管理翻译模型 (Widescreen)
+# Manage Translation Model (Widescreen)
 
 Manage the installed 日语译中文模型 selected from the catalog or storage.
 

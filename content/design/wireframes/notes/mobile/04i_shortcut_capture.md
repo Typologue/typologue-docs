@@ -1,4 +1,4 @@
-# 修改快捷键 (Portrait)
+# Change Shortcut (Portrait)
 
 Capture a hardware key chord for the selected command.
 

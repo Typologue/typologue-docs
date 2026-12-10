@@ -1,4 +1,4 @@
-# 系统朗读语音 (Portrait)
+# System Speech (Portrait)
 
 View the system speech engine and audition its available languages.
 

@@ -1,4 +1,4 @@
-# 长文片段完成 (Portrait)
+# Portion Completion (Portrait)
 
 Finish an accepted long-work range and choose a review or a subsequent portion.
 

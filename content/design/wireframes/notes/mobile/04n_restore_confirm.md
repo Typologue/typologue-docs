@@ -1,4 +1,4 @@
-# 确认恢复备份 (Portrait)
+# Confirm Backup Restore (Portrait)
 
 Confirm the scoped replacement after the selected backup has been validated.
 

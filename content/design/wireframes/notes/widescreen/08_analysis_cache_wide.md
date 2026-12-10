@@ -1,4 +1,4 @@
-# 文章缓存 (Widescreen)
+# Article Cache (Widescreen)
 
 Compare article sizes and choose cache actions for an article or the entire cache.
 

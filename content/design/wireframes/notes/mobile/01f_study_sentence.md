@@ -1,4 +1,4 @@
-# 当前句子 (Portrait)
+# Current Sentence (Portrait)
 
 Open the sentence panel for the active target in Standard Study.
 

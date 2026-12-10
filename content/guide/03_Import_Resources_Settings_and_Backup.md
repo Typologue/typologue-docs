@@ -1,115 +1,115 @@
-# 03. 导入自定义内容、离线资源、远端大模型与备份
+# 03. Importing Custom Content, Offline Resources, Remote LLMs, and Backups
 
-Typologue 默认以轻量无包状态启动，支持导入你自己的任何外语阅读材料、外部离线语言包与语音/模型资源，并允许按需配置第三方大模型 API 或服务商订阅账号，在保持本地优先的前提下按不同任务场景灵活调用闭源大模型，同时提供细粒度的学习参数调节与整库备份恢复能力。
+Typologue launches in a lightweight, pack-free state by default. It lets you import any foreign-language reading material of your own along with external offline language packs, voices, and model resources. You can also optionally configure third-party LLM APIs or provider subscription accounts to invoke proprietary LLMs flexibly per task while staying strictly local-first, alongside fine-grained study settings and full database backup and restore.
 
-## 3.1 导入课文：粘贴文本、本地文件与公开网页
+## 3.1 Importing Articles: Pasted Text, Local Files, and Public Web Pages
 
-在「发现课文」页面点击紫色「导入文本」按钮即可打开导入编辑器，顶部提供三种导入方式：
+On the **Discover** page, click the purple **Import text** button to open the import editor, which offers three import methods at the top:
 
-![导入课文界面（粘贴文本 / 本地文件 / 文章网址）](../screenshots/web-import-wide.png)
+![Import article screen (Paste text / Local file / Article URL)](../screenshots/web-import-wide.png)
 
-![Flutter 端导入课文界面](../screenshots/flutter-import-wide.png)
+![Import article screen in the Flutter app](../screenshots/flutter-import-wide.png)
 
-1. 粘贴文本：填写可选标题、将外语段落粘贴到「原文」框并选择对应「学习语言」（日语、英语或韩语），点击「导入课文」后引擎会在本地自动完成分句与分词（日语自动通过内置 IPADIC 词典生成假名注音与罗马音）。
-2. 本地文件：支持直接选取本地 `.txt` 纯文本和 `.epub` 电子书。导入 EPUB 时软件会在本地列出全书章节目录，供你挑选需要练习的章节并自动提取正文与作者信息。
-3. 文章网址：粘贴任意公开可访问的 `http://` 或 `https://` 文章网址（或直接在「发现课文」顶部的搜索框中粘贴网址），点击提取后软件会清洗网页正文并保存为离线副本；此后断网亦可随时反复练习。
-4. 资讯源订阅：在「设置 -> 数据与内容 -> 资讯源」中可管理公开 RSS/Atom 源，随后在「发现课文」点击「刷新资讯」拉取最新标题，选定文章导入后即转为本地离线课文。
+1. **Paste text**: Enter an optional title, paste your foreign-language passage into the **Original text** box, and select the corresponding **Learning language** (Japanese, English, or Korean). After clicking **Import article**, the engine automatically performs sentence segmentation and tokenization locally (for Japanese, kana readings and romaji are generated automatically via the built-in IPADIC dictionary).
+2. **Local file**: Directly select local `.txt` plain text files and `.epub` e-books. When importing an EPUB, Typologue lists the full table of contents locally so you can choose which chapters to practice, automatically extracting the body text and author metadata.
+3. **Article URL**: Paste any publicly accessible `http://` or `https://` article URL (or paste the URL directly into the search bar at the top of **Discover**). After fetching, Typologue cleans the web page body and saves an offline copy so you can practice repeatedly anytime without an internet connection.
+4. **Feed subscriptions**: Manage public RSS/Atom feeds under **Settings -> Data and content -> Feed sources**, then click **Refresh feeds** in **Discover** to pull the latest headlines. Selecting and importing an article converts it into a local offline article.
 
-所有自定义导入的课文均支持再次编辑标题或正文，且系统会保留历史修订版，确保已有学习记录、收藏与笔记始终能准确溯源。
+All custom imported articles support editing the title or body later. Typologue retains previous revisions so that existing study records, favorites, and notes always trace back accurately to their original text.
 
-## 3.2 离线资源与存储管理
+## 3.2 Offline Resources and Storage Management
 
-点击左侧导航栏的「资源」进入「离线资源」页面，可以按需导入并统一管理 4 类外部离线资源（语言包、本地语言模型、专用翻译模型、神经朗读语音包）以及系统离线语音：
+Click **Resources** in the left navigation bar to open the **Offline resources** page, where you can import on demand and manage all four categories of external offline resources (language packs, local language models, dedicated offline translation models, and neural voice packs) alongside system offline speech:
 
-![离线资源管理页面](../screenshots/web-resources-wide.png)
+![Offline resources management screen](../screenshots/web-resources-wide.png)
 
-- 语言包卡片：展示当前已导入并激活的外部语言包名称、版本号（如 `typologue-starter · 版本 37`）、实际占用空间与状态；初次打开未导入语言包时，点击「导入资源」选取本地获取的 `.typopack` 归档（如精简 `starter` 或完整 `expanded` 语言包）校验安装后重启即可激活内置课程、词典、语法与随包音频，并在多版本间安全切换与回滚。
-- 模型与语音卡片：显示语言包自带音频、系统离线朗读语音（如 Linux `eSpeak NG`，支持按语言试听）以及用户按需导入的本地语言模型（GGUF `.tar`）、专用翻译模型（CTranslate2 `.tar`）与神经朗读语音包（Sherpa-ONNX `.tar`）。
-- 来源与许可：页面底部透明列出所有内置词典、公版语料与语法目录的来源与开源协议。
+- **Language packs card**: Displays the name, version (for example, `typologue-starter · Version 37`), actual disk usage, and status of currently imported and active external language packs. When launching for the first time with no pack installed, click **Import resource** (**Resources -> Import**) to select a locally obtained `.typopack` archive (such as the compact `starter` pack or the full `expanded` pack). After verification, installation, and restart, the bundled lessons, dictionaries, grammar catalogs, and pack audio become active, and you can safely switch or roll back between multiple versions.
+- **Models and voices card**: Shows language-pack audio, system offline speech voices (such as Linux `eSpeak NG`, with per-language preview), as well as optional user-imported local language models (GGUF `.tar`), dedicated translation models (CTranslate2 `.tar`), and neural voice packs (Sherpa-ONNX `.tar`).
+- **Sources and licenses**: Transparently lists the sources and open-source licenses of all included dictionaries, public-domain corpora, and grammar catalogs at the bottom of the page.
 
-点击「查看存储明细」进入「存储管理」页面（支持宽屏双栏与手机竖屏自适应）：
+Click **View storage details** to open the **Storage** management page (responsive across widescreen two-column and mobile portrait layouts):
 
-![存储管理宽屏界面](../screenshots/web-storage-wide.png)
+![Storage management widescreen view](../screenshots/web-storage-wide.png)
 
-![存储管理竖屏界面](../screenshots/web-storage-portrait.png)
+![Storage management portrait view](../screenshots/web-storage-portrait.png)
 
-- 顶部容量条按 6 个分类（语言包、语言模型、翻译模型、朗读语音、文章缓存、其他本地数据）直观呈现总占用与比例。
-- 点击「文章缓存 -> 管理」可逐篇查看离线解读缓存占用，执行单篇局部清理、全部清理或一键重建缓存；任何清理操作都会在执行前展示预计释放空间，且绝不删除你的打字进度断点、收藏和笔记。
+- The top capacity bar visually breaks down total usage and proportions across 6 categories: language packs, language models, translation models, read-aloud voices, article cache, and other local data.
+- Click **Article cache -> Manage** to inspect offline analysis cache usage per article, trim or clear individual articles, clear all caches, or rebuild caches in one click. Every cleanup action previews the estimated space to be freed beforehand and never deletes your typing progress checkpoints, favorites, or notes.
 
-## 3.3 个性化设置
+## 3.3 Personalized Settings
 
-点击左侧「设置」进入全局偏好页面（Web 端与 Flutter 端支持完全一致的选项与深浅主题）：
+Click **Settings** in the left navigation bar to open global preferences (both the Web and Flutter clients support the exact same options and light/dark themes):
 
-![设置页面（浅色宽屏）](../screenshots/web-settings-wide.png)
+![Settings screen (light theme, widescreen)](../screenshots/web-settings-wide.png)
 
-![设置页面（深色宽屏）](../screenshots/web-settings-dark-wide.png)
+![Settings screen (dark theme, widescreen)](../screenshots/web-settings-dark-wide.png)
 
-![设置页面（手机竖屏）](../screenshots/flutter-settings-portrait.png)
+![Settings screen (mobile portrait)](../screenshots/flutter-settings-portrait.png)
 
-核心设置分组说明：
+Core settings sections:
 
-- 顶部快捷配置栏：
-  - 学习语言：切换当前要调整专属选项的学习语言（日语、英语、韩语）。
-  - 每日学习量：按字数或词数设定每日目标，调节滑块时实时显示按你个人节奏估算的学习分钟数，并可配置「优先略多于目标」偏好。
-  - 参考语言：为每种学习语言单独设置最多 2 种参考语言及其优先级（例如日语优先展示中文释义、其次英文释义），支持继承全局默认或单独覆盖。
-  - 界面语言与外观：一键切换中文/英文界面，以及「跟随系统」「浅色」「深色」三种主题外观。
-- 语言专属打字与显示：
-  - 日语专属：独立开关「假名注音」「罗马音输入提示」「宽容匹配」，并在「输入方式」中切换「罗马音直接输入」与「日语输入法（IME）」。
-  - 英语专属：独立开关「音标（IPA）」显示。
-- 通用打字与打字统计：
-  - 开关「自动跳过标点」「触感反馈」「连接键盘时收起软键盘」。
-  - 点击右上角「打字统计 >」可统一开关练习页顶部的实时速率/准确率/错误计数展示（该开关不会影响纯净无计数的专注模式）。
-  - 点击「键盘快捷键」查看或自定义朗读当前句、朗读当前词、进入/退出专注模式等快捷键绑定。
-- 课文解读：独立控制「文章摘要」「语法」「词典释义」等解读开关，点击标题右侧箭头可进入「课文解读」高级页面管理参考语言、本地语言包与模型、按场景模型路由以及远端 API 配置。
+- **Top quick configuration bar**:
+  - **Learning language**: Switch the active learning language (Japanese, English, or Korean) whose language-specific options you are adjusting.
+  - **Daily study amount**: Set your daily target by characters or words. Adjusting the slider updates the estimated study minutes in real time based on your personal pace, and you can toggle **Prefer slightly above the target**.
+  - **Reference languages**: Configure up to 2 reference languages and their priority order per learning language (for example, showing Chinese definitions first and English definitions second for Japanese), either inheriting the global order or overriding it individually.
+  - **Interface language & Appearance**: Switch between Chinese and English UI with one click, and choose from **Follow system**, **Light**, or **Dark** appearance.
+- **Language-specific typing and display**:
+  - **Japanese options**: Independently toggle **Kana readings**, **Romaji typing hints**, and **Lenient matching**, and switch **Input method** between **Direct romaji input** and **Japanese input method editor (IME)**.
+  - **English options**: Independently toggle **Show IPA** phonetic transcriptions.
+- **General typing and Typing statistics**:
+  - Toggle **Auto-skip punctuation**, **Haptic feedback**, and **Hide the on-screen keyboard when a keyboard is connected**.
+  - Click **Typing statistics >** in the upper right to toggle the live pace, accuracy, and error counters at the top of the practice screen (this setting does not affect the distraction-free, counter-free Focus Mode).
+  - Click **Keyboard shortcuts** to view or customize key bindings for reading the current sentence aloud, reading the current word aloud, entering/exiting Focus Mode, and more.
+- **Article analysis**: Independently toggle **Article summary**, **Grammar**, and **Dictionary definitions**. Click the arrow on the right of the section header to enter the advanced **Article analysis** page, where you can manage reference languages, local language packs and models, task-based model routing, and remote API profiles.
 
-## 3.4 远端大模型 API、订阅登录与按场景模型路由
+## 3.4 Remote LLM APIs, Subscription Sign-In, and Task-Based Model Routing
 
-Typologue 默认完全离线运行；如果你希望在句子翻译、文章摘要、语境词汇与语法、导入文章分句分词或陌生词拼写与读音场景中获得更高质量的闭源大模型能力，可以在「设置 -> 课文解读」中统一接入第三方 API 或登录服务商订阅账号。
+Typologue runs completely offline by default. If you want higher-quality proprietary LLM assistance for sentence translation, article summaries, contextual words and grammar, segmentation and tokenization of imported articles, or spelling and reading lookup for unfamiliar words, you can connect third-party APIs or sign in with provider subscription accounts under **Settings -> Article analysis**.
 
-![课文解读设置中的「模型路由」与「远端 API 配置」入口](../screenshots/web-analysis-settings-wide.png)
+![Model routing and Remote API profiles entries in Article analysis settings](../screenshots/web-analysis-settings-wide.png)
 
-### 1. 统一管理远端 API 配置
+### 1. Managing Remote API Profiles
 
-点击「远端 API 配置」进入统一配置列表，可以同时维护多个不同服务商与协议的配置（例如 OpenAI 兼容、Anthropic、Google Gemini），清晰查看每个配置的默认模型、思考深度与凭证状态：
+Click **Remote API profiles** to open the unified profile list, where you can maintain multiple profiles across different providers and protocols (such as OpenAI-compatible, Anthropic, and Google Gemini) and inspect each profile's default model, thinking depth, and credential status at a glance:
 
-![远端 API 配置列表界面](../screenshots/web-api-profiles-wide.png)
+![Remote API profiles list screen](../screenshots/web-api-profiles-wide.png)
 
-点击「添加配置」或点按任一已有配置即可进入配置编辑器（宽屏与手机竖屏自适应）：
+Click **Add profile** or select any existing profile to open the profile editor (responsive across widescreen and mobile portrait layouts):
 
-![编辑 API 配置界面（宽屏，含连接与结构化输出校验结果）](../screenshots/web-api-profile-editor-wide.png)
+![Edit API profile screen (widescreen, showing connection and structured output verification result)](../screenshots/web-api-profile-editor-wide.png)
 
-![编辑 API 配置界面（手机竖屏）](../screenshots/web-api-profile-editor-portrait.png)
+![Edit API profile screen (mobile portrait)](../screenshots/web-api-profile-editor-portrait.png)
 
-配置步骤如下：
+Setup steps:
 
-1. 填写「配置名称」并选择「接口协议」（`OpenAI 兼容`、`Anthropic` 或 `Google Gemini`），切换协议时会自动填充对应的默认接口地址与推荐模型。
-2. 选择「认证方式」：
-   - API 密钥：粘贴对应服务商的 API Key；保存后界面仅以掩码形式展示末尾特征（如 `sk-...7654`），编辑其他字段时留空即保留原密钥。
-   - 订阅登录：填写对应的 OAuth 端点参数后点击「登录订阅」，软件会在浏览器打开授权页（或展示设备码）并在后台自动轮询完成令牌签发；随时可点击「退出登录」清除本地令牌。
-3. 确认「接口地址」与「默认模型」：可点击「获取模型」直接从远端拉取可用模型列表并一键点选。
-4. 配置「思考深度」「超时时间（秒）」与「最大输出 Token」：思考深度默认设为「关闭」，可避免推理型模型长时间思考拖慢阅读；软件在向远端发送请求时会自动附加严格的语法约束（JSON Schema / 强制工具结构 / `responseSchema`），仅返回当前任务必需的结构化字段。
-5. 点击「测试连接」验证网络连通性、认证凭证以及服务端是否正确遵守结构化输出约束；看到绿色「连接与结构化输出校验通过」提示后点击「保存」即可生效。
+1. Enter a **Profile name** and choose a **Protocol** (`OpenAI-compatible`, `Anthropic`, or `Google Gemini`). Switching protocols automatically populates the corresponding default endpoint URL and recommended model.
+2. Choose an **Authentication** method:
+   - **API key**: Paste your provider's API key. Once saved, the interface displays only a masked suffix (such as `sk-...7654`); leave the field blank when editing other settings to keep the existing key.
+   - **Subscription sign-in**: Fill in the corresponding OAuth endpoint parameters and click **Sign in**. Typologue opens the authorization page in your browser (or displays a device code) and polls automatically in the background to complete token issuance. You can click **Sign out** at any time to clear the local token.
+3. Confirm the **Endpoint URL** and **Default model**: Click **Fetch models** to retrieve the list of available models directly from the remote endpoint and select one with a single click.
+4. Configure **Thinking depth**, **Timeout (seconds)**, and **Max output tokens**: **Thinking depth** defaults to **Off** so reasoning models do not slow down your reading flow with lengthy thinking traces. When sending requests remotely, Typologue automatically attaches strict grammar constraints (JSON Schema / forced tool schema / `responseSchema`) so only the structured fields required for the active task are returned.
+5. Click **Test connection** to verify network reachability, authentication credentials, and server compliance with structured output constraints. Once you see the green **Connected and structured output verified** indicator, click **Save** to apply.
 
-### 2. 按场景独立分配模型
+### 2. Assigning Models Per Task
 
-返回「课文解读」进入「模型路由」（或在「远端 API 配置」页直接点击「按场景分配模型」），可以为全部 5 个大模型使用场景分别选择本地引擎或任一已启用的远端配置，并为单个场景独立指定模型名与思考深度：
+Return to **Article analysis** and open **Model routing** (or click **Assign models by task** directly from the **Remote API profiles** page). You can independently assign either the local engine or any enabled remote profile to each of the 5 LLM task scenarios, and override the model name and thinking depth per task:
 
-![按场景模型路由界面（宽屏）](../screenshots/web-model-routing-wide.png)
+![Task-based model routing screen (widescreen)](../screenshots/web-model-routing-wide.png)
 
-![按场景模型路由界面（手机竖屏）](../screenshots/web-model-routing-portrait.png)
+![Task-based model routing screen (mobile portrait)](../screenshots/web-model-routing-portrait.png)
 
-- 句子翻译：默认使用本地自动（专用翻译优先），也可指定轻量高速的远端模型并保持思考深度「关闭」。
-- 文章摘要：可单独指定长文理解更强的远端模型（如将思考深度设为「极简」）。
-- 语境词汇与语法：可路由至远端模型以提升多义词辨析与长难句语法解释质量，同时保持与原句精确锚点对齐。
-- 结构化分句分词：默认使用本地分词器，导入生僻语体或复杂排版文章时也可切换至远端结构化分句分词。
-- 陌生词拼写与读音：遇到词典未收录的新词或专有名词时，练习页右侧单词面板会显示「获取拼写与读音」按钮，点击后按需向所选模型请求该词的读音、罗马音/发音、可输入键位与简明释义，并自动缓存在本地；若命中公开辞典来源，词条下方会显示对应的「来源」标注（例如 `Jisho.org (JMdict / EDRDG)`、`Free Dictionary API` 或 `Wiktionary`）。
-- 远端不可用时回退本地：建议保持开启；当处于断网环境、远端超时或额度不足时，软件会自动无缝回退到本地词典、分词器或本地模型，确保打字练习不中断。
-- 本地模型联网查词典：默认关闭，严格保持离线零外发；若你使用本地引擎并希望在遇到流行新词、外来语或未收录专名时自动查询语言包内置白名单中的免费公开辞典（如 Jisho.org、Free Dictionary API 与 Wiktionary），可手动开启此开关。查询仅发送当前生词短语且结果会自动缓存 30 天，日语假名读音与全套宽容罗马音键位均由本地规则直接锁定生成。
+- **Sentence translation**: Defaults to **Local auto (dedicated translator first)**, or can be routed to a lightweight, fast remote model with thinking depth set to **Off**.
+- **Article summary**: Can be assigned to a remote model with stronger long-context comprehension (for example, with thinking depth set to **Minimal**).
+- **Contextual words and grammar**: Can be routed to a remote model to improve polysemous word disambiguation and complex sentence grammar explanations while keeping exact anchor alignment with the source sentence.
+- **Structured segmentation & tokenization**: Defaults to the local tokenizer, and can be switched to remote structured segmentation and tokenization when importing archaic registers or complexly formatted articles.
+- **Unfamiliar word spelling & reading**: When you encounter a newly coined word or proper noun not found in the offline dictionary, the **Words** panel on the right side of the practice screen displays a **Fetch spelling & reading** button. Clicking it queries the selected model on demand for the word's reading, romaji/pronunciation, accepted typing keys, and concise definition, then caches the result locally. If a public dictionary source matches, a **Source** badge appears below the entry (for example, `Jisho.org (JMdict / EDRDG)`, `Free Dictionary API`, or `Wiktionary`).
+- **Fall back to local when remote unavailable**: Recommended to keep enabled. When you are offline, experience a remote timeout, or run out of quota, Typologue seamlessly falls back to local dictionaries, tokenizers, or local models so your typing practice is never interrupted.
+- **Local model public dictionary lookup**: Disabled by default to keep local usage strictly offline with zero outbound requests. If you use the local engine (Local Language Mini-Agent) and want to automatically query the language pack's built-in allowlist of free public dictionaries (such as Jisho.org, Free Dictionary API, and Wiktionary) for trending slang, loanwords, or unlisted proper nouns, you can enable this toggle manually. Lookups transmit only the current unfamiliar term, results are cached locally for 30 days, and Japanese kana readings along with the complete set of lenient Japanese romaji input keys are deterministically generated by local rules.
 
-## 3.5 备份与恢复
+## 3.5 Backup and Restore
 
-在「设置 -> 数据与内容 -> 备份与恢复」中，你可以将全部本地学习数据完整导出为一个 ZIP 压缩包：
+Under **Settings -> Data and content -> Backup and restore**, you can export all of your local study data into a single ZIP archive:
 
-- 备份包含内容：所有课文的练习进度与断点、每日学习目标与偏好设置、收藏夹、个人笔记、错词记录、自定义导入的课文与历史修订版，以及远端 API 的非敏感配置元数据与模型路由规则（不包含大型离线语言包与模型二进制，且出于安全考虑，API 密钥与订阅登录 Token 绝不会被导出到备份 ZIP 中）。
-- 跨设备迁移或重装恢复：在新设备选择已导出的备份 ZIP，软件会先展示备份预览信息（对应语言包版本与记录摘要），确认后原子恢复全部数据；若使用了远端 API，恢复后只需在「远端 API 配置」中重新填入密钥或重新登录订阅即可。
-- 错词导出：在同一页面可将错词本导出为 `.csv` 文件，方便导入其他工具或打印复习。
+- **What is included**: Practice progress and checkpoints for all articles, daily study targets and preferences, favorites, personal notes, mistake records, custom imported articles and their revision histories, plus non-sensitive remote API profile metadata and model routing rules. (Large offline language packs and model binaries are excluded, and for security, API keys and subscription OAuth tokens are never exported into the backup ZIP.)
+- **Migrating across devices or restoring after reinstall**: Select the exported backup ZIP on the new device. Typologue first shows a backup preview (matching language pack version and record summary) and then atomically restores all data once confirmed. If you use remote APIs, simply re-enter your API keys or sign in to your subscriptions again under **Remote API profiles** after restoring.
+- **Exporting mistake words**: From the same page, you can export your mistake word list as a `.csv` file for importing into other study tools or printing for review.

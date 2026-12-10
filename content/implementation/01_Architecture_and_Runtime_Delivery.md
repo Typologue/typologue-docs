@@ -1,15 +1,15 @@
-# 01. 总体架构与跨平台交付管线
+# 01. Overall Architecture and Cross-Platform Delivery Pipeline
 
-Typologue 的运行时架构围绕一个核心目标构建：将全部业务逻辑、词典与分词引擎、本地数据库、离线模型及音频管线收敛进单一 Rust crate（`typologue`），让 Web 与 Flutter 两套前端成为纯展示与交互层，并能在原生桌面壳、移动端原生容器和本地浏览器模式之间无缝复用同一份前端构建产物。
+Typologue's runtime architecture is built around a single core goal: consolidating all business logic, dictionary and tokenization engines, local databases, offline models, and audio pipelines into a single Rust crate (`typologue`), so that both the Web and Flutter frontends remain pure presentation and interaction layers and can seamlessly reuse the exact same frontend build artifacts across native desktop shells, native mobile containers, and local browser mode.
 
-## 1.1 单一核心与双交付形态
+## 1.1 Single Core and Dual Delivery Forms
 
-在 `app/src-tauri/Cargo.toml` 中，Rust 工程以 Rust 2024 Edition（MSRV 1.88）组织，通过 Cargo Feature 隔离出两类可执行目标：
+In `app/src-tauri/Cargo.toml`, the Rust project is organized using the Rust 2024 Edition (MSRV 1.88) and uses Cargo features to isolate two categories of executable targets:
 
-- 原生应用二进制 `typologue`（`default = ["desktop-shell"]`）：启用 `tauri = "2"` 与 Linux 平台的 `gtk = "=0.18.2"`，将前端静态资源打包进原生 WebView 壳，并通过 Tauri Command 直接调用 Rust 核心函数，零网络开销。
-- 本地守护进程二进制 `typologue-daemon`（`--no-default-features --features daemon-cli`）：剔除 Tauri 与 GTK 依赖，仅保留核心引擎与标准输入输出 JSON-RPC 通道（`app/src-tauri/src/bin/typologue-daemon.rs`），支持无 GUI 的桌面环境与浏览器模式。
+- Native application binary `typologue` (`default = ["desktop-shell"]`): enables `tauri = "2"` and `gtk = "=0.18.2"` on Linux, bundles static frontend assets into a native WebView shell, and invokes core Rust functions directly via Tauri commands with zero network overhead.
+- Local daemon binary `typologue-daemon` (`--no-default-features --features daemon-cli`): strips out Tauri and GTK dependencies, retaining only the core engine and a standard I/O JSON-RPC channel (`app/src-tauri/src/bin/typologue-daemon.rs`) to support headless desktop environments and browser mode.
 
-在浏览器发行包中，Node.js 启动器链路（`app/scripts/browser-launcher.mjs` -> `browser-server.mjs` -> `browser-engine.mjs` -> `browser-socket.mjs`）承担宿主职责：
+In the browser distribution package, the Node.js launcher chain (`app/scripts/browser-launcher.mjs` -> `browser-server.mjs` -> `browser-engine.mjs` -> `browser-socket.mjs`) assumes the host role:
 
 ```mermaid
 sequenceDiagram
@@ -28,55 +28,55 @@ sequenceDiagram
   Server-->>Bridge: JSON response or WebSocket push event
 ```
 
-这套浏览器桥接实现具备以下安全与工程特性：
+This browser bridge implementation provides the following security and engineering properties:
 
-- 一次性令牌隔离：`browser-bridge.js` 在首屏加载后立即将 URL 中的随机令牌转移至标签页级 `sessionStorage` 并清理地址栏，避免令牌泄露到浏览器历史或 Referer。
-- 严格源站与请求体限制：`browser-server.mjs` 仅监听 `127.0.0.1` 临时端口，校验 HTTP `Origin` 和 WebSocket 握手头，拒绝超大载荷、越权静态路径访问与内部错误堆栈暴露（由 `app/scripts/browser-server.test.mjs` 覆盖验证）。
-- 通知与响应解耦：`browser-engine.mjs` 为每个请求分配递增 ID，当 Rust 引擎在长耗时分析或资源导入期间主动推送异步事件时，响应关联器不会因通知插队而错配 RPC 返回值。
+- One-time token isolation: immediately upon initial page load, `browser-bridge.js` moves the random token from the URL into tab-scoped `sessionStorage` and cleans the address bar, preventing the token from leaking into browser history or Referer headers.
+- Strict origin and request body limits: `browser-server.mjs` binds exclusively to an ephemeral port on `127.0.0.1`, validates HTTP `Origin` and WebSocket handshake headers, and rejects oversized payloads, unauthorized static path traversal, and exposure of internal error stack traces (verified by `app/scripts/browser-server.test.mjs`).
+- Decoupled notifications and responses: `browser-engine.mjs` assigns a monotonically increasing ID to every request, so when the Rust engine proactively pushes asynchronous events during long-running analysis or resource imports, the response correlator never mismatches RPC return values due to interleaved notifications.
 
-## 1.2 `EngineBridge` 抽象与前端零感知切换
+## 1.2 `EngineBridge` Abstraction and Transparent Frontend Switching
 
-Web 前端通过 `app/web/src/bridge.ts`（538 行）调用 `window.__TAURI__.core.invoke`，Flutter 前端通过 `app/flutter/lib/bridge.dart`（224 行）以 JS Interop 桥接同一全局对象。浏览器模式下 `browser-bridge.js` 在页面脚本执行前注入同签名的 `window.__TAURI__.core.invoke` 与事件订阅接口。
+The Web frontend calls `window.__TAURI__.core.invoke` through `app/web/src/bridge.ts` (538 lines), while the Flutter frontend bridges to the same global object via JS Interop in `app/flutter/lib/bridge.dart` (224 lines). In browser mode, `browser-bridge.js` injects a `window.__TAURI__.core.invoke` and event subscription interface with the exact same signature before any page scripts execute.
 
-前端业务代码无需分支判断当前运行在 Tauri WebView 还是 Chrome/Firefox 中。这一设计让所有端到端烟雾测试、截图采集和跨平台排错都可以直接在无头 Chrome 上复用真实守护进程运行，同时保证原生壳与浏览器包的行为完全一致。
+Frontend business logic requires no conditional branches to detect whether it is running inside a Tauri WebView or in Chrome/Firefox. This design allows all end-to-end smoke tests, screenshot captures, and cross-platform debugging to run directly in headless Chrome against the real daemon while guaranteeing identical behavior between the native shell and the browser bundle.
 
-## 1.3 编译期版本与环境元信息注入
+## 1.3 Compile-Time Version and Environment Metadata Injection
 
-`app/src-tauri/build.rs` 在编译期将构建身份写入独立原始环境变量，由 Rust 引擎组合成只读 `BuildInfo` 结构暴露给 `library` RPC 与诊断日志：
+At compile time, `app/src-tauri/build.rs` embeds build identity metadata into dedicated raw environment variables, which the Rust engine assembles into a read-only `BuildInfo` struct exposed to the `library` RPC and diagnostic logs:
 
-- Git 状态字段：`gitCommit`、`gitTimestamp`、`gitTag`、`gitDirty`（基于 `git describe` 与工作区状态计算；脱离 Git 构建时留空并发出警告）。
-- 工具链与运行时基线：主编译器版本、目标架构三元组及最低 ABI 要求（如 Linux 端 `GLIBC_2.34`）。
-- 打包洁净度校验：发布候选构建脚本在独立 `git worktree add --detach <tag>` 隔离目录中执行离线编译，确保 `gitDirty == "false"` 且产物不污染开发工作区。
+- Git state fields: `gitCommit`, `gitTimestamp`, `gitTag`, and `gitDirty` (computed from `git describe` and working-tree state; left empty with a warning when built outside Git).
+- Toolchain and runtime baselines: primary compiler version, target architecture triple, and minimum ABI requirements (such as `GLIBC_2.34` on Linux).
+- Packaging cleanliness verification: release candidate build scripts run offline compilation inside an isolated `git worktree add --detach <tag>` directory, ensuring `gitDirty == "false"` and keeping build artifacts from polluting the development workspace.
 
-## 1.4 跨平台构建编排、无包交付与 CI 流水线
+## 1.4 Cross-Platform Build Orchestration, Pack-Free Delivery, and CI Pipeline
 
-项目采用三仓解耦架构（`app` / `docs` / `resources`）：`app` 仅依赖仓库内 `app/shared/`（国际化词条、默认配置、IPA 字体、KanjiVG 部件与基础规则），构建时仅暂存前端界面资产 `generated/ui`，绝不内嵌任何语言包或语料。初次启动时引擎以无包模式（`Pack::empty` / `typologue-empty`）运行，全部 4 类离线资源由用户从外部按需导入。
+The project follows a decoupled three-repository architecture (`app` / `docs` / `resources`): `app` depends solely on its in-repo `app/shared/` directory (i18n catalogs, default configuration, IPA fonts, KanjiVG components, and baseline rules), stages only frontend UI assets in `generated/ui` at build time, and never bundles any language packs or corpora. On first launch, the engine starts in pack-free mode (`Pack::empty` / `typologue-empty`), and all four categories of offline resources are imported externally by the user on demand.
 
-统一构建入口为 `app/scripts/build.mjs` 与平台辅助模块 `app/scripts/build-platform.mjs`，通过位置参数选择前端与交付形态：`npm run build -- web|flutter [--browser | --android | --ios | --no-bundle] [--debug] [--ui-only]`。自动化流水线位于 `app/.github/workflows/build.yml`，锁定全部工具链版本（Node `22.15.0`、Rust `1.100.1`、Flutter `3.50.2`、Java `17`、Android API `36` / Build-Tools `35.0.0` / NDK `30.0.16248370`、Xcode `16.2`），自动执行独立测试并构建双前端 × 5 平台（Linux / macOS / Windows / Android / iOS）产物。
+The unified build entry point consists of `app/scripts/build.mjs` and the platform helper module `app/scripts/build-platform.mjs`, selecting the frontend and delivery format via positional and flag arguments: `npm run build -- web|flutter [--browser | --android | --ios | --no-bundle] [--debug] [--ui-only]`. The automated CI pipeline lives in `app/.github/workflows/build.yml`, pinning all toolchain versions (Node `22.15.0`, Rust `1.100.1`, Flutter `3.50.2`, Java `17`, Android API `36` / Build-Tools `35.0.0` / NDK `30.0.16248370`, and Xcode `16.2`), automatically running standalone tests and building artifacts across both frontends × 5 platforms (Linux / macOS / Windows / Android / iOS).
 
-### Linux x86-64：Ubuntu 22.04 Jammy `glibc 2.35` 兼容
+### Linux x86-64: Ubuntu 22.04 Jammy `glibc 2.35` Compatibility
 
-开发宿主机若运行较新的 Linux 发行版，直接链接宿主 `libc` 会导致二进制无法在 Ubuntu 22.04 LTS 上启动。工程采用可重定位 Jammy sysroot 方案解决：
+When a development host runs a newer Linux distribution, linking directly against the host `libc` produces binaries that fail to start on Ubuntu 22.04 LTS. The project solves this with a relocatable Jammy sysroot:
 
-- `app/scripts/relocate_linux_sysroot.py` 与 `app/scripts/linux-sysroot-cc.sh` 将 sysroot 中的符号链接与链接器路径重定位，并在通过 `TYPOLOGUE_LINUX_SYSROOT` 指定路径时由 Cargo 接管 `CC` 与 `LINKER`。
-- 每次产出 `.deb` 与浏览器 `.tar` 后，验证流程使用 `readelf --version-info` 提取全部 `GLIBC_*` 符号并断言最高版本 `$\le 2.35$`（实测最高为 `GLIBC_2.34`），再用 Jammy `ld-linux-x86-64.so.2 --list` 确认动态库完整解析。
+- `app/scripts/relocate_linux_sysroot.py` and `app/scripts/linux-sysroot-cc.sh` relocate symlinks and linker paths inside the sysroot, and allow Cargo to take over `CC` and `LINKER` whenever `TYPOLOGUE_LINUX_SYSROOT` is configured.
+- After producing each `.deb` package and browser `.tar` archive, the verification pipeline runs `readelf --version-info` to extract all `GLIBC_*` symbols, asserts that the maximum version is `$\le 2.35$` (measured maximum is `GLIBC_2.34`), and uses Jammy's `ld-linux-x86-64.so.2 --list` to confirm full dynamic library resolution.
 
-### Android ARM64：16 KiB 页对齐与静态 C++ 运行时链接
+### Android ARM64: 16 KiB Page Alignment and Static C++ Runtime Linking
 
-Android 15+ 设备强制要求原生 `.so` 支持 16 KiB 内存页对齐，同时离线语音与推理需在无外网条件下随包链接：
+Android 15+ devices mandate 16 KiB memory page alignment for native `.so` libraries, while offline speech and inference must be linked into the package without requiring network access:
 
-- `app/src-tauri/build.rs` 的 `link_mobile_runtime` 在检测到 `TYPOLOGUE_ANDROID_{INFERENCE,SPEECH,TRANSLATION}_ROOT` 时，按目标 ABI 静态链接 `libtypologue_gguf.a`、`libtypologue_mobile_speech.a` 与 `libtypologue_mobile_translation.a`，并按需启用 `typologue_mobile_speech_espeak` 条件编译标志。
-- 打包阶段使用 NDK `llvm-strip --strip-debug` 剥离调试符号，确保 `lib/arm64-v8a/libtypologue.so` 以 `ZIP_STORED` 未压缩方式写入 APK，再经 `zipalign -P 16 -p 4` 对齐与 `apksigner` v2 签名，最后通过 ELF `PT_LOAD` 节头校验确认 4 个加载段全部满足 16,384 字节对齐与虚拟偏移同余约束。
-- Android Flutter 壳内置启动探测逻辑（由 `app/scripts/build-platform.test.mjs` 单元测试覆盖），仅在 WebView 支持 WebAssembly 编译时启动 CanvasKit 渲染器，否则向用户展示本地化 WebView 升级提示，避免低版本系统白屏崩溃。
+- When `TYPOLOGUE_ANDROID_{INFERENCE,SPEECH,TRANSLATION}_ROOT` are detected, `link_mobile_runtime` in `app/src-tauri/build.rs` statically links `libtypologue_gguf.a`, `libtypologue_mobile_speech.a`, and `libtypologue_mobile_translation.a` for the target ABI, enabling the `typologue_mobile_speech_espeak` conditional compilation flag as needed.
+- During packaging, NDK `llvm-strip --strip-debug` strips debug symbols, `lib/arm64-v8a/libtypologue.so` is stored uncompressed (`ZIP_STORED`) in the APK, aligned via `zipalign -P 16 -p 4`, and signed with `apksigner` v2; finally, ELF `PT_LOAD` segment header verification confirms that all four load segments satisfy both the 16,384-byte alignment and virtual-offset congruence constraints.
+- The Android Flutter shell includes startup probe logic (covered by unit tests in `app/scripts/build-platform.test.mjs`) that launches the CanvasKit renderer only when WebView supports WebAssembly compilation, and otherwise displays a localized WebView upgrade prompt to prevent blank-screen crashes on older systems.
 
-### Windows / macOS / iOS 平台适配边界
+### Windows / macOS / iOS Platform Adaptation Boundaries
 
-引擎底层已通过 `app/src-tauri/src/platform/` 按操作系统拆分为 `desktop.rs`、`warm_server.rs`、`desktop_document/{macos,windows}.rs`、`desktop_speech.rs`、`windows/{file_id,translation_process}.rs`、`android/host.rs` 与 `ios/{document,network,speech}.rs`，分别抽象原生文件选择器、文件标识防误删校验、常驻预热本地推理进程、系统语音合成与移动端生命周期挂起恢复。其中 Linux 与 Android 构建与对齐校验链路均已闭环；Windows 浏览器包已在 Wine 下通过守护进程与启动流程验证；Apple Silicon macOS 交叉编译链路与 iOS 原生桥接已完成编译链接探测，签名与真机验收待对应硬件宿主机补齐。
+The engine's low-level platform layer under `app/src-tauri/src/platform/` is split by operating system into `desktop.rs`, `warm_server.rs`, `desktop_document/{macos,windows}.rs`, `desktop_speech.rs`, `windows/{file_id,translation_process}.rs`, `android/host.rs`, and `ios/{document,network,speech}.rs`, abstracting native file pickers, file-identifier safeguards against accidental deletion, persistent pre-warmed local inference processes, system text-to-speech, and mobile lifecycle suspend/resume handling. The Linux and Android build and alignment verification pipelines are fully closed-loop; the Windows browser bundle has been verified under Wine for daemon and launch workflows; and the Apple Silicon macOS cross-compilation pipeline and iOS native bridges have completed compile-and-link probing, with code signing and physical-device acceptance awaiting dedicated hardware hosts.
 
-## 1.5 主界面实机交付对照（Web vs Flutter）
+## 1.5 Main Screen Live Delivery Comparison (Web vs. Flutter)
 
-两套前端通过同一 Rust 引擎渲染「我的练习」主界面，在宽屏布局下保持一致的信息层次、卡片全宽平衡与右上角学习语言选择器：
+Both frontends render the "My Practice" main screen via the same Rust engine, maintaining a consistent information hierarchy, full-width card balance, and top-right target-language selector in the widescreen layout:
 
-![Web 端我的练习宽屏界面](../screenshots/web-practice-wide.png)
+![Web My Practice widescreen view](../screenshots/web-practice-wide.png)
 
-![Flutter 端我的练习宽屏界面](../screenshots/flutter-practice-wide.png)
+![Flutter My Practice widescreen view](../screenshots/flutter-practice-wide.png)

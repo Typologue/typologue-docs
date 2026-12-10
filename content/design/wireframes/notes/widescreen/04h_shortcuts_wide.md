@@ -1,4 +1,4 @@
-# 键盘快捷键 (Widescreen)
+# Keyboard Shortcuts (Widescreen)
 
 Review and customize known typing and playback actions.
 

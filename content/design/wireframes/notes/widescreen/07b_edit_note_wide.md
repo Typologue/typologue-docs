@@ -1,4 +1,4 @@
-# 编辑笔记 (Widescreen)
+# Edit Note (Widescreen)
 
 Create or edit a personal note anchored to a known element or occurrence.
 

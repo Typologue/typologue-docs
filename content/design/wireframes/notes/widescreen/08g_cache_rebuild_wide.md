@@ -1,4 +1,4 @@
-# 重新解析 (Widescreen)
+# Rebuild Analysis (Widescreen)
 
 Show the explicit rebuild of the selected passage’s derived cache.
 

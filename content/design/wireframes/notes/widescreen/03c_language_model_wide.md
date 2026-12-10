@@ -1,4 +1,4 @@
-# 管理本地语言模型 (Widescreen)
+# Manage Local Language Model (Widescreen)
 
 Manage the installed 课文解读模型 selected from the catalog or storage.
 

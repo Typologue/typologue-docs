@@ -1,4 +1,4 @@
-# 确认卸载资源 (Portrait)
+# Confirm Resource Uninstall (Portrait)
 
 Confirm uninstall of the exact installed release selected on a management screen.
 

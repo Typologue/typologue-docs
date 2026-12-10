@@ -1,4 +1,4 @@
-# 导入课文（文件） (Widescreen)
+# Import Article — Local File (Widescreen)
 
 Select a local text, Markdown or eligible EPUB chapter source.
 

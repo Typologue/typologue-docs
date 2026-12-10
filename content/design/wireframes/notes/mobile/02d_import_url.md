@@ -1,4 +1,4 @@
-# 导入课文（网址） (Portrait)
+# Import Article — Article URL (Portrait)
 
 Review an article URL and its learning language before extraction.
 

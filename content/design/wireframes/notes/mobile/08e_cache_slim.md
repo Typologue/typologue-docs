@@ -1,4 +1,4 @@
-# 确认精简缓存 (Portrait)
+# Confirm Cache Slimming (Portrait)
 
 Confirm slimming generated analysis for one article or the whole selected cache.
 

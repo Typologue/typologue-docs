@@ -1,4 +1,4 @@
-# 离线资源 (Widescreen)
+# Offline Resources (Widescreen)
 
 Browse and manage local materials, models and voices, or import a file obtained outside the app.
 

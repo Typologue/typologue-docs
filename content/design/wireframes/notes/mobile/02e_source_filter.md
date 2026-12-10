@@ -1,4 +1,4 @@
-# 筛选资讯来源 (Portrait)
+# Filter Sources (Portrait)
 
 Select an existing source filter or open source management.
 

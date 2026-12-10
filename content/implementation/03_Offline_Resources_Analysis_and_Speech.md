@@ -1,137 +1,137 @@
-# 03. 离线资源包、本地与远端解读及语音管线
+# 03. Offline Resource Packs, Local & Remote Analysis, and Speech Pipeline
 
-Typologue 坚持本地优先与完全解耦的三仓架构：`app` 构建产物默认不含任何内置语料或语言包（无包冷启动），全部四类离线资源（语言包 `LanguagePack`、本地语言模型 `LanguageModel`、专用翻译模型 `TranslationModel`、神经朗读语音包 `SpeechModel`）统一维护于独立的 `resources` 仓库，由用户按需在「资源 -> 导入」中校验加载。同时，引擎额外提供完全可选的第三方远端大模型 API 与订阅登录通道，在调用闭源大模型时强制启用语法约束结构化输出并默认关闭远端长时间思考，并允许用户按 5 类任务场景独立路由本地或远端模型。本章详述四类外部离线资源架构、词典语法检索、本地模型与译文防错校验、远端大模型结构化输出与路由管线、离线语音合成以及存储治理的实现。
+Typologue adheres to a local-first, fully decoupled three-repository architecture: `app` build artifacts ship with no bundled corpora or language packs by default (packless cold start), and all four categories of offline resources (language packs `LanguagePack`, local language models `LanguageModel`, dedicated translation models `TranslationModel`, and neural speech models `SpeechModel`) are maintained centrally in the independent `resources` repository and verified and loaded on demand by the learner under Resources -> Import. In addition, the engine provides an entirely opt-in channel for third-party remote LLM APIs and provider subscription sign-ins, enforcing grammar-constrained structured output on closed-source LLM calls, disabling extended remote reasoning by default, and allowing learners to independently route local or remote models across 5 task scenarios. This chapter details the implementation of the four-category external offline resource architecture, dictionary and grammar lookup, local model analysis and translation validation guards, remote LLM structured output and routing pipelines, offline speech synthesis, and storage governance.
 
-## 3.1 四类外部离线资源、语言包结构与原子安装事务
+## 3.1 Four External Offline Resource Categories, Language Pack Structure, and Atomic Installation Transactions
 
-`resources` 仓库按引擎 `resource_install::Kind` 的 4 种外部资源类型划分为顶层目录，各目录下再按语种或翻译方向组织：`language-packs/`（含 `definitions/{ja,en,ko,shared}/`、`sources/` 与 `builds/{multilingual,ja,en,ko}/`）、`language-models/`（离线 GGUF 语言模型）、`translation-models/`（按方向划分并由 Git LFS 托管的 CTranslate2 INT8 `.tar` 归档，含 `ja-en`、`en-zh-CN`、`ko-en` 与构建脚本 `scripts/build_translation_models.py`）与 `speech-models/`（按语种划分并由 Git LFS 托管的 Sherpa-ONNX VITS `.tar` 归档，含 `en` VCTK、`ko` Mimic 3 KSS 与构建脚本 `scripts/build_speech_models.py`）。
+The `resources` repository is organized into top-level directories matching the engine's 4 `resource_install::Kind` external resource types, further grouped by language or translation direction: `language-packs/` (containing `definitions/{ja,en,ko,shared}/`, `sources/`, and `builds/{multilingual,ja,en,ko}/`), `language-models/` (offline GGUF language models), `translation-models/` (direction-specific CTranslate2 INT8 `.tar` archives hosted via Git LFS, including `ja-en`, `en-zh-CN`, `ko-en`, and the build script `scripts/build_translation_models.py`), and `speech-models/` (language-specific Sherpa-ONNX VITS `.tar` archives hosted via Git LFS, including `en` VCTK, `ko` Mimic 3 KSS, and the build script `scripts/build_speech_models.py`).
 
-语言包可按 `starter`（精简档，1,074 个文件，约 115.9 MB 资料 + 62.8 MB 语音）与 `expanded`（完整档，1,075 个文件，扩展全量词典与 Tatoeba 语料）或单语种包（如韩语交换包）从外部构建并打包为 `.typopack`，通过 `manifest.json` 声明每个载荷的路径、类型（`kind`）、精确字节数和 SHA-256 校验和。应用在未导入任何语言包时以空词典壳（`typologue-empty`）正常启动，支持直接导入用户文本、配置远端大模型并按需加载任意外部语言包（历史演进见 [CHANGELOG.md](../CHANGELOG.md)）。
+Language packs can be built externally as `starter` (compact tier: 1,074 files, ~115.9 MB of materials + 62.8 MB of speech), `expanded` (full tier: 1,075 files with full-coverage dictionaries and the Tatoeba corpus), or single-language packs (such as a Korean exchange pack), and packaged into `.typopack` archives whose `manifest.json` declares each payload's path, type (`kind`), exact byte length, and SHA-256 checksum. When no language pack has been imported, the app starts cleanly with an empty dictionary shell (`typologue-empty`), allowing learners to import their own texts, configure remote LLMs, and load any external language pack on demand (see [CHANGELOG.md](../CHANGELOG.md) for historical evolution).
 
-标准多语种基础语言包包含以下核心离线资产：
+The standard multilingual base language pack includes the following core offline assets:
 
-- 课程与公版长文：`lessons.json`（含日语咖啡馆对话、Irodori 入门、VOA 英语 6 课连续课程、韩语图书馆对话等 14 篇短课）与 `works.json`（《吾輩は猫である》《猫の事務所》两部完整公版长文）。
-- 词典与字形数据库：SQLite 索引词典（JMdict / Tomoshi Open Dictionary 日语词典、ECDICT 与 CMUdict 英语词典及不规则变形索引、韩语词典）、KanjiVG 汉字部件构成与 KANJIDIC2 音训/笔画参考。
-- 内嵌输入法规则：`romaji/japanese-romaji.json`（`kind: "romaji"`，5,461 字节），既随日语语言包分发，也在 `app/shared/rules/japanese-romaji.json` 中保留引擎默认规则表，确保无包冷启动时用户自导日语文章依然拥有完整宽容匹配。
-- 语法目录与语义关系：`grammar/{japanese,english,korean}-{constructions,expressions}.json`，提供结构化语法条文、出处锚点与跨课对比关系。
-- 随包语音：`voice/` 下的教材原声 MP3（VOA 连续课程）与 48 kHz 16-bit 单声道 Open JTalk 合成 WAV。
+- Lessons and public-domain works: `lessons.json` (14 short lessons, including Japanese café dialogues, Irodori introductory lessons, a 6-lesson VOA English sequence, and Korean library dialogues) and `works.json` (two complete public-domain literary works, *吾輩は猫である* and *猫の事務所*).
+- Dictionary and character databases: SQLite-indexed dictionaries (JMdict / Tomoshi Open Dictionary for Japanese, ECDICT and CMUdict with an irregular-inflection index for English, and a Korean dictionary), KanjiVG kanji component decompositions, and KANJIDIC2 readings (on'yomi/kun'yomi) and stroke-count references.
+- Embedded input-method rules: `romaji/japanese-romaji.json` (`kind: "romaji"`, 5,461 bytes), distributed with Japanese language packs while also kept as the engine's default rule table at `app/shared/rules/japanese-romaji.json`, ensuring that user-imported Japanese texts still have full lenient Japanese romaji matching even during a packless cold start.
+- Grammar catalog and semantic relations: `grammar/{japanese,english,korean}-{constructions,expressions}.json`, providing structured grammar entries, source anchors, and cross-lesson comparison links.
+- Bundled speech audio: original course recordings in MP3 format (VOA lesson sequence) and 48 kHz 16-bit mono Open JTalk-synthesized WAV files under `voice/`.
 
-### 资源导入、校验与切换事务（`app/src-tauri/src/resource_install/`）
+### Resource Import, Verification, and Switching Transactions (`app/src-tauri/src/resource_install/`)
 
-本地导入 `.typopack` 语言包、GGUF 语言模型、CTranslate2 翻译模型或神经语音包时，引擎通过 `resource_install.rs`、`releases.rs`、`journal.rs` 与 `progress.rs` 执行可中断、可恢复的原子安装协议：
+When locally importing a `.typopack` language pack, GGUF language model, CTranslate2 translation model, or neural speech pack, the engine executes an interruptible, recoverable atomic installation protocol via `resource_install.rs`, `releases.rs`, `journal.rs`, and `progress.rs`:
 
-1. 预检与估算：读取归档清单，展示实测文件大小与估算解压占用空间，校验硬件运行时兼容性（`inference/compatibility.rs`）。
-2. 暂存与全量校验：解压至独立暂存目录并逐文件比对字节数与 SHA-256，期间推送进度并允许取消；进入最终发布提交阶段后锁定取消按钮，防止半残安装。
-3. 多版本共存与重启生效：新旧版本按指纹隔离存放，在多个已导入版本间切换或停用后于下次启动原子激活；仅允许删除既非当前运行也非下次选中的非活跃版本，并提供「安装校验通过后删除原始下载文件」的可选清理项（Windows 侧由 `original/windows.rs` 校验文件句柄与文件 ID 防止误删）。
-4. 锁恢复保障：注册表事务结束时显式释放文件锁，防止 Linux 下重复文件描述符导致后续操作误报 `busy`。
+1. Preflight check and estimation: Reads the archive manifest, displays the measured archive size and estimated unpacked footprint, and verifies hardware runtime compatibility (`inference/compatibility.rs`).
+2. Staging and full verification: Extracts into an isolated staging directory and verifies byte counts and SHA-256 checksums file by file, streaming progress updates and allowing cancellation throughout; once the final release commit phase begins, the cancel button is locked to prevent half-installed state.
+3. Multi-version coexistence and activation on restart: Old and new versions are stored in isolation keyed by fingerprint; switching between imported versions or deactivating one takes effect atomically on the next launch. Deletion is permitted only for inactive versions that are neither currently running nor queued for the next launch, with an optional "Delete original downloaded file after verified installation" cleanup setting (on Windows, `original/windows.rs` verifies file handles and file IDs to prevent accidental deletion).
+4. Lock recovery guarantee: Explicitly releases file locks when registry transactions finish, preventing duplicate file descriptors on Linux from causing spurious `busy` errors on subsequent operations.
 
-![Web 端离线资源管理界面](../screenshots/web-resources-wide.png)
+![Web offline resource management interface](../screenshots/web-resources-wide.png)
 
-![Flutter 端离线资源管理界面](../screenshots/flutter-resources-wide.png)
+![Flutter offline resource management interface](../screenshots/flutter-resources-wide.png)
 
-## 3.2 词典检索、语法匹配与知识关系图谱
+## 3.2 Dictionary Lookup, Grammar Matching, and Knowledge Relation Graph
 
-在打字练习、课文回顾与语言要素页面中，离线检索需满足高频点击下的毫秒级响应（Linux 宿主机实测热查询 `$< 5\text{ ms}$`）：
+Across typing study, article review, and language element views, offline lookup must sustain millisecond-level responsiveness under rapid clicking (measured at `$< 5\text{ ms}$` for warm queries on a Linux host):
 
-- 词典与词形还原（`pack.rs`、`pack/morphology.rs`）：对英语动词不规则变位与词形屈折（如 `booked` 指向预约动词义项而非仅返回名词）、日语动词活用及助动词、韩语否定/可能/禁止谓词结合语法索引共同还原词元，优先呈现权威词典顺序与符合当前句子语境的义项。
-- 汉字拆分与字源参考（`kanji.rs`）：选中含汉字的日语词汇时，同步展示 KanjiVG 部件拆分（例如 `温 = 氵 + 昷`）与 KANJIDIC2 笔画、音读、训读和基础释义。
-- 语法检索与跨课关系（`grammar_catalog.rs`、`lexical_relations.rs`、`personal/relations.rs`）：支持按句子、课程等级（A1 / Literature 等）与词性筛选，并将跨课出现的同源词、对比请求表达等关联渲染为可交互的「语言要素」列表与关系图谱。
+- Dictionary lookup and lemmatization (`pack.rs`, `pack/morphology.rs`): Resolves lemmas together with grammar indices for English irregular verb conjugations and inflections (e.g., mapping `booked` to the reservation verb sense rather than returning only the noun), Japanese verb conjugations and auxiliaries, and Korean negation/potential/prohibitive predicates, prioritizing authoritative dictionary ordering and senses that fit the current sentence context.
+- Kanji decomposition and character reference (`kanji.rs`): When a Japanese word containing kanji is selected, displays KanjiVG component breakdowns (e.g., `温 = 氵 + 昷`) alongside KANJIDIC2 stroke counts, on'yomi, kun'yomi, and core meanings.
+- Grammar lookup and cross-lesson relations (`grammar_catalog.rs`, `lexical_relations.rs`, `personal/relations.rs`): Supports filtering by Sentences, course level (A1, Literature, etc.), and part of speech, rendering cross-lesson cognates, contrasting request expressions, and other semantic links as an interactive Language Elements list and relation graph.
 
-![Web 端单词详情与允许变体展示](../screenshots/web-word-detail-wide.png)
+![Web word details and accepted variants view](../screenshots/web-word-detail-wide.png)
 
-![Web 端语言要素列表与详情分栏](../screenshots/web-elements-list-wide.png)
+![Web language elements list and detail split pane](../screenshots/web-elements-list-wide.png)
 
-## 3.3 本地模型分析与译文防错校验管线
+## 3.3 Local Model Analysis and Translation Validation Guard Pipeline
 
-当用户安装本地 GGUF 语言模型（如 Qwen2.5 或 Qwen3）和/或专用神经翻译模型（如 OPUS-MT / CTranslate2）后，`app/src-tauri/src/analysis/`、`contextual_cards.rs` 与 `sentence_translation.rs` 协同执行全离线课文解读：
+Once the learner installs a local GGUF language model (such as Qwen2.5 or Qwen3) and/or a dedicated neural translation model (such as OPUS-MT / CTranslate2), `app/src-tauri/src/analysis/`, `contextual_cards.rs`, and `sentence_translation.rs` work together to perform fully offline article analysis:
 
-- 异步流式与缓存优先：打开课文概览或练习页时，先立即呈现语言包自带或已缓存的摘要、词典义项与权威语法条文，绝不因模型推理阻塞打字；后台调度器按当前句向前预取 1 句（`lookahead: 1`），结果写入 `analysis_cache.rs` 后通过事件流无刷新增量呈现。
-- 有界上下文解码约束（`contextual_cards.rs`）：针对小参数本地模型容易产生幻觉或对同一词位选出互相冲突义项的问题，解码器强制约束输出只能引用提示词中提供的精确 `entryId` 与原句字符区间，同一词位仅保留单一最佳语境义项，并在截断前校验说明长度避免尾部残缺词。
-- 对话与权威语法提示增强（`analysis/dialogue.rs`、`long_overview.rs`）：对短对话显式注入说话人轮次约束，防止模型遗漏对话目的或混淆说话人与听话人；对自带教材语法注释的课文将其作为已审核证据输入提示词。
+- Asynchronous streaming and cache-first rendering: When opening an article overview or study screen, bundled or cached summaries, dictionary senses, and authoritative grammar entries are shown immediately so model inference never blocks typing. A background scheduler prefetches 1 sentence ahead of the current sentence (`lookahead: 1`), persisting results in `analysis_cache.rs` and streaming them incrementally into the UI without a reload.
+- Bounded contextual decoding constraints (`contextual_cards.rs`): To counter small local models hallucinating entries or selecting conflicting senses for the same token span, the decoder strictly constrains output to reference exact `entryId` values and source-sentence character spans supplied in the prompt, retains only a single best contextual sense per token span, and validates explanation length before truncation to avoid dangling partial words.
+- Dialogue and authoritative grammar prompt enrichment (`analysis/dialogue.rs`, `long_overview.rs`): Explicitly injects speaker-turn constraints for short dialogues so the model does not miss the conversational goal or confuse speaker and listener; for lessons that ship with curated grammar notes, passes those notes into the prompt as verified evidence.
 
-### 译文数值、日期与物理单位防错校验（`analysis/summary_sentence.rs`）
+### Translation Guards for Numbers, Dates, and Physical Units (`analysis/summary_sentence.rs`)
 
-小体积离线模型在句子翻译中容易出现「静默篡改数字、星期、周次或物理单位」的典型错误（例如把 `2.5 miles` 译成 `2.5 公里`，把周二译成周三，把 `25 km/h` 错译为距离单位）。引擎在生成阶段与读取旧缓存阶段均执行确定性校验规则：
+Compact offline models frequently exhibit silent corruption of numbers, weekdays, week references, or physical units during sentence translation (for example, translating `2.5 miles` as `2.5 公里`, shifting Tuesday to Wednesday, or mistranslating `25 km/h` as a distance unit). The engine applies deterministic validation rules both at generation time and when reading existing cache entries:
 
-- 日期、电话、数字与速度守卫：校验源文与译文中的显式数值、日期、速度单位（`km/h`、`mph`）与明确星期/相对周次（上周、本周、下周），出现显式矛盾时拦截错误译文并回退或触发重试，而非污染缓存。
-- 扩展物理单位族校验：覆盖长度（米 `m`、英尺 `ft`、英寸 `in`、英里、公里）、温度（摄氏度 `°C`、华氏度 `°F`）、质量（克 `g`、千克 `kg`、盎司 `oz`）与容积（毫升 `mL`、升 `L`）在英/中/日/韩四语间的对应校验，同时放行非物理单位（如 `5G`）以及日语复合词（如 `2リットルボトル`）。
-- 缓存升级重验：旧版本已落盘的缓存条目在读取时会经过新版校验器复核，命中缺陷的条目自动扣留而不破坏用户的打字断点。
+- Date, phone number, numeric, and speed guards: Cross-checks explicit numbers, dates, speed units (`km/h`, `mph`), and explicit weekdays or relative weeks (last week, this week, next week) between source and translation, rejecting contradictory outputs and falling back or retrying instead of polluting the cache.
+- Extended physical unit family validation: Covers length (meters `m`, feet `ft`, inches `in`, miles, kilometers), temperature (Celsius `°C`, Fahrenheit `°F`), mass (grams `g`, kilograms `kg`, ounces `oz`), and volume (milliliters `mL`, liters `L`) across English, Chinese, Japanese, and Korean, while exempting non-physical tokens (such as `5G`) and Japanese compound words (such as `2リットルボトル`).
+- Cache upgrade re-validation: Previously persisted cache entries from older versions are re-checked by the updated validator on read; defective entries are withheld automatically without disrupting the learner's typing position.
 
-### 语言包嵌入式 Harness、常驻预热推理器与白名单公开辞典小 Agent（`app/src-tauri/src/local_agent/`、`platform/warm_server.rs`）
+### Pack-Embedded Harness, Warm Resident Inference Server, and Local Language Mini-Agent with Allowlisted Public Dictionaries (`app/src-tauri/src/local_agent/`, `platform/warm_server.rs`)
 
-针对离线小模型在语境消歧与陌生词上的瓶颈，团队在 `Intel i5-12500H`（AVX2，零 GPU）上对 `Qwen2.5-0.5B`、`Qwen2.5-1.5B`、`Qwen3-4B-Instruct-2507`（均为 `Q4_K_M`）执行了 186 次受控对比实验（完整报告见 [local-llm-harness-and-web-agent-eval.md](../verification/local-llm-harness-and-web-agent-eval.md)，对应架构设计见 [local-agent-harness.md](../design/subsystems/local-agent-harness.md)），并已完整落地以下四条核心工程铁律对应的运行时实现：
+To address the bottlenecks of compact offline models in contextual disambiguation and unfamiliar vocabulary, the team ran 186 controlled comparative experiments on an `Intel i5-12500H` (AVX2, no GPU) across `Qwen2.5-0.5B`, `Qwen2.5-1.5B`, and `Qwen3-4B-Instruct-2507` (all `Q4_K_M`; full report in [local-llm-harness-and-web-agent-eval.md](../verification/local-llm-harness-and-web-agent-eval.md), corresponding architecture design in [local-agent-harness.md](../design/subsystems/local-agent-harness.md)), and shipped runtime implementations for the following four core engineering invariants:
 
-- 消除空逃生门与 `MAX_CARDS = 2` 上限，改为逐词 1-Token GBNF 枚举（`contextual_cards.rs::generate_decomposed`）：在原单次 JSON 聚合语法（允许直接闭合 `{"cards":[]}`）与贪心解码（`temp = 0`）下，`0.5B` 与 `1.5B` 因联合任务熵过高全部坍缩至空数组（`0/14`，14/14 空逃生），且 `MAX_CARDS = 2` 在 5 目标长句上把召回率硬截顶在 40%。拆解为逐词单 Token 枚举 `root ::= "1" | ... | "K"` 并附带语言包 `wsd_cues` 线索后，`Qwen2.5-1.5B` 词义消歧从 `0/14` 跃升至 `13/14`（92.9%，耗时降 29%），`Qwen3-4B` 从 `10/14` 升至 `14/14`（100%，耗时降 42%），实机真守护进程热推理 `パンを食べた。` 双词消歧耗时仅 0.810 s。
-- 确定性字段锁定与白名单公开辞典小 Agent（`local_agent/harness.rs`、`local_agent/web_dict.rs`、`remote_llm/spelling.rs`）：离线状态下即使 `Qwen3-4B` 也会幻觉陌生词读音（`推し活 -> たいしあき`、`눈치 -> メンチ`），联网检索后 `Qwen2.5-1.5B` 虽然 6/6 理解了词义却仍在 3/4 个日语词条中回抄原汉字进 `reading` 字段。引擎通过 `pack.rs` 加载经 SHA-256 校验的 `kind: "harness"` 载荷（缺省回退内置 6 个免费公开辞典白名单源：`jisho_api`、`free_dict_en`、`wiktionary_{en,ja,ko}_rest`、`tatoeba_examples`），严格限定 HTTPS 模板、`--max-redirs 0` 禁止重定向、6 s 超时、查询词不超过 64 字节 / 4 词以及 HTML 与提示词注入剥离，并通过 `localAgentWebLookup`（默认 `false`）控制启停；命中词条后由 Rust Harness 直接锁定 `reading`、`romaji`、`pronunciation`（IPA）与基于 `japanese-romaji.json` 展开的宽容 `keys`，写入 30 天 TTL 的 `web_dictionary_cache`（二次查询实测 4.44 ms）并返回明确来源标识。
-- 事实表注入 + 确定性校验 + 禁括号修复 GBNF（`local_agent/facts.rs`、`analysis.rs`）：通过语言包 `fact_rules` 预提取专名、汉字/韩语数词、零数量与否定极性并写入句子翻译提示词，配合 `BRACE_FREE_TRANSLATION_GRAMMAR` 显式禁止 `{` / `}` 输出与最多 1 轮定向修复，使 `Qwen2.5-1.5B` 句子翻译从 `7/11`（63.6%）一次通过达到 `11/11`（100%，0 次返工），实机守护进程翻译 `田中さんは駅に行きませんでした。` 仅耗时 1.057 s 且完整保留 `Tanaka` 与否定极性。
-- 桌面端独立常驻预热推理器（`platform/warm_server.rs`、`platform/desktop.rs`）：桌面端冷启动 `llama-completion-avx2` 占单 Token 消歧总耗时的 75%–90%（0.8–2.5 s）。`WarmServer` 采用惰性拉起策略（应用启动时不创建任何模型子进程），首次本地推理时按需拉起独立 `llama-server` 子进程，仅监听 `127.0.0.1:<随机空闲端口>` 并通过权限 `0600` 的临时 `--api-key-file` 校验随机 Bearer 令牌（绝不出现在进程参数表），开启 `--cache-reuse 64` 复用前缀 KV 缓存，并通过后台看门狗在空闲达到 TTL（默认 60 s，可通过 `TYPOLOGUE_INFERENCE_IDLE_SECS` 覆盖）或进程退出 `Drop` 时彻底卸载回收，做到零内存常驻浪费与零孤儿进程。
+- Removing the empty-array escape hatch and `MAX_CARDS = 2` cap in favor of per-word 1-token GBNF enumeration (`contextual_cards.rs::generate_decomposed`): Under the original single-shot aggregated JSON grammar (which allowed immediately closing `{"cards":[]}`) with greedy decoding (`temp = 0`), high joint-task entropy caused both `0.5B` and `1.5B` to collapse completely to empty arrays (`0/14`, 14/14 empty escapes), while `MAX_CARDS = 2` hard-capped recall at 40% on long sentences with 5 target words. Decomposing generation into per-word single-token enumerations `root ::= "1" | ... | "K"` enriched with pack-supplied `wsd_cues` boosted `Qwen2.5-1.5B` word-sense disambiguation from `0/14` to `13/14` (92.9%, 29% faster) and `Qwen3-4B` from `10/14` to `14/14` (100%, 42% faster), with live warm-daemon dual-word disambiguation on `パンを食べた。` taking just 0.810 s.
+- Deterministic field locking and Local Language Mini-Agent with allowlisted public dictionaries (`local_agent/harness.rs`, `local_agent/web_dict.rs`, `remote_llm/spelling.rs`): Offline, even `Qwen3-4B` hallucinates readings for unfamiliar words (`推し活 -> たいしあき`, `눈치 -> メンチ`); even with web lookup results, `Qwen2.5-1.5B` grasped 6/6 meanings yet still copied raw kanji back into the `reading` field on 3/4 Japanese entries. Through `pack.rs`, the engine loads a SHA-256-verified `kind: "harness"` payload (defaulting to 6 built-in allowlisted free public dictionary sources: `jisho_api`, `free_dict_en`, `wiktionary_{en,ja,ko}_rest`, and `tatoeba_examples`), strictly enforcing HTTPS URL templates, `--max-redirs 0` to forbid redirects, a 6 s timeout, query limits of 64 bytes / 4 words, and HTML plus prompt-injection stripping, gated behind `localAgentWebLookup` (default `false`). Upon a dictionary hit, the Rust harness directly locks `reading`, `romaji`, `pronunciation` (IPA), and lenient Japanese romaji `keys` expanded from `japanese-romaji.json`, caches the result in `web_dictionary_cache` with a 30-day TTL (measured at 4.44 ms on repeat lookup), and attaches explicit source attribution.
+- Fact-table injection + deterministic validation + brace-free repair GBNF (`local_agent/facts.rs`, `analysis.rs`): Pre-extracts proper nouns, kanji/Korean numerals, zero quantities, and negation polarity via language-pack `fact_rules` and injects them into the sentence translation prompt. Paired with `BRACE_FREE_TRANSLATION_GRAMMAR`—which explicitly forbids `{` / `}` output—and at most 1 round of targeted repair, this lifted `Qwen2.5-1.5B` sentence translation from `7/11` (63.6%) to `11/11` first-pass accuracy (100%, 0 retries), with the live daemon translating `田中さんは駅に行きませんでした。` in just 1.057 s while faithfully preserving `Tanaka` and negation polarity.
+- Desktop standalone warm resident inference server (`platform/warm_server.rs`, `platform/desktop.rs`): On desktop, cold-starting `llama-completion-avx2` accounts for 75%–90% (0.8–2.5 s) of total single-token disambiguation latency. `WarmServer` uses lazy startup (spawning no model subprocess at app launch), launching an isolated `llama-server` subprocess on demand upon the first local inference request. It binds exclusively to `127.0.0.1:<ephemeral-port>`, authenticates a random Bearer token passed via a mode-`0600` temporary `--api-key-file` (never exposed in process command-line arguments), enables `--cache-reuse 64` to reuse prefix KV cache, and relies on a background watchdog to cleanly unload and reclaim the process once idle time reaches the TTL (60 s by default, overridable via `TYPOLOGUE_INFERENCE_IDLE_SECS`) or on process exit `Drop`, guaranteeing zero idle memory waste and zero orphan processes.
 
-## 3.4 三层离线语音管线
+## 3.4 Three-Tier Offline Speech Pipeline
 
-语音播放模块（`speech.rs`、`platform/desktop_speech.rs`、`platform/linux/speech.rs`、`platform/sherpa/`、`platform/ios/speech.rs`）按音质与可用性从高到低自动路由：
+The speech playback subsystem (`speech.rs`, `platform/desktop_speech.rs`, `platform/linux/speech.rs`, `platform/sherpa/`, `platform/ios/speech.rs`) routes automatically from highest to lowest audio quality and availability:
 
-1. 包内录制与预合成音频（最高优先级）：直接播放语言包内置的真实课程 MP3（如 VOA 英语课程）或 48 kHz Open JTalk 预合成 WAV（如日语咖啡馆与入门对话），零合成延迟。
-2. 本地神经语音（可选扩展）：通过 Sherpa-ONNX 后端支持本地神经网络 TTS（如 Linux 已完成 Kokoro `jf_alpha` + Open JTalk 清晰度验证，过滤常数静音 PCM 并保留日语主题助词读音提示）。
-3. 系统离线语音兜底：Linux 端调用 `eSpeak NG`，Windows/macOS/Android/iOS 调用平台原生 TTS 桥接，确保用户导入的任何自定义英/日/韩文本均可离线朗读。
+1. Pack-bundled recorded and pre-synthesized audio (highest priority): Directly plays real course MP3 recordings bundled in the language pack (such as VOA English lessons) or 48 kHz Open JTalk pre-synthesized WAV files (such as Japanese café and introductory dialogues) with zero synthesis latency.
+2. Local neural speech (optional extension): Supports local neural TTS through the Sherpa-ONNX backend (for example, Linux has completed clarity verification for Kokoro `jf_alpha` + Open JTalk, filtering constant-silence PCM while preserving Japanese topic-particle reading hints).
+3. System offline TTS fallback: Invokes `eSpeak NG` on Linux and native platform TTS bridges on Windows, macOS, Android, and iOS, ensuring that any learner-imported English, Japanese, or Korean text can be spoken offline.
 
-在生命周期管理上，页面切换或触发「返回」时会立即中止正在播放的音频流并丢弃尚未返回的延迟音频回调（包括 Flutter 端针对挂起语音回复的丢弃保护），彻底避免退回概览页后残留背景朗读。
+For lifecycle management, switching views or triggering Back immediately aborts any active audio stream and discards late-arriving audio callbacks (including Flutter's discard guard for pending speech replies), preventing stray background playback after returning to the overview screen.
 
-## 3.5 存储空间可视化与安全清理事务
+## 3.5 Storage Visualization and Safe Cleanup Transactions
 
-`storage_inventory.rs`、`analysis_cache/retention.rs` 与 `compaction.rs` 提供全透明的本地空间盘点与分级清理能力：
+`storage_inventory.rs`, `analysis_cache/retention.rs`, and `compaction.rs` provide fully transparent local storage accounting and tiered cleanup capabilities:
 
-- 六大分类统计：按语言包、语言模型、翻译模型、朗读语音、文章缓存与其他本地数据汇总字节占用，顶部渲染按占比着色的分段进度条与图例。
-- 独立文章缓存目录：展示每篇已缓存课文的细分占用，支持单篇局部裁剪、整库清空与一键重建解读缓存；在清理前先通过 `estimateAnalysisCleanup` 计算精确回收量并绑定 `expectedGeneration` 防止并发误删。
-- 异常恢复：若自动压缩期间库存刷新失败，前端保留已有库存快照并呈现显式「重试」按钮，且恢复键盘焦点不中断操作。
+- Six-category breakdown: Aggregates byte usage across language packs, language models, translation models, speech audio, article cache, and other local data, rendering a color-coded proportional segmented bar and legend at the top.
+- Per-article cache inventory: Lists the storage footprint of each cached article, supporting per-article pruning, full cache clearing, and one-click analysis cache rebuild. Before cleanup, `estimateAnalysisCleanup` calculates the exact reclaimable bytes and binds `expectedGeneration` to guard against concurrent accidental deletion.
+- Failure recovery: If an inventory refresh fails during automatic compaction, the frontend preserves the last known inventory snapshot, displays an explicit Retry button, and restores keyboard focus without interrupting navigation.
 
-![Web 端存储管理宽屏界面](../screenshots/web-storage-wide.png)
+![Web widescreen storage management interface](../screenshots/web-storage-wide.png)
 
-![Flutter 端存储管理宽屏界面](../screenshots/flutter-storage-wide.png)
+![Flutter widescreen storage management interface](../screenshots/flutter-storage-wide.png)
 
-## 3.6 第三方远端大模型 API、订阅登录与结构化输出管线
+## 3.6 Third-Party Remote LLM APIs, Subscription Sign-In, and Structured Output Pipeline
 
-为了在保持本地优先的同时让用户按需使用高质量闭源大模型，引擎新增 `app/src-tauri/src/remote_llm.rs` 及其子模块（`profiles.rs`、`oauth.rs`、`routing.rs`、`spelling.rs`、`wire.rs`、`wire/schema.rs`、`wire/http.rs`、`wire/mobile.rs`），并在 `analysis/remote.rs`、`articles/text/remote.rs`、`contextual_cards/remote.rs` 中完成业务接入，通过共享 `EngineBridge` 暴露 11 个强类型 RPC 操作。
+To let learners opt into high-quality closed-source LLMs while keeping the app local-first, the engine introduces `app/src-tauri/src/remote_llm.rs` and its submodules (`profiles.rs`, `oauth.rs`, `routing.rs`, `spelling.rs`, `wire.rs`, `wire/schema.rs`, `wire/http.rs`, `wire/mobile.rs`), integrates them into feature workflows via `analysis/remote.rs`, `articles/text/remote.rs`, and `contextual_cards/remote.rs`, and exposes 11 strongly typed RPC operations over the shared `EngineBridge`.
 
-### 1. 统一 API Profile 管理与凭证隔离（`remote_llm/profiles.rs`、`backup.rs`）
+### 1. Unified API Profile Management and Credential Isolation (`remote_llm/profiles.rs`, `backup.rs`)
 
-- 协议与认证双模：支持 `openai_compatible`（OpenAI 及兼容网关）、`anthropic` 与 `gemini` 三种协议；每个配置支持 `api_key`（API 密钥）或 `subscription_oauth`（服务商订阅登录，支持 OAuth 2.0 PKCE 本机回环与 Device Code 设备码两种授权流）。
-- 存储分层与备份安全：SQLite 将非敏感配置表（`remote_provider_profiles`、`task_model_routes`、`task_model_preferences`）与密钥凭证表（`remote_provider_credentials`）严格分离；`SELECT` 查询在数据库层直接派生 `credentialStatus`（`configured` / `signed_in` / `expired` / `missing`）与掩码提示 `credentialHint`（如 `sk-...7654`），前端永远无法读取原始密钥或 OAuth Token。便携 ZIP 备份（`backup.rs`）仅导出非敏感配置与模型路由，绝不将密钥与 Token 写入备份压缩包。
-- 端点安全校验：所有接口地址与 OAuth 端点经 `validate_url` 校验，仅放行 `https://` 或显式本机回环 `http://127.0.0.1` / `localhost` / `[::1]`，拒绝在查询参数中夹带凭证或非法控制字符。桌面端 HTTP 调用（`wire/http.rs`）通过 `curl` 的 `stdin` 管道传入配置与 `Authorization` / `x-api-key` 请求头，杜绝进程命令行参数泄露密钥；Android 与 iOS 分别通过 `MobileHost.kt` 与 `network.m` 复用原生 TLS 网络栈。
+- Multi-protocol and dual-mode authentication: Supports three protocols—`openai_compatible` (OpenAI and compatible gateways), `anthropic`, and `gemini`—and allows each profile to authenticate with either `api_key` or `subscription_oauth` (provider subscription sign-in via both OAuth 2.0 PKCE localhost loopback and Device Code authorization flows).
+- Tiered storage and backup security: SQLite strictly separates non-sensitive configuration tables (`remote_provider_profiles`, `task_model_routes`, `task_model_preferences`) from the secrets table (`remote_provider_credentials`). `SELECT` queries derive `credentialStatus` (`configured` / `signed_in` / `expired` / `missing`) and masked `credentialHint` values (such as `sk-...7654`) directly at the database layer so the frontend can never read raw API keys or OAuth tokens. Portable ZIP backups (`backup.rs`) export only non-sensitive profiles and model routes, never writing keys or tokens into backup archives.
+- Endpoint security validation: All API URLs and OAuth endpoints pass through `validate_url`, permitting only `https://` or explicit localhost loopback (`http://127.0.0.1` / `localhost` / `[::1]`) while rejecting credentials embedded in query parameters or illegal control characters. Desktop HTTP requests (`wire/http.rs`) pipe configuration and `Authorization` / `x-api-key` headers to `curl` over `stdin` so secrets never leak into process command-line arguments; Android and iOS reuse native TLS networking stacks via `MobileHost.kt` and `network.m`, respectively.
 
-![Web 端课文解读设置与远端配置摘要](../screenshots/web-analysis-settings-wide.png)
+![Web article analysis settings and remote profile summary](../screenshots/web-analysis-settings-wide.png)
 
-![Web 端远端 API 配置列表](../screenshots/web-api-profiles-wide.png)
+![Web remote API profiles list](../screenshots/web-api-profiles-wide.png)
 
-![Flutter 端远端 API 配置列表](../screenshots/flutter-api-profiles-wide.png)
+![Flutter remote API profiles list](../screenshots/flutter-api-profiles-wide.png)
 
-### 2. 强制语法约束结构化输出与思考深度抑制（`remote_llm/wire.rs`、`wire/schema.rs`）
+### 2. Mandatory Grammar-Constrained Structured Output and Reasoning Suppression (`remote_llm/wire.rs`, `wire/schema.rs`)
 
-所有远端调用一律禁止自由散文回复，统一绑定严格的 JSON Schema（`additionalProperties: false` 且全部键必填）与输出 Token 上限，并默认将 `reasoningControl` 设为 `off` 以避免推理型远端模型长时间思考拖慢阅读节奏：
+All remote calls prohibit free-form prose responses, binding strict JSON Schemas (`additionalProperties: false` with every key required) alongside output token caps, and defaulting `reasoningControl` to `off` so reasoning-capable remote models do not spend extended time thinking and disrupt reading flow:
 
-| 协议 | 语法约束结构化输出机制 | 思考深度控制（默认 `off` -> `minimal` / `low` / `medium` / `high`） |
+| Protocol | Grammar-Constrained Structured Output Mechanism | Reasoning Depth Control (default `off` -> `minimal` / `low` / `medium` / `high`) |
 | --- | --- | --- |
-| `openai_compatible` | `response_format: { type: "json_schema", json_schema: { name, strict: true, schema } }` | `off` 映射 `reasoning_effort: "none"`；其余档位透传 `minimal` / `low` / `medium` / `high`，同时下发 `max_completion_tokens` |
-| `anthropic` | 强制工具声明 `tools` + `tool_choice: { type: "tool", name }` 约束返回严格 JSON，并过滤 `thinking` / `redacted_thinking` 块 | `off` 关闭扩展思考；其余档位按比例配置有界 `thinking.budget_tokens` |
-| `gemini` | `generationConfig.responseMimeType: "application/json"` + OpenAPI 转换后的 `responseSchema` | `off` 设置 `thinkingConfig.thinkingBudget: 0`；其余档位映射有限预算 |
+| `openai_compatible` | `response_format: { type: "json_schema", json_schema: { name, strict: true, schema } }` | `off` maps to `reasoning_effort: "none"`; other levels pass through `minimal` / `low` / `medium` / `high`, accompanied by `max_completion_tokens` |
+| `anthropic` | Mandatory `tools` declaration + `tool_choice: { type: "tool", name }` to enforce strict JSON, filtering out `thinking` / `redacted_thinking` blocks | `off` disables extended thinking; other levels configure proportional bounded `thinking.budget_tokens` |
+| `gemini` | `generationConfig.responseMimeType: "application/json"` + OpenAPI-converted `responseSchema` | `off` sets `thinkingConfig.thinkingBudget: 0`; other levels map to bounded budgets |
 
-编辑器内置的「测试连接」按钮（`testRemoteProviderProfile`）会向选定模型发送轻量 `connection_probe` Schema（仅要求返回 `{"ok": true}`，`max_tokens` 限制 32），同时校验网络连通性、认证凭证与结构化语法约束是否被服务端正确执行，并展示端到端往返延迟。
+The editor's built-in Test Connection button (`testRemoteProviderProfile`) sends a lightweight `connection_probe` schema to the selected model (requiring only `{"ok": true}` with `max_tokens` capped at 32), verifying network connectivity, authentication credentials, and server-side structured-grammar enforcement simultaneously, while displaying end-to-end round-trip latency.
 
-![Web 端 API 配置编辑器与结构化连接校验](../screenshots/web-api-profile-editor-wide.png)
+![Web API profile editor and structured connection verification](../screenshots/web-api-profile-editor-wide.png)
 
-![Flutter 端 API 配置编辑器与结构化连接校验](../screenshots/flutter-api-profile-editor-wide.png)
+![Flutter API profile editor and structured connection verification](../screenshots/flutter-api-profile-editor-wide.png)
 
-### 3. 五类场景独立模型路由、优雅回退与陌生词拼写解析（`routing.rs`、`spelling.rs`）
+### 3. Per-Scenario Model Routing Across Five Tasks, Graceful Fallback, and Unfamiliar-Word Spelling Resolution (`routing.rs`, `spelling.rs`)
 
-引擎将全部大模型能力拆分为 5 个可独立配置的场景路由（持久化于 `task_model_routes`），用户可为每个场景分别指定本地模式或任一已启用的远端 Profile，并可按场景单独覆盖模型 ID 与思考深度：
+The engine splits all LLM capabilities into 5 independently configurable task routes (persisted in `task_model_routes`), allowing learners to assign either local mode or any enabled remote profile to each scenario, with per-scenario overrides for model ID and reasoning depth:
 
-- `sentenceTranslation`（句子翻译）：远端返回 `{"translation"}`，同样经过既有数值、日期与物理单位确定性校验器复核。
-- `articleSummary`（文章摘要）：远端返回 `{"summary", "citations", "translations"}`，保留 1-based 证据行号引用与多参考语言译文。
-- `contextualAnalysis`（语境词汇与语法）：远端返回 `{"wordSelections", "grammarNotes"}`，沿用词条白名单与精确半开词位锚点校验。
-- `segmentationTokenization`（结构化分句分词）：远端返回 `{"sentences": [{"text", "speaker", "units": [{"text", "reading", "romaji", "pronunciation"}]}]}`，并校验拼接后与原文逐字一致。
-- `wordSpelling`（陌生词拼写与读音）：由 `resolveWordSpelling` 按需触发，返回 `{"reading", "romaji", "pronunciation", "keys", "gloss"}` 并按 `(language, surface, reading_hint, reference_language, provider_fingerprint)` 缓存在 `word_spelling_cache` 中，供练习页右侧单词面板即时展示读音、键位提示与简明释义。
+- `sentenceTranslation` (Sentence Translation): Remote models return `{"translation"}`, which goes through the same deterministic numeric, date, and physical-unit validator.
+- `articleSummary` (Article Summary): Remote models return `{"summary", "citations", "translations"}`, preserving 1-based evidence line citations and translations across multiple reference languages.
+- `contextualAnalysis` (Contextual Words and Grammar): Remote models return `{"wordSelections", "grammarNotes"}`, reusing entry allowlists and exact half-open token-span anchor validation.
+- `segmentationTokenization` (Structured Segmentation and Tokenization): Remote models return `{"sentences": [{"text", "speaker", "units": [{"text", "reading", "romaji", "pronunciation"}]}]}`, verified to concatenate back verbatim to the original source text.
+- `wordSpelling` (Unfamiliar-Word Spelling and Reading): Triggered on demand via `resolveWordSpelling`, returning `{"reading", "romaji", "pronunciation", "keys", "gloss"}` and cached in `word_spelling_cache` keyed by `(language, surface, reading_hint, reference_language, provider_fingerprint)` so the right-hand Words panel on the study screen can immediately display readings, key hints, and concise glosses.
 
-全局开关 `fallbackToLocal` 默认开启：当任意远端调用遇到离线断网、凭证过期、超时、限流或结构化 Schema 校验失败时，引擎自动透明降级至本地对应能力（本地词典/分词器/专用翻译/本地 GGUF 模型），不打断正在进行的打字练习。
+The global `fallbackToLocal` switch is enabled by default: whenever a remote call encounters offline connectivity, expired credentials, timeouts, rate limits, or structured-schema validation failures, the engine falls back transparently to its local counterpart (local dictionary, tokenizer, dedicated translation model, or local GGUF model) without interrupting ongoing typing study.
 
-![Web 端按场景模型路由界面](../screenshots/web-model-routing-wide.png)
+![Web per-scenario model routing interface](../screenshots/web-model-routing-wide.png)
 
-![Flutter 端按场景模型路由界面](../screenshots/flutter-model-routing-wide.png)
+![Flutter per-scenario model routing interface](../screenshots/flutter-model-routing-wide.png)

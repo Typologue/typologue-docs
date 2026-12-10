@@ -1,4 +1,4 @@
-# 远端 API 配置 (Portrait)
+# Remote API Profiles (Portrait)
 
 Manage optional third-party LLM API keys and subscription sign-in profiles in one unified place.
 

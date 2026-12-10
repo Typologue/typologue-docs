@@ -1,4 +1,4 @@
-# 管理单篇缓存 (Widescreen)
+# Manage Article Cache (Widescreen)
 
 Inspect and manage the selected article’s derived data.
 

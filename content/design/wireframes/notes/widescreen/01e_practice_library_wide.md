@@ -1,4 +1,4 @@
-# 我的练习 (Widescreen)
+# My Practice (Widescreen)
 
 Open the Practice destination and find unfinished and completed passages.
 

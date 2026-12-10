@@ -1,4 +1,4 @@
-# 编辑 API 配置 (Portrait)
+# Edit API Profile (Portrait)
 
 Create or edit a third-party LLM API profile, switch between API key and subscription sign-in, configure thinking suppression, and probe structured-output connectivity.
 

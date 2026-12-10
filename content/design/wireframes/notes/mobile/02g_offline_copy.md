@@ -1,4 +1,4 @@
-# 移除离线副本 (Portrait)
+# Remove Offline Copy (Portrait)
 
 [SVG](../../mobile/02g_offline_copy.svg) · [Widescreen](../widescreen/02g_offline_copy_wide.md) · [Gallery](../../preview.html#offline-copy)
 

@@ -1,4 +1,4 @@
-# 管理语言资料包 (Portrait)
+# Manage Language Pack (Portrait)
 
 Manage the installed 日语资料包 selected from the catalog or storage.
 

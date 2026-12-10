@@ -1,4 +1,4 @@
-# 管理单篇缓存 (Portrait)
+# Manage Article Cache (Portrait)
 
 Inspect and manage the selected article’s derived data.
 

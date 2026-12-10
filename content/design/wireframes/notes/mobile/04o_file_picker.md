@@ -1,4 +1,4 @@
-# 选择备份文件 (Portrait)
+# Select Backup File (Portrait)
 
 Show the host open-file handoff for a portable backup.
 

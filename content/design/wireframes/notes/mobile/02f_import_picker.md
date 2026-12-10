@@ -1,4 +1,4 @@
-# 选择课文文件 (Portrait)
+# Choose Article File (Portrait)
 
 Show the system file-picker handoff for local article import.
 

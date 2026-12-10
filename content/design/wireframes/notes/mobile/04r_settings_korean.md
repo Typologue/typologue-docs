@@ -1,4 +1,4 @@
-# 设置（韩语） (Portrait)
+# Settings — Korean (Portrait)
 
 Edit shared preferences and the selected Korean learning profile.
 

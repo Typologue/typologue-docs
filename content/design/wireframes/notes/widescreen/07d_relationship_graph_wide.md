@@ -1,4 +1,4 @@
-# 关系图 (Widescreen)
+# Relationship Graph (Widescreen)
 
 Inspect the published relations directly connected to the selected word sense or grammar construction.
 

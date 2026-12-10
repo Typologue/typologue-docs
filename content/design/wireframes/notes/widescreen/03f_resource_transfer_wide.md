@@ -1,4 +1,4 @@
-# 正在导入 (Widescreen)
+# Importing Resource (Widescreen)
 
 Track validation and the local installation of the selected resource.
 

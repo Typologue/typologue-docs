@@ -1,4 +1,4 @@
-# 选择参考语言 (Widescreen)
+# Choose Reference Language (Widescreen)
 
 Set one of the two override slots for the selected study language.
 

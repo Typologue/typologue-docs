@@ -1,4 +1,4 @@
-# 选择课文文件 (Widescreen)
+# Choose Article File (Widescreen)
 
 Show the system file-picker handoff for local article import.
 

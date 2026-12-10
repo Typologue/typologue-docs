@@ -1,4 +1,4 @@
-# 导入结果 (Widescreen)
+# Import Result (Widescreen)
 
 Show the actual installed size and the final state of the original file.
 

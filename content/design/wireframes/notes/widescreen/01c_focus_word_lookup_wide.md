@@ -1,4 +1,4 @@
-# 专注查词 (Widescreen)
+# Focus Word Lookup (Widescreen)
 
 Inspect the active word in a transient card while staying in Focus Mode.
 

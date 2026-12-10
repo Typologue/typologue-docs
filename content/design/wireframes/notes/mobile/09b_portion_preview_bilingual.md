@@ -1,4 +1,4 @@
-# 双语选段 (Portrait)
+# Bilingual Portion Preview (Portrait)
 
 Inspect the same selection using source text and one translation.
 

@@ -1,4 +1,4 @@
-# 单词回顾 (Widescreen)
+# Vocabulary Review (Widescreen)
 
 Review grouped words from the completed passage.
 

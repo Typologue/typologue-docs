@@ -1,4 +1,4 @@
-# 单词回顾 (Portrait)
+# Vocabulary Review (Portrait)
 
 Review grouped words from the completed passage.
 
