@@ -30,8 +30,8 @@ Every platform offers both Web and Flutter packages powered by the exact same Ru
 
 | Platform | Package | How to Install and Run |
 | --- | --- | --- |
-| Windows | `Typologue_*_x64-setup.exe` or `.msi` | Run the installer and launch Typologue from the Start menu, or use the portable browser `.tar` archive. |
-| macOS | `Typologue_*_aarch64.dmg` / `x64.dmg` | Open the disk image and drag `Typologue.app` into `Applications`, or use the portable browser `.tar` archive. |
+| Windows | `Typologue_*_x64-setup-web.exe` / `-flutter.exe` | Run the installer and launch Typologue from the Start menu, or use the portable browser `.tar` archive. |
+| macOS | `Typologue_*_aarch64-web.dmg` / `-flutter.dmg` | Open the disk image and drag `Typologue.app` into `Applications`, or use the portable browser `.tar` archive. |
 | Linux (Debian / Ubuntu 22.04+) | `Typologue_*_amd64-web.deb` / `-flutter.deb` | Run `sudo apt install ./Typologue_*_amd64-web.deb` and launch from your desktop application menu. |
 | Desktop Browser Mode | `Typologue-browser-web-*.tar` | Requires no desktop WebView libraries. Extract and run `node typologue/launch.mjs`, then open the printed `127.0.0.1` URL in Chrome or Firefox. |
 | Android (11+ / ARM64) | `Typologue_*_aarch64-web.apk` / `-flutter.apk` | Copy to your phone or tablet and install; works with both Bluetooth/USB physical keyboards and touch IMEs. |

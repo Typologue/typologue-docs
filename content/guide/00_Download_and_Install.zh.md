@@ -30,8 +30,8 @@ Typologue 全部代码、离线资源与文档均开源托管在 [Typologue GitH
 
 | 平台 | 安装包 | 安装与启动说明 |
 | --- | --- | --- |
-| Windows | `Typologue_*_x64-setup.exe` 或 `.msi` | 双击安装程序完成安装后从开始菜单启动；也可解压使用便携浏览器包 `.tar`。 |
-| macOS | `Typologue_*_aarch64.dmg` / `x64.dmg` | 打开磁盘镜像并将 `Typologue.app` 拖入“应用程序”文件夹；也可使用便携浏览器包 `.tar`。 |
+| Windows | `Typologue_*_x64-setup-web.exe` / `-flutter.exe` | 双击安装程序完成安装后从开始菜单启动；也可解压使用便携浏览器包 `.tar`。 |
+| macOS | `Typologue_*_aarch64-web.dmg` / `-flutter.dmg` | 打开磁盘镜像并将 `Typologue.app` 拖入“应用程序”文件夹；也可使用便携浏览器包 `.tar`。 |
 | Linux（Debian / Ubuntu 22.04+） | `Typologue_*_amd64-web.deb` / `-flutter.deb` | 终端运行 `sudo apt install ./Typologue_*_amd64-web.deb` 安装，随后从桌面应用菜单启动。 |
 | 桌面便携浏览器模式 | `Typologue-browser-web-*.tar` | 无需安装桌面图形 WebView 库；解压后运行 `node typologue/launch.mjs`，在本地 Chrome 或 Firefox 打开终端输出的 `127.0.0.1` 地址即可。 |
 | Android（11+ / ARM64） | `Typologue_*_aarch64-web.apk` / `-flutter.apk` | 传至手机或平板直接安装；同时支持外接蓝牙/USB 实体键盘直输与触屏输入法。 |

@@ -38,18 +38,19 @@ Web 前端在 `app/web/src/bridge.ts` 中调用 `window.__TAURI__.core.invoke`�
 
 ## 构建元信息注入与三仓独立流水线
 
-- 编译期版本信息：`app/src-tauri/build.rs` 在编译阶段将 Git 提交哈希、时间戳、标签、工作区洁净状态、编译器版本、目标三元组及最低 ABI（如 Linux `GLIBC_2.34`）写入独立编译常量，由引擎拼装为只读 `BuildInfo` 供 `library` 查询与问题排查。
-- 零外部语料编译依赖：`typologue-app` 仅依赖仓库内 `app/shared/` 下的界面文案、默认配置、IPA 音标字体、`KanjiVG` 汉字部件及基础罗马音规则表；未安装外部语言包时以 `Pack::empty`（`typologue-empty`）干净启动，所有 `.typopack` 语言包与模型归档均独立维护于 `typologue-resources`。
-- 双前端五平台自动构建：统一入口 `app/scripts/build.mjs` 与 `app/scripts/build-platform.mjs` 支持 `npm run build -- web|flutter [--browser | --android | --ios | --no-bundle]`。GitHub Actions 流水线（`app/.github/workflows/build.yml`）锁定 Node `22.15.0`、Rust `1.100.1`、Flutter `3.50.2`、Java `17`、Android SDK `36` / Build-Tools `35.0.0` / NDK `30.0.16248370` 与 Xcode `16.2`，自动执行测试并产出双前端 $\times$ 五大平台构建包。
+- 编译期版本信息：`app/src-tauri/build.rs` 通过 `git rev-parse --git-dir` 动态定位仓库 `.git` 目录，在编译阶段将 Git 提交哈希、时间戳、标签、工作区洁净状态、编译器版本、目标三元组及最低 ABI（如 Linux `GLIBC_2.34`）写入独立编译常量，由引擎拼装为只读 `BuildInfo` 供 `library` 查询与问题排查。
+- 零外部语料编译依赖：`typologue-app` 仅依赖仓库内 `app/shared/` 下的界面文案、默认配置、IPA 音标字体、`KanjiVG` 汉字部件及基础罗马音规则表；未安装外部语言包时，桌面与移动全平台（含未打包 `assets/pack` 时的 Android `StarterPack.kt`）均以 `Pack::empty`（`typologue-empty`）干净启动，所有 `.typopack` 语言包与模型归档均独立维护于 `typologue-resources`。
+- 双前端五平台自动构建：统一入口 `app/scripts/build.mjs` 与 `app/scripts/build-platform.mjs` 支持 `npm run build -- web|flutter [--browser | --android | --ios | --no-bundle]`（浏览器包采用相对路径调用 `tar`，避免 Windows `D:\` 盘符被 GNU `tar` 误识别为远端主机）。GitHub Actions 流水线（`app/.github/workflows/build.yml`）锁定 Node `22.15.0`、Rust `1.100.1`、Flutter `3.50.2`、Java `17`、Android SDK `36` / Build-Tools `35.0.0` / NDK `30.0.16248370` 与 Xcode `16.2`，自动执行测试并产出带前端后缀的五大平台安装包（`*.deb`、`*.dmg`、`*-setup-*.exe`、已签名 `*.apk`、未签名 `*.ipa` 与 `Typologue-browser-*.tar`）。
 
 ### Linux `x86-64`：Ubuntu 22.04 `glibc 2.35` 兼容链接
 
 若直接在滚动更新的新版 Linux 开发机上链接系统 `libc`，生成的二进制将无法在 Ubuntu 22.04 LTS 上启动。工程通过 `app/scripts/relocate_linux_sysroot.py` 与 `app/scripts/linux-sysroot-cc.sh` 支持重定位的 Jammy sysroot 交叉链接；打包后使用 `readelf --version-info` 检查全部 `GLIBC_*` 符号版本上限不超过 `2.35`（实测最高为 `GLIBC_2.34`），并通过 Jammy 动态链接器校验依赖解析。
 
-### Android `ARM64`：16 KiB 页对齐与 WebView 兼容性自检
+### Android `ARM64` 与 iOS `ARM64` 打包细节
 
-- Android 15+ 16 KiB 页对齐：`app/src-tauri/build.rs` 按目标架构静态链接可选移动端推理、语音与句译库，打包时经 `llvm-strip` 去除调试符号，以 `ZIP_STORED` 未压缩方式写入 `lib/arm64-v8a/libtypologue.so`，再执行 `zipalign -P 16 -p 4` 对齐、`apksigner` v2 签名，并校验 ELF 全部 `PT_LOAD` 段满足 16,384 字节对齐。
+- Android 15+ 16 KiB 页对齐与 APK 签名：`app/src-tauri/build.rs` 按目标架构静态链接可选移动端推理、语音与句译库，打包时经 `llvm-strip` 去除调试符号，以 `ZIP_STORED` 未压缩方式写入 `lib/arm64-v8a/libtypologue.so` 并满足 16,384 字节 `PT_LOAD` 段对齐；CI 流水线在构建完成后通过 `apksigner`（v1/v2/v3，优先使用仓库签名密钥，未配置时生成 PKCS#12 证书签名并校验）输出可在 Android 11+ 设备直接安装的 `.apk`。
 - Flutter WebAssembly 启动探测：Android Flutter 启动页在加载 CanvasKit 渲染器前先检测当前系统 WebView 是否允许编译 WebAssembly；若旧版系统组件受限，则直接展示内置的本地化 WebView 更新提示，避免白屏闪退。
+- iOS XcodeGen 框架去重：`app/src-tauri/tauri.ios.conf.json` 仅声明应用额外依赖的系统框架（`AVFAudio`、`GameController`、`Network`、`UniformTypeIdentifiers`），不重复声明 Tauri XcodeGen 模板已内置的 `Security`、`UIKit`、`WebKit`、`Metal` 等框架，生成供本地 Xcode 签名或侧载使用的未签名 `arm64` `.ipa` 归档。
 
 ### 分平台宿主适配模块
 
