@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="screen-title" font-family="system-ui, &quot;PingFang SC&quot;, &quot;Hiragino Sans&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif">
+  <title id="screen-title">单词回顾</title>
+  <rect x="0" y="0" width="1200" height="800" fill="#F6F6FA"/>
+  <rect x="0" y="0" width="186" height="800" fill="#FFFFFF"/>
+  <line x1="186" y1="0" x2="186" y2="800" stroke="#E2E1EB" stroke-width="1"/>
+  <rect x="20" y="21" width="29" height="29" rx="8" fill="#5142BA"/>
+  <text x="34.5" y="42" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">T</text>
+  <text x="60" y="42" font-size="17" font-weight="700" fill="#25233A" text-anchor="start">Typologue</text>
+  <rect x="12" y="79" width="162" height="44" rx="10" fill="#EEEBFE"/>
+  <g transform="translate(26 90) scale(0.9167)" fill="#5142BA" role="img" aria-label="练习"><title>练习</title><path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/></g>
+  <text x="62" y="107" font-size="15" font-weight="650" fill="#5142BA" text-anchor="start">练习</text>
+  <g transform="translate(26 142) scale(0.9167)" fill="#5C5A72" role="img" aria-label="发现"><title>发现</title><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></g>
+  <text x="62" y="159" font-size="15" font-weight="500" fill="#5C5A72" text-anchor="start">发现</text>
+  <g transform="translate(26 194) scale(0.9167)" fill="#5C5A72" role="img" aria-label="收藏"><title>收藏</title><path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15l-5-2.18L7 18V5h10v13z"/></g>
+  <text x="62" y="211" font-size="15" font-weight="500" fill="#5C5A72" text-anchor="start">收藏</text>
+  <g transform="translate(26 246) scale(0.9167)" fill="#5C5A72" role="img" aria-label="资源"><title>资源</title><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></g>
+  <text x="62" y="263" font-size="15" font-weight="500" fill="#5C5A72" text-anchor="start">资源</text>
+  <g transform="translate(26 298) scale(0.9167)" fill="#5C5A72" role="img" aria-label="设置"><title>设置</title><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></g>
+  <text x="62" y="315" font-size="15" font-weight="500" fill="#5C5A72" text-anchor="start">设置</text>
+  <rect x="206" y="10" width="48" height="48" rx="11" fill="transparent"/>
+  <g transform="translate(218 22) scale(1.0000)" fill="#5C5A72" role="img" aria-label="返回"><title>返回</title><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></g>
+  <text x="259" y="52" font-size="26" font-weight="700" fill="#25233A" text-anchor="start">课文回顾</text>
+  <text x="216" y="111" font-size="29" font-weight="700" fill="#25233A" text-anchor="start">吾輩は猫である</text>
+  <g transform="translate(218 130) scale(0.7083)" fill="#23684E" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></g>
+  <text x="241" y="144" font-size="13" font-weight="550" fill="#23684E" text-anchor="start">练习完成</text>
+  <rect x="216" y="164" width="952" height="62" rx="13" fill="#FFFFFF" stroke="#E2E1EB"/>
+  <text x="295.3333333333333" y="190" font-size="17" font-weight="700" fill="#25233A" text-anchor="middle">00:24</text>
+  <text x="295.3333333333333" y="211" font-size="12" font-weight="500" fill="#5C5A72" text-anchor="middle">用时</text>
+  <text x="454.0" y="190" font-size="17" font-weight="700" fill="#25233A" text-anchor="middle">35 CPM</text>
+  <text x="454.0" y="211" font-size="12" font-weight="500" fill="#5C5A72" text-anchor="middle">节奏</text>
+  <text x="612.6666666666666" y="190" font-size="17" font-weight="700" fill="#25233A" text-anchor="middle">96%</text>
+  <text x="612.6666666666666" y="211" font-size="12" font-weight="500" fill="#5C5A72" text-anchor="middle">准确率</text>
+  <text x="771.3333333333333" y="190" font-size="17" font-weight="700" fill="#25233A" text-anchor="middle">16</text>
+  <text x="771.3333333333333" y="211" font-size="12" font-weight="500" fill="#5C5A72" text-anchor="middle">字符</text>
+  <text x="930.0" y="190" font-size="17" font-weight="700" fill="#25233A" text-anchor="middle">9</text>
+  <text x="930.0" y="211" font-size="12" font-weight="500" fill="#5C5A72" text-anchor="middle">词</text>
+  <text x="1088.6666666666665" y="190" font-size="17" font-weight="700" fill="#25233A" text-anchor="middle">2 / 2</text>
+  <text x="1088.6666666666665" y="211" font-size="12" font-weight="500" fill="#5C5A72" text-anchor="middle">句子</text>
+  <rect x="216" y="245" width="952" height="42" rx="10" fill="#FFFFFF" stroke="#E2E1EB"/>
+  <text x="377.33333333333337" y="272" font-size="14" font-weight="500" fill="#5C5A72" text-anchor="middle">课文</text>
+  <rect x="534.6666666666667" y="249" width="314.6666666666667" height="34" rx="8" fill="#EEEBFE"/>
+  <text x="692.0000000000001" y="272" font-size="14" font-weight="650" fill="#5142BA" text-anchor="middle">单词</text>
+  <text x="1006.6666666666667" y="272" font-size="14" font-weight="500" fill="#5C5A72" text-anchor="middle">语法</text>
+  <rect x="216" y="306" width="54" height="30" rx="15" fill="#EEEBFE"/>
+  <text x="243.0" y="326" font-size="13" font-weight="600" fill="#5142BA" text-anchor="middle">全部</text>
+  <rect x="280" y="306" width="54" height="30" rx="15" fill="#FFFFFF" stroke="#E2E1EB"/>
+  <text x="307.0" y="326" font-size="13" font-weight="400" fill="#5C5A72" text-anchor="middle">名词</text>
+  <rect x="344" y="306" width="54" height="30" rx="15" fill="#FFFFFF" stroke="#E2E1EB"/>
+  <text x="371.0" y="326" font-size="13" font-weight="400" fill="#5C5A72" text-anchor="middle">生词</text>
+  <rect x="408" y="306" width="54" height="30" rx="15" fill="#FFFFFF" stroke="#E2E1EB"/>
+  <text x="435.0" y="326" font-size="13" font-weight="400" fill="#5C5A72" text-anchor="middle">错词</text>
+  <rect x="474" y="306" width="120" height="30" rx="8" fill="#FFFFFF" stroke="#E2E1EB"/>
+  <text x="483" y="326" font-size="13" font-weight="400" fill="#5C5A72" text-anchor="start">课程等级</text>
+  <g transform="translate(575 313) scale(0.6667)" fill="#5C5A72" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></g>
+  <rect x="216" y="351" width="479" height="83" rx="13" fill="#FFFFFF" stroke="#E2E1EB"/>
+  <text x="230" y="379" font-size="19" font-weight="700" fill="#25233A" text-anchor="start">猫</text>
+  <text x="306" y="378" font-size="13" font-weight="400" fill="#5C5A72" text-anchor="start">ねこ</text>
+  <text x="230" y="407" font-size="14" font-weight="400" fill="#25233A" text-anchor="start">猫</text>
+  <rect x="580" y="393" width="50" height="30" rx="15" fill="#FFFFFF" stroke="#E2E1EB"/>
+  <text x="605.0" y="413" font-size="13" font-weight="400" fill="#5C5A72" text-anchor="middle">名词</text>
+  <g transform="translate(662 371) scale(0.8333)" fill="#5142BA" role="img" aria-label="查看单词"><title>查看单词</title><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></g>
+  <rect x="216" y="446" width="479" height="83" rx="13" fill="#FFFFFF" stroke="#E2E1EB"/>
+  <text x="230" y="474" font-size="19" font-weight="700" fill="#25233A" text-anchor="start">名前</text>
+  <text x="306" y="473" font-size="13" font-weight="400" fill="#5C5A72" text-anchor="start">なまえ</text>
+  <text x="230" y="502" font-size="14" font-weight="400" fill="#25233A" text-anchor="start">名字</text>
+  <rect x="580" y="488" width="50" height="30" rx="15" fill="#FFFFFF" stroke="#E2E1EB"/>
+  <text x="605.0" y="508" font-size="13" font-weight="400" fill="#5C5A72" text-anchor="middle">名词</text>
+  <g transform="translate(662 466) scale(0.8333)" fill="#5142BA" role="img" aria-label="查看单词"><title>查看单词</title><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></g>
+  <rect x="216" y="541" width="479" height="83" rx="13" fill="#FFFFFF" stroke="#E2E1EB"/>
+  <text x="230" y="569" font-size="19" font-weight="700" fill="#25233A" text-anchor="start">吾輩</text>
+  <text x="306" y="568" font-size="13" font-weight="400" fill="#5C5A72" text-anchor="start">わがはい</text>
+  <text x="230" y="597" font-size="14" font-weight="400" fill="#25233A" text-anchor="start">我</text>
+  <rect x="580" y="583" width="50" height="30" rx="15" fill="#FFFFFF" stroke="#E2E1EB"/>
+  <text x="605.0" y="603" font-size="13" font-weight="400" fill="#5C5A72" text-anchor="middle">名词</text>
+  <g transform="translate(662 561) scale(0.8333)" fill="#5142BA" role="img" aria-label="查看单词"><title>查看单词</title><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></g>
+  <rect x="720" y="351" width="448" height="221" rx="13" fill="#FFFDFA" stroke="#E2E1EB"/>
+  <text x="739" y="384" font-size="16" font-weight="700" fill="#25233A" text-anchor="start">原句</text>
+  <text x="739" y="442" font-size="23" font-weight="650" fill="#25233A" text-anchor="start">吾輩は<tspan font-weight="700" fill="#5142BA">猫</tspan>である。</text>
+  <rect x="739" y="491" width="100" height="44" rx="9" fill="#FFFFFF" stroke="#E2E1EB"/>
+  <text x="789.0" y="518.0" font-size="14" font-weight="650" fill="#25233A" text-anchor="middle">查看课文</text>
+</svg>

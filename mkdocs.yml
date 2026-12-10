@@ -1,0 +1,136 @@
+site_name: Typologue 文档中心
+site_description: Typologue 离线优先多语种打字与阅读学习应用 — 使用说明、技术实现、自顶向下产品设计与验证文档
+docs_dir: .
+site_dir: site
+use_directory_urls: true
+
+exclude_docs: |
+  .github/
+  .venv/
+  site/
+  mkdocs.yml
+  requirements.txt
+  .gitignore
+  **/*.py
+  **/*.sh
+
+theme:
+  name: material
+  language: zh
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: 切换深色模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: 切换浅色模式
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.path
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+        - ja
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_css:
+  - styles/extra.css
+
+extra_javascript:
+  - styles/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - 首页: index.md
+  - 使用说明:
+      - guide/README.md
+      - 核心学习流程: guide/01_Core_Study_Workflow.md
+      - 回顾、错词与个人记录: guide/02_Review_Mistakes_and_Personal_Records.md
+      - 导入内容、资源、远端模型与备份: guide/03_Import_Resources_Settings_and_Backup.md
+  - 技术实现:
+      - implementation/README.md
+      - 总体架构与跨平台交付: implementation/01_Architecture_and_Runtime_Delivery.md
+      - 核心引擎、存储与输入管线: implementation/02_Engine_Storage_and_Input_Pipeline.md
+      - 外部离线资源、本地/远端解读与语音: implementation/03_Offline_Resources_Analysis_and_Speech.md
+      - 双前端 UI 与排版引擎: implementation/04_Dual_Frontend_UI_and_Typography.md
+      - 核心技术取舍与实测指标: implementation/05_Engineering_Tradeoffs_and_Verification.md
+  - 设计规范:
+      - design/README.md
+      - 产品与体验:
+          - 产品愿景与 PRD: design/product/vision-and-prd.md
+          - 产品命名决策: design/product/naming.md
+          - 竞品调研与定位: design/product/competitive-landscape.md
+          - 实施路线图: design/product/roadmap.md
+      - 系统架构与契约:
+          - 跨平台技术选型: design/architecture/tech-stack.md
+          - 领域数据模型: design/architecture/domain-schema.md
+          - 本地存储与备份契约: design/architecture/storage-and-backup.md
+          - 引擎通信协议: design/architecture/engine-protocol.md
+          - 界面文案词条契约: design/architecture/i18n-catalog.md
+          - 运行时与外部语言包格式: design/architecture/runtime-and-language-packs.md
+      - 核心子系统规格:
+          - 分段学习与节奏估算: design/subsystems/segmented-study-and-pace.md
+          - 知识图谱与学习笔记: design/subsystems/knowledge-graph-and-notes.md
+          - 本地课文解读管线: design/subsystems/local-analysis.md
+          - 本地语言小 Agent Harness 与公开辞典: design/subsystems/local-agent-harness.md
+          - 远端大模型 API 与结构化输出: design/subsystems/remote-llm-and-routing.md
+      - 线框图索引: design/wireframes/README.md
+  - 验证与进度:
+      - 开发进度矩阵: DEVELOPMENT_PROGRESS.md
+      - 交付交接记录: HANDOFF.md
+      - 本地模型与 Harness 评测: verification/local-llm-harness-and-web-agent-eval.md
+      - Linux 实机验证记录: verification/draft-linux/README.md
+      - Android 验证记录: verification/android.md
+      - iOS 验证记录: verification/ios.md
+      - 词典性能验证: verification/phase2-dictionary-linux.md
+      - Qwen 离线解读验证: verification/phase3-qwen25-linux.md
+      - 语境质量验证: verification/contextual-linux-quality.md
+      - 线框图验收证据: verification/wireframe-evidence.md
+  - 变更日志: CHANGELOG.md

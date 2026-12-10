@@ -1,0 +1,31 @@
+# 导入课文（粘贴） (Portrait)
+
+Create a preview from pasted source text and an explicit learning language.
+
+[SVG](../../mobile/02b_import_text.svg) · [Other layout notes](../widescreen/02b_import_text_wide.md) · [Gallery](../../preview.html#import-text)
+
+## Entry and return
+
+- From [发现与导入](02_discover_articles.md) via `导入文本`.
+- From [导入课文（文件）](02c_import_file.md) via `粘贴文本`.
+- From [导入课文（网址）](02d_import_url.md) via `粘贴文本`.
+
+Use the originating view for Back or Cancel when an action below routes to the caller. Preserve its selection and scroll position.
+
+| Control or event | Destination and behavior |
+| --- | --- |
+| 本地文件 | [导入课文（文件）](02c_import_file.md) |
+| 文章网址 | [导入课文（网址）](02d_import_url.md) |
+| 学习语言 | [选择学习语言](04e_learning_language.md) |
+| 导入课文 | [摘要准备中](06b_article_overview_pending.md) |
+| 取消 / 返回 | [发现与导入](02_discover_articles.md) |
+
+## Layout and accepted constraints
+
+Use a multiline input with room for the soft keyboard and a separate action row.
+
+Keep the typed text local and show errors in place. Preserve the input when changing the language picker. Use the original checked-in excerpt in this example.
+
+Use an equal-width mode selector and Cancel and Import action row. Keyboard entry focuses Back. Returning to Discover restores the import action, search, source filter and scroll position.
+
+[Discover and import](../../../product/vision-and-prd.md#32-discover--import-articles-view-02_discover_articlessvg--02_discover_articles_widesvg) · [Article operations](../../../architecture/engine-protocol.md#2-article-lookup-and-resource-operations)

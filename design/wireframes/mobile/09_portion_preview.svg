@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 740" width="360" height="740" role="img" aria-labelledby="screen-title" font-family="system-ui, &quot;PingFang SC&quot;, &quot;Hiragino Sans&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, sans-serif">
+  <title id="screen-title">单语选段</title>
+  <rect x="0" y="0" width="360" height="740" fill="#F6F6FA"/>
+  <rect x="0" y="0" width="360" height="64" fill="#FFFFFF"/>
+  <line x1="0" y1="64" x2="360" y2="64" stroke="#E2E1EB" stroke-width="1"/>
+  <rect x="4" y="8" width="48" height="48" rx="11" fill="transparent"/>
+  <g transform="translate(16 20) scale(1.0000)" fill="#5C5A72" role="img" aria-label="返回"><title>返回</title><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></g>
+  <text x="51" y="40" font-size="18" font-weight="700" fill="#25233A" text-anchor="start">选择学习片段</text>
+  <text x="20" y="104" font-size="22" font-weight="700" fill="#25233A" text-anchor="start">吾輩は猫である</text>
+  <text x="20" y="128" font-size="13" font-weight="500" fill="#5C5A72" text-anchor="start">夏目漱石</text>
+  <rect x="16" y="146" width="172" height="42" rx="10" fill="#FFFFFF" stroke="#E2E1EB"/>
+  <rect x="20.0" y="150" width="82.0" height="34" rx="8" fill="#EEEBFE"/>
+  <text x="61.0" y="173" font-size="14" font-weight="650" fill="#5142BA" text-anchor="middle">单语</text>
+  <text x="143.0" y="173" font-size="14" font-weight="500" fill="#5C5A72" text-anchor="middle">双语</text>
+  <rect x="16" y="205" width="328" height="428" rx="13" fill="#FFFFFF" stroke="#E2E1EB"/>
+  <rect x="17" y="318" width="326" height="160" fill="#F5F2FF"/>
+  <g xml:lang="ja">
+  <text x="35" y="240" font-size="17" font-weight="400" fill="#706D83" text-anchor="start">その上今までの所とは違って</text>
+  <text x="35" y="265" font-size="17" font-weight="400" fill="#706D83" text-anchor="start">無暗に明るい。</text>
+  </g>
+  <g xml:lang="ja">
+  <text x="35" y="297" font-size="17" font-weight="400" fill="#706D83" text-anchor="start">眼を明いていられぬくらいだ。</text>
+  </g>
+  <g xml:lang="ja">
+  <text x="35" y="357" font-size="16" font-weight="400" fill="#25233A" text-anchor="start">はてな何でも容子がおかしいと、</text>
+  <text x="35" y="382" font-size="16" font-weight="400" fill="#25233A" text-anchor="start">のそのそ這い出して見ると非常に痛い。</text>
+  </g>
+  <g xml:lang="ja">
+  <text x="35" y="423" font-size="17" font-weight="400" fill="#25233A" text-anchor="start">吾輩は藁の上から急に</text>
+  <text x="35" y="448" font-size="17" font-weight="400" fill="#25233A" text-anchor="start">笹原の中へ棄てられたのである。</text>
+  </g>
+  <g xml:lang="ja">
+  <text x="35" y="518" font-size="17" font-weight="400" fill="#706D83" text-anchor="start">ようやくの思いで笹原を這い出すと</text>
+  <text x="35" y="543" font-size="17" font-weight="400" fill="#706D83" text-anchor="start">向うに大きな池がある。</text>
+  </g>
+  <g xml:lang="ja">
+  <text x="35" y="580" font-size="17" font-weight="400" fill="#706D83" text-anchor="start">吾輩は池の前に坐って</text>
+  <text x="35" y="605" font-size="17" font-weight="400" fill="#706D83" text-anchor="start">どうしたらよかろうと考えて見た。</text>
+  </g>
+  <rect x="337" y="221" width="2" height="396" rx="1" fill="#EAE8F0"/>
+  <rect x="337" y="224" width="2" height="36" rx="1" fill="#B9B3CB"/>
+  <line x1="32" y1="318" x2="328" y2="318" stroke="#5142BA" stroke-width="1.5"/>
+  <g role="img" aria-label="拖动起点">
+  <rect x="32" y="304" width="68" height="28" rx="14" fill="#5142BA"/>
+  <line x1="42" y1="315" x2="53" y2="315" stroke="#FFFFFF" stroke-width="1.6"/>
+  <line x1="42" y1="321" x2="53" y2="321" stroke="#FFFFFF" stroke-width="1.6"/>
+  <text x="62" y="323" font-size="13" font-weight="650" fill="#FFFFFF" text-anchor="start">起点</text>
+  </g>
+  <line x1="32" y1="478" x2="328" y2="478" stroke="#5142BA" stroke-width="1.5"/>
+  <g role="img" aria-label="拖动终点">
+  <rect x="260" y="464" width="68" height="28" rx="14" fill="#5142BA"/>
+  <line x1="270" y1="475" x2="281" y2="475" stroke="#FFFFFF" stroke-width="1.6"/>
+  <line x1="270" y1="481" x2="281" y2="481" stroke="#FFFFFF" stroke-width="1.6"/>
+  <text x="290" y="483" font-size="13" font-weight="650" fill="#FFFFFF" text-anchor="start">终点</text>
+  </g>
+  <rect x="0" y="645" width="360" height="95" fill="#FFFFFF"/>
+  <line x1="0" y1="645" x2="360" y2="645" stroke="#E2E1EB" stroke-width="1"/>
+  <text x="16" y="670" font-size="16" font-weight="700" fill="#25233A" text-anchor="start">58 字</text>
+  <text x="75" y="670" font-size="14" font-weight="500" fill="#5C5A72" text-anchor="start">约 2 分钟</text>
+  <rect x="16" y="684" width="144" height="44" rx="9" fill="#FFFFFF" stroke="#E2E1EB"/>
+  <text x="88.0" y="711.0" font-size="14" font-weight="650" fill="#25233A" text-anchor="middle">恢复建议</text>
+  <rect x="172" y="684" width="172" height="44" rx="9" fill="#5142BA"/>
+  <text x="258.0" y="711.0" font-size="14" font-weight="650" fill="#FFFFFF" text-anchor="middle">开始学习</text>
+</svg>

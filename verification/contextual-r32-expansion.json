@@ -1,0 +1,72 @@
+[
+  {
+    "id": "ja-benefactive-negative", "language": "ja", "reference": "en",
+    "text": "ユキはわたしに本を読んでくれなかった。",
+    "expectedMeaning": "Yuki did not read a book to or for the narrator. Yuki is the agent of the unrealized reading, and the narrator is the beneficiary. The text leaves Yuki's gender, reason, the narrator's feelings, and book count unstated.",
+    "grammar": [
+      {"source": "typologue-japanese-constructions", "entry": "typologue-japanese-constructions:connective-te", "surface": "読んで", "expectedNote": "The voiced で is the connective form of 読む and links the reading to くれる."},
+      {"source": "typologue-japanese-constructions", "entry": "typologue-japanese-constructions:benefactive-te-kureru", "surface": "読んでくれ", "expectedNote": "Marks reading the book as a favor to the narrator. This construction falls under the following negation."},
+      {"source": "typologue-japanese-constructions", "entry": "typologue-japanese-constructions:negative-nai", "surface": "くれなかっ", "expectedNote": "Negates rendering the favor and combines with final た for plain past. It leaves the narrator's feelings unspecified."}
+    ],
+    "words": [
+      {"source": "jmdict", "entry": "1456360:1", "surface": "読ん", "expectedNote": "Reading the book to or for the narrator. No prediction or divination is involved."},
+      {"source": "jmdict", "entry": "1269130:3", "surface": "くれ", "expectedNote": "Auxiliary help or favor reading, with the narrator as beneficiary. No transfer of a book is asserted."}
+    ]
+  },
+  {
+    "id": "ja-quoted-request", "language": "ja", "reference": "en",
+    "text": "先生はミナに「窓を開けてください」と言った。",
+    "expectedMeaning": "The teacher asked Mina to open the window. The teacher spoke the quote, Mina is the addressee, and the text leaves the teacher's gender and whether Mina opened the window unstated. ください is politely phrased and can express an instruction in this relationship.",
+    "grammar": [
+      {"source": "typologue-japanese-constructions", "entry": "typologue-japanese-constructions:connective-te", "surface": "開けて", "expectedNote": "The て-form links opening the window to the request marker."},
+      {"source": "typologue-japanese-expressions", "entry": "typologue-japanese-expressions:request-te-kudasai", "surface": "開けてください", "expectedNote": "The teacher politely asks or instructs Mina to open the window. The quote is not a request to give the teacher a window."},
+      {"source": "typologue-japanese-constructions", "entry": "typologue-japanese-constructions:past-ta", "surface": "言った", "expectedNote": "Past tense applies to the teacher's utterance. It does not assert that the requested opening occurred."}
+    ],
+    "words": [
+      {"source": "jmdict", "entry": "1202450:1", "surface": "開け", "expectedNote": "Open a window. The intended meaning is physical opening."},
+      {"source": "jmdict", "entry": "1587040:1", "surface": "言っ", "expectedNote": "The teacher says the quoted instruction rather than naming a thing or producing an inarticulate sound."}
+    ]
+  },
+  {
+    "id": "ko-inability-apple", "language": "ko", "reference": "en",
+    "text": "지수는 사과를 먹지 못했다.",
+    "expectedMeaning": "Jisu could not eat an apple or apples, or did not manage to eat them. The sentence gives no reason or number. Inability or failure attaches to eating, not wanting to eat.",
+    "grammar": [
+      {"source": "typologue-korean-expressions", "entry": "typologue-korean-expressions:inability-ji-motada", "surface": "먹지 못했다", "expectedNote": "Past inability or failure to eat the apple. No physical cause, refusal, honorific or lasting inability is expressed."}
+    ],
+    "words": [
+      {"source": "krdict", "entry": "66371:1", "surface": "사과를", "expectedNote": "사과 is apple here, with attached direct-object particle 를."},
+      {"source": "krdict", "entry": "58272:1", "surface": "먹지", "expectedNote": "먹다 means to eat the apple. The -지 form introduces the inability construction."}
+    ]
+  },
+  {
+    "id": "ko-prohibition-addressee", "language": "ko", "reference": "en",
+    "text": "지수 씨, 가지 마세요.",
+    "expectedMeaning": "Jisu, please don't go or leave. Jisu is the addressee and the speaker is unidentified. The polite negative request states no destination and no outcome.",
+    "grammar": [
+      {"source": "typologue-korean-expressions", "entry": "typologue-korean-expressions:prohibition-ji-malda", "surface": "가지 마세요", "expectedNote": "A polite negative request to Jisu to refrain from leaving or going. 마세요 is distinct from inability or factual denial."}
+    ],
+    "words": [
+      {"source": "krdict", "entry": "27500:1", "surface": "가지", "expectedNote": "가지 is 가다 (go) + -지, the action targeted by the request. It is unrelated to eggplant, branch or type."}
+    ]
+  },
+  {
+    "id": "en-negated-outbound-call", "language": "en", "reference": "zh-CN",
+    "text": "Nora did not call Leo by phone.",
+    "expectedMeaning": "Nora did not telephone Leo. Nora is the caller of the negated action, Leo the intended recipient. The sentence does not exclude other ways of communicating or Leo calling Nora. No authored grammar match is expected for this imported sentence.",
+    "grammar": [],
+    "words": [
+      {"source": "ecdict", "entry": "call:2", "surface": "call", "expectedNote": "给利奥打电话, with Nora as the potential caller. Neither naming nor visiting is intended. The call is negated."}
+    ]
+  },
+  {
+    "id": "en-found-possessed-number", "language": "en", "reference": "zh-CN",
+    "text": "Nora found Leo's phone number.",
+    "expectedMeaning": "Nora located Leo's phone number. Nora performed the search or discovery and Leo is the person associated with the number. The sentence does not assert a call or explain how the number was found. No authored grammar match is expected for this imported sentence.",
+    "grammar": [],
+    "words": [
+      {"source": "ecdict", "entry": "find:1", "surface": "found", "expectedNote": "找到. found is the past tense of find in this context. The other meaning establish does not fit."},
+      {"source": "ecdict", "entry": "number:1", "surface": "number", "expectedNote": "电话号码 associated with Leo, not a quantity or an act of counting."}
+    ]
+  }
+]

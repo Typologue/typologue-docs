@@ -1,0 +1,37 @@
+# 双语选段 (Portrait)
+
+Inspect the same selection using source text and one translation.
+
+[SVG](../../mobile/09b_portion_preview_bilingual.svg) · [Other layout notes](../widescreen/09b_portion_preview_bilingual_wide.md) · [Gallery](../../preview.html#portion-preview-bilingual)
+
+## Entry and return
+
+- From [长文选段](09_portion_preview.md) via `双语`.
+- From [选择译文语言](09c_preview_language.md) via `选择中文 / 英语, 取消 / Esc`.
+
+Use the originating view for Back or Cancel when an action below routes to the caller. Preserve its selection and scroll position.
+
+| Control or event | Destination and behavior |
+| --- | --- |
+| 单语 | [长文选段](09_portion_preview.md) |
+| 选择译文语言 | [选择译文语言](09c_preview_language.md) |
+| 查看翻译资源 | [资源](03_resource_manager.md). Offer this when a sentence in the current window has an unavailable translation. Back or a resource activation reload restores this draft and source position and retries missing translations. |
+| 开始学习 | [常规精读](01_typing_practice.md) |
+| 恢复建议 | Same screen. Restore the recommended range. |
+| 返回 | [Originating screen](../../README.md#shared-navigation-and-overlays). Return to the originating overview or completed portion. |
+
+## Layout and accepted constraints
+
+Stack each translation directly beneath its source sentence.
+
+Align by source sentence ID. Offer only the active reference pair and display one translation per source sentence. Preserve the selection and anchor across language changes and overlapping scroll windows. Request only visible uncached translations locally.
+
+Show the fully typed and traversed totals in the footer when they differ. Place any skipped, automatic, or undetermined status beneath its original source sentence.
+
+When the work is fully traversed, open with an empty draft at the first remaining skipped sentence. The row's select action creates an editable one-sentence draft and retains the reading position. Confirming an already completed range opens a fresh run of that range.
+
+Bind each arriving result to its source row and selected reference language. Switching to another viewport or reference language ends the previous view's wait.
+
+When saved progress changes before confirmation, use the [single-language preview's confirmation behavior](09_portion_preview.md) and keep the active translation and source window.
+
+[Practice and responsive layouts](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [Daily study and portion preview](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)

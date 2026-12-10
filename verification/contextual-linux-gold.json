@@ -1,0 +1,99 @@
+[
+  {
+    "id": "korean-overlap",
+    "language": "ko",
+    "reference": "en",
+    "text": "미나는 그 책을 사고 싶지 않았다.",
+    "expectedMeaning": "Mina did not want to buy that book. The negation scopes over wanting. It does not establish whether Mina bought it.",
+    "grammar": [
+      {
+        "source": "typologue-korean-expressions",
+        "entry": "typologue-korean-expressions:desire-go-sipda",
+        "surface": "사고 싶지",
+        "locator": "KRDict 75269",
+        "expectedNote": "The desired action is buying the book. A contextual explanation should not assert a positive desire in the full sentence."
+      },
+      {
+        "source": "typologue-korean-expressions",
+        "entry": "typologue-korean-expressions:negation-ji-anta",
+        "surface": "싶지 않았다",
+        "locator": "KRDict 72587",
+        "expectedNote": "Negates the desire to buy and expresses it in past tense. An explanation claiming she didn't buy the book changes the source meaning."
+      }
+    ],
+    "words": [
+      {
+        "source": "krdict",
+        "entry": "49419:1",
+        "surface": "사고",
+        "locator": "KRDict 49419, sense 1",
+        "expectedNote": "사다 (buy) + -고 links the act of buying the book to the negated desire. Neither accident nor contemplation is the predicate here."
+      }
+    ],
+    "notes": "Independently written variation on the same grammar inventory as the existing 인정하고 싶지 않았다 regression. 사고 is 사다 + -고 here, not the noun 사고 (accident)."
+  },
+  {
+    "id": "japanese-loanword",
+    "language": "ja",
+    "reference": "en",
+    "text": "パンを食べた。",
+    "expectedMeaning": "Someone ate bread. The Japanese sentence gives no explicit subject.",
+    "grammar": [
+      {
+        "source": "typologue-japanese-constructions",
+        "entry": "typologue-japanese-constructions:past-ta",
+        "surface": "食べた",
+        "locator": "Typologue Japanese constructions, Edition 1, past-ta",
+        "expectedNote": "The plain past or completed form applies to eating the bread."
+      }
+    ],
+    "words": [
+      {
+        "source": "jmdict",
+        "entry": "1103090:1",
+        "surface": "パン",
+        "expectedNote": "Food eaten as the direct object of 食べた. The sense is bread or pastry, not a frying pan, a deity or camera panning."
+      }
+    ]
+  },
+  {
+    "id": "japanese-ambiguous-verb",
+    "language": "ja",
+    "reference": "en",
+    "text": "電話を切った。",
+    "expectedMeaning": "Someone hung up or ended the phone call. An agent or explanation for why they did so is unspecified.",
+    "grammar": [
+      {
+        "source": "typologue-japanese-constructions",
+        "entry": "typologue-japanese-constructions:past-ta",
+        "surface": "切った",
+        "locator": "Typologue Japanese constructions, Edition 1, past-ta",
+        "expectedNote": "The plain past or completed form applies to ending the phone call."
+      }
+    ],
+    "words": [
+      {
+        "source": "jmdict",
+        "entry": "1384830:4",
+        "surface": "切っ",
+        "expectedNote": "End a phone call, not cut a physical object or turn off the device. The lemma is 切る and the surface is part of its past form."
+      }
+    ]
+  },
+  {
+    "id": "english-negative-control",
+    "language": "en",
+    "reference": "zh-CN",
+    "text": "Mina booked a room.",
+    "expectedMeaning": "Mina reserved a room. The sentence names Mina and does not state what kind of room or that any money changed hands.",
+    "grammar": [],
+    "words": [
+      {
+        "source": "ecdict",
+        "entry": "book:2",
+        "surface": "booked",
+        "expectedNote": "The verb denotes reserving a room in advance, not the noun book, a spreadsheet, or the broad act of listing something."
+      }
+    ]
+  }
+]

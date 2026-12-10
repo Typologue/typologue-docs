@@ -1,0 +1,1176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typologue 线稿预览</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: clamp(12px, 3vw, 48px); color: #25233a; background: #f2f1f8; font-family: system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+    header, main { max-width: 1480px; margin: 0 auto; }
+    header { margin-bottom: 28px; }
+    h1 { margin: 4px 0 14px; font-size: clamp(24px, 3vw, 34px); }
+    h2 { margin: 0 0 15px; font-size: 20px; }
+    .modes, .jump { display: flex; flex-wrap: wrap; gap: 8px; }
+    .jump { margin-top: 15px; }
+    a { color: #5142ba; }
+    .jump a { display: inline-block; padding: 7px 10px; font-size: 14px; }
+    button { border: 1px solid #d5d1e5; background: #fff; color: #353249; border-radius: 8px; padding: 8px 13px; min-height: 40px; cursor: pointer; font: inherit; }
+    button[aria-pressed="true"] { background: #5142ba; border-color: #5142ba; color: #fff; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #5142ba; outline-offset: 3px; }
+    .example { scroll-margin-top: 12px; margin-bottom: 22px; padding: clamp(12px, 2vw, 24px); background: #fff; border: 1px solid #e2e1eb; border-radius: 16px; }
+    .pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+    figure { margin: 0; min-width: 0; }
+    figcaption { margin-bottom: 7px; color: #5c5a72; font-size: 14px; }
+    img { display: block; width: 100%; height: auto; border: 1px solid #dedce8; border-radius: 10px; }
+    .destinations { display: grid; gap: 8px; }
+    .destinations summary { cursor: pointer; color: #353249; font-size: 14px; }
+    .destinations .jump { margin-top: 4px; }
+    .mobile { width: 100%; max-width: 360px; }
+    [data-mode="mobile"] main { max-width: 420px; }
+    [data-mode="mobile"] .wide, [data-mode="wide"] .mobile { display: none; }
+    @media (min-width: 960px) {
+      [data-mode="both"] .pair { grid-template-columns: minmax(215px, 0.32fr) minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body data-mode="both">
+  <header>
+    <h1>Typologue 线稿预览</h1>
+    <div class="modes" role="group" aria-label="预览方向">
+      <button type="button" data-mode-button="both" aria-pressed="true">双屏对照</button>
+      <button type="button" data-mode-button="mobile" aria-pressed="false">竖屏</button>
+      <button type="button" data-mode-button="wide" aria-pressed="false">横屏</button>
+    </div>
+    <nav class="jump" aria-label="画面">
+      <a href="#portion-preview">长文选段</a>
+      <a href="#portion-preview-bilingual">双语选段</a>
+      <a href="#overview">课文概览</a>
+      <a href="#pending">摘要准备中</a>
+      <a href="#study">常规精读</a>
+      <a href="#grammar-pending">语法准备中</a>
+      <a href="#focus">专注模式</a>
+      <a href="#focus-lookup">专注查词</a>
+      <a href="#review">课文回顾</a>
+      <a href="#words">单词回顾</a>
+      <a href="#grammar">语法回顾</a>
+      <a href="#mistake-words">错词练习</a>
+      <a href="#elements">语言要素</a>
+      <a href="#relationship-graph">关系图</a>
+      <a href="#saved">收藏与跨篇复习</a>
+      <a href="#note">编辑笔记</a>
+      <a href="#discover">发现与导入</a>
+      <a href="#resources">离线资源</a>
+      <a href="#storage">存储管理</a>
+      <a href="#cache">文章缓存</a>
+      <a href="#settings">设置（日语）</a>
+      <a href="#settings-english">设置（英语）</a>
+      <a href="#reference-languages">参考语言</a>
+      <a href="#daily-study">每日学习量</a>
+      <a href="#typing-statistics-settings">打字统计</a>
+      <a href="../fixtures/articles/README.md">课文来源</a>
+    </nav>
+    <p><a href="README.md">入口与线稿索引（Markdown）</a></p>
+    <nav class="destinations" aria-label="入口补全">
+      <details>
+        <summary>练习和阅读</summary>
+        <div class="jump">
+          <a href="#practice-library">我的练习</a>
+          <a href="#study-sentence">当前句子</a>
+          <a href="#study-word">当前单词</a>
+          <a href="#preview-language">选择译文语言</a>
+        </div>
+      </details>
+      <details>
+        <summary>发现和导入</summary>
+        <div class="jump">
+          <a href="#import-text">导入课文（粘贴）</a>
+          <a href="#import-file">导入课文（文件）</a>
+          <a href="#import-url">导入课文（网址）</a>
+          <a href="#source-filter">筛选资讯来源</a>
+          <a href="#import-picker">选择课文文件</a>
+          <a href="#offline-copy">移除离线副本</a>
+          <a href="#removed-copy">离线副本已移除</a>
+        </div>
+      </details>
+      <details>
+        <summary>离线资源管理</summary>
+        <div class="jump">
+          <a href="#language-pack">管理语言资料包</a>
+          <a href="#language-model">管理本地语言模型</a>
+          <a href="#translation-model">管理翻译模型</a>
+          <a href="#voice-pack">管理朗读语音包</a>
+          <a href="#system-speech">系统朗读语音</a>
+          <a href="#resource-file-picker">选择资源文件</a>
+          <a href="#resource-import-review">导入资源预览</a>
+          <a href="#resource-transfer">正在导入</a>
+          <a href="#resource-import-result">导入结果</a>
+          <a href="#resource-remove">确认卸载资源</a>
+        </div>
+      </details>
+      <details>
+        <summary>设置和系统文件</summary>
+        <div class="jump">
+          <a href="#settings-korean">设置（韩语）</a>
+          <a href="#learning-language">选择学习语言</a>
+          <a href="#reference-picker">选择参考语言</a>
+          <a href="#add-reference">添加参考语言</a>
+          <a href="#japanese-input">日语输入方式</a>
+          <a href="#shortcuts">键盘快捷键</a>
+          <a href="#shortcut-capture">修改快捷键</a>
+          <a href="#analysis-settings">课文解读设置</a>
+          <a href="#api-profiles">远端 API 配置</a>
+          <a href="#api-profile-editor">编辑 API 配置</a>
+          <a href="#model-routing">模型路由</a>
+          <a href="#feed-manager">资讯来源</a>
+          <a href="#feed-editor">编辑资讯来源</a>
+          <a href="#backup">备份与恢复</a>
+          <a href="#file-picker">选择备份文件</a>
+          <a href="#save-file">保存导出文件</a>
+          <a href="#restore-confirm">确认恢复备份</a>
+        </div>
+      </details>
+      <details>
+        <summary>回顾和笔记</summary>
+        <div class="jump">
+          <a href="#word-detail">单词详情</a>
+          <a href="#occurrence">课文原句</a>
+          <a href="#portion-complete">长文片段完成</a>
+          <a href="#mistake-words">错词练习</a>
+          <a href="#mistake-source">错词原句</a>
+        </div>
+      </details>
+      <details>
+        <summary>存储和缓存</summary>
+        <div class="jump">
+          <a href="#storage-other">其他本地数据</a>
+          <a href="#cache-article">管理单篇缓存</a>
+          <a href="#cache-slim">确认精简缓存</a>
+          <a href="#cache-clear">确认清除解读</a>
+          <a href="#cache-rebuild">重新解析</a>
+        </div>
+      </details>
+    </nav>
+  </header>
+  <main>
+    <section id="portion-preview" class="example" aria-labelledby="portion-preview-heading">
+      <h2 id="portion-preview-heading">长文选段</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/09_portion_preview.md">Markdown 说明</a></figcaption>
+          <img src="mobile/09_portion_preview.svg" alt="单语长文选段，起点和终点之间的句子为本次学习范围" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/09_portion_preview_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/09_portion_preview_wide.svg" alt="横屏单语选段，起点和终点之间的句子为本次学习范围" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="portion-preview-bilingual" class="example" aria-labelledby="portion-preview-bilingual-heading">
+      <h2 id="portion-preview-bilingual-heading">双语选段</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/09b_portion_preview_bilingual.md">Markdown 说明</a></figcaption>
+          <img src="mobile/09b_portion_preview_bilingual.svg" alt="竖屏双语选段，每句中文译文紧随日语原句，共用选段边界" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/09b_portion_preview_bilingual_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/09b_portion_preview_bilingual_wide.svg" alt="横屏双语选段，日语和中文逐句并列，共用选段边界" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="overview" class="example" aria-labelledby="overview-heading">
+      <h2 id="overview-heading">课文概览</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/06_article_overview.md">Markdown 说明</a></figcaption>
+          <img src="mobile/06_article_overview.svg" alt="课文概览的手机线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/06_article_overview_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/06_article_overview_wide.svg" alt="课文概览的宽屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="pending" class="example" aria-labelledby="pending-heading">
+      <h2 id="pending-heading">摘要准备中</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/06b_article_overview_pending.md">Markdown 说明</a></figcaption>
+          <img src="mobile/06b_article_overview_pending.svg" alt="摘要准备中的手机线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/06b_article_overview_pending_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/06b_article_overview_pending_wide.svg" alt="摘要准备中的宽屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="study" class="example" aria-labelledby="study-heading">
+      <h2 id="study-heading">常规精读</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/01_typing_practice.md">Markdown 说明</a></figcaption>
+          <img src="mobile/01_typing_practice.svg" alt="常规精读的手机线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/01_typing_practice_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/01_typing_practice_wide.svg" alt="常规精读的宽屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="grammar-pending" class="example" aria-labelledby="grammar-pending-heading">
+      <h2 id="grammar-pending-heading">语法准备中</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/01d_typing_grammar_pending.md">Markdown 说明</a></figcaption>
+          <img src="mobile/01d_typing_grammar_pending.svg" alt="语法准备中的手机线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/01d_typing_grammar_pending_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/01d_typing_grammar_pending_wide.svg" alt="语法准备中的宽屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="focus" class="example" aria-labelledby="focus-heading">
+      <h2 id="focus-heading">专注模式</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/01b_typing_practice_focus.md">Markdown 说明</a></figcaption>
+          <img src="mobile/01b_typing_practice_focus.svg" alt="专注模式的手机线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/01b_typing_practice_focus_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/01b_typing_practice_focus_wide.svg" alt="专注模式的宽屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="focus-lookup" class="example" aria-labelledby="focus-lookup-heading">
+      <h2 id="focus-lookup-heading">专注查词</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/01c_focus_word_lookup.md">Markdown 说明</a></figcaption>
+          <img src="mobile/01c_focus_word_lookup.svg" alt="专注查词的手机线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/01c_focus_word_lookup_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/01c_focus_word_lookup_wide.svg" alt="专注查词的宽屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="review" class="example" aria-labelledby="review-heading">
+      <h2 id="review-heading">课文回顾</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/05_completion_summary.md">Markdown 说明</a></figcaption>
+          <img src="mobile/05_completion_summary.svg" alt="课文回顾的手机线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/05_completion_summary_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/05_completion_summary_wide.svg" alt="课文回顾的宽屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="words" class="example" aria-labelledby="words-heading">
+      <h2 id="words-heading">单词回顾</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/05b_review_vocabulary.md">Markdown 说明</a></figcaption>
+          <img src="mobile/05b_review_vocabulary.svg" alt="单词回顾的手机线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/05b_review_vocabulary_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/05b_review_vocabulary_wide.svg" alt="单词回顾的宽屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="grammar" class="example" aria-labelledby="grammar-heading">
+      <h2 id="grammar-heading">语法回顾</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/05c_review_grammar.md">Markdown 说明</a></figcaption>
+          <img src="mobile/05c_review_grammar.svg" alt="语法回顾的手机线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/05c_review_grammar_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/05c_review_grammar_wide.svg" alt="语法回顾的宽屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="mistake-words" class="example" aria-labelledby="mistake-words-heading">
+      <h2 id="mistake-words-heading">错词练习</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/05g_mistake_words.md">Markdown 说明</a></figcaption>
+          <img src="mobile/05g_mistake_words.svg" alt="错词练习的手机线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/05g_mistake_words_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/05g_mistake_words_wide.svg" alt="错词练习的宽屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="mistake-source" class="example" aria-labelledby="mistake-source-heading">
+      <h2 id="mistake-source-heading">错词原句</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/05h_mistake_source.md">Markdown 说明</a></figcaption>
+          <img src="mobile/05h_mistake_source.svg" alt="错词原句弹窗的手机线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/05h_mistake_source_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/05h_mistake_source_wide.svg" alt="错词原句弹窗的宽屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="elements" class="example" aria-labelledby="elements-heading">
+      <h2 id="elements-heading">语言要素</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/07c_language_elements.md">Markdown 说明</a></figcaption>
+          <img src="mobile/07c_language_elements.svg" alt="语言要素的手机线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/07c_language_elements_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/07c_language_elements_wide.svg" alt="语言要素的宽屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="relationship-graph" class="example" aria-labelledby="relationship-graph-heading">
+      <h2 id="relationship-graph-heading">关系图</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/07d_relationship_graph.md">Markdown 说明</a></figcaption>
+          <img src="mobile/07d_relationship_graph.svg" alt="关系图的手机线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/07d_relationship_graph_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/07d_relationship_graph_wide.svg" alt="关系图的宽屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="saved" class="example" aria-labelledby="saved-heading">
+      <h2 id="saved-heading">收藏与跨篇复习</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/07_saved_items.md">Markdown 说明</a></figcaption>
+          <img src="mobile/07_saved_items.svg" alt="收藏与跨篇复习的手机线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/07_saved_items_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/07_saved_items_wide.svg" alt="收藏与跨篇复习的宽屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="note" class="example" aria-labelledby="note-heading">
+      <h2 id="note-heading">编辑笔记</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/07b_edit_note.md">Markdown 说明</a></figcaption>
+          <img src="mobile/07b_edit_note.svg" alt="编辑笔记的手机线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/07b_edit_note_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/07b_edit_note_wide.svg" alt="编辑笔记的宽屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="discover" class="example" aria-labelledby="discover-heading">
+      <h2 id="discover-heading">发现与导入</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/02_discover_articles.md">Markdown 说明</a></figcaption>
+          <img src="mobile/02_discover_articles.svg" alt="发现与导入的手机线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/02_discover_articles_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/02_discover_articles_wide.svg" alt="发现与导入的宽屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="offline-copy" class="example" aria-labelledby="offline-copy-heading">
+      <h2 id="offline-copy-heading">移除离线副本</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/02g_offline_copy.md">Markdown 说明</a></figcaption>
+          <img src="mobile/02g_offline_copy.svg" alt="移除离线副本的竖屏确认界面" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/02g_offline_copy_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/02g_offline_copy_wide.svg" alt="移除离线副本的宽屏确认界面" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="removed-copy" class="example" aria-labelledby="removed-copy-heading">
+      <h2 id="removed-copy-heading">离线副本已移除</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/02h_removed_copy.md">Markdown 说明</a></figcaption>
+          <img src="mobile/02h_removed_copy.svg" alt="发现竖屏里可重新下载的文章" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/02h_removed_copy_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/02h_removed_copy_wide.svg" alt="发现宽屏里可重新下载的文章" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="resources" class="example" aria-labelledby="resources-heading">
+      <h2 id="resources-heading">离线资源</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/03_resource_manager.md">Markdown 说明</a></figcaption>
+          <img src="mobile/03_resource_manager.svg" alt="离线资源的手机线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/03_resource_manager_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/03_resource_manager_wide.svg" alt="离线资源的宽屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="storage" class="example" aria-labelledby="storage-heading">
+      <h2 id="storage-heading">存储管理</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/08b_storage_manager.md">Markdown 说明</a></figcaption>
+          <img src="mobile/08b_storage_manager.svg" alt="存储管理竖屏线稿，按类别显示颜色、用量和各项大小" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/08b_storage_manager_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/08b_storage_manager_wide.svg" alt="存储管理横屏线稿，存储总览下方并排显示资源和文章缓存" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="cache" class="example" aria-labelledby="cache-heading">
+      <h2 id="cache-heading">文章缓存</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/08_analysis_cache.md">Markdown 说明</a></figcaption>
+          <img src="mobile/08_analysis_cache.svg" alt="文章缓存竖屏线稿，每篇文章显示分词、解读和输入计划的大小" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/08_analysis_cache_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/08_analysis_cache_wide.svg" alt="文章缓存横屏线稿，两篇文章并列展示缓存明细" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="settings" class="example" aria-labelledby="settings-heading">
+      <h2 id="settings-heading">设置（日语）</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/04_settings.md">Markdown 说明</a></figcaption>
+          <img src="mobile/04_settings.svg" alt="设置的手机线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/04_settings_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/04_settings_wide.svg" alt="设置的宽屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+    <section id="settings-english" class="example" aria-labelledby="settings-english-heading">
+      <h2 id="settings-english-heading">设置（英语）</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/04c_settings_english.md">Markdown 说明</a></figcaption>
+          <img src="mobile/04c_settings_english.svg" alt="英语学习设置的手机线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/04c_settings_english_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/04c_settings_english_wide.svg" alt="英语学习设置的宽屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="reference-languages" class="example" aria-labelledby="reference-languages-heading">
+      <h2 id="reference-languages-heading">参考语言</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/04d_reference_languages.md">Markdown 说明</a></figcaption>
+          <img src="mobile/04d_reference_languages.svg" alt="参考语言设置，显示全局顺序及韩语学习的两种参考语言" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/04d_reference_languages_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/04d_reference_languages_wide.svg" alt="参考语言设置，全局顺序和韩语学习设置并列" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="daily-study" class="example" aria-labelledby="daily-study-heading">
+      <h2 id="daily-study-heading">每日学习量</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/04b_daily_study.md">Markdown 说明</a></figcaption>
+          <img src="mobile/04b_daily_study.svg" alt="每日学习量的手机线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/04b_daily_study_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/04b_daily_study_wide.svg" alt="每日学习量的宽屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+    <section id="typing-statistics-settings" class="example" aria-labelledby="typing-statistics-settings-heading">
+      <h2 id="typing-statistics-settings-heading">打字统计</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/04s_typing_statistics.md">Markdown 说明</a></figcaption>
+          <img src="mobile/04s_typing_statistics.svg" alt="竖屏打字统计设置，显示开关与速度单位" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/04s_typing_statistics_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/04s_typing_statistics_wide.svg" alt="宽屏打字统计设置，显示开关与速度单位" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Added destinations -->
+    <section id="practice-library" class="example" aria-labelledby="practice-library-heading">
+      <h2 id="practice-library-heading">我的练习</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/01e_practice_library.md">Markdown 说明</a></figcaption>
+          <img src="mobile/01e_practice_library.svg" alt="我的练习竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/01e_practice_library_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/01e_practice_library_wide.svg" alt="我的练习横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="study-sentence" class="example" aria-labelledby="study-sentence-heading">
+      <h2 id="study-sentence-heading">当前句子</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/01f_study_sentence.md">Markdown 说明</a></figcaption>
+          <img src="mobile/01f_study_sentence.svg" alt="当前句子竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/01f_study_sentence_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/01f_study_sentence_wide.svg" alt="当前句子横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="study-word" class="example" aria-labelledby="study-word-heading">
+      <h2 id="study-word-heading">当前单词</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/01g_study_word.md">Markdown 说明</a></figcaption>
+          <img src="mobile/01g_study_word.svg" alt="当前单词竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/01g_study_word_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/01g_study_word_wide.svg" alt="当前单词横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="preview-language" class="example" aria-labelledby="preview-language-heading">
+      <h2 id="preview-language-heading">选择译文语言</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/09c_preview_language.md">Markdown 说明</a></figcaption>
+          <img src="mobile/09c_preview_language.svg" alt="选择译文语言竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/09c_preview_language_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/09c_preview_language_wide.svg" alt="选择译文语言横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="import-text" class="example" aria-labelledby="import-text-heading">
+      <h2 id="import-text-heading">导入课文（粘贴）</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/02b_import_text.md">Markdown 说明</a></figcaption>
+          <img src="mobile/02b_import_text.svg" alt="导入课文（粘贴）竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/02b_import_text_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/02b_import_text_wide.svg" alt="导入课文（粘贴）横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="import-file" class="example" aria-labelledby="import-file-heading">
+      <h2 id="import-file-heading">导入课文（文件）</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/02c_import_file.md">Markdown 说明</a></figcaption>
+          <img src="mobile/02c_import_file.svg" alt="导入课文（文件）竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/02c_import_file_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/02c_import_file_wide.svg" alt="导入课文（文件）横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="import-url" class="example" aria-labelledby="import-url-heading">
+      <h2 id="import-url-heading">导入课文（网址）</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/02d_import_url.md">Markdown 说明</a></figcaption>
+          <img src="mobile/02d_import_url.svg" alt="导入课文（网址）竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/02d_import_url_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/02d_import_url_wide.svg" alt="导入课文（网址）横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="source-filter" class="example" aria-labelledby="source-filter-heading">
+      <h2 id="source-filter-heading">筛选资讯来源</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/02e_source_filter.md">Markdown 说明</a></figcaption>
+          <img src="mobile/02e_source_filter.svg" alt="筛选资讯来源竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/02e_source_filter_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/02e_source_filter_wide.svg" alt="筛选资讯来源横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="import-picker" class="example" aria-labelledby="import-picker-heading">
+      <h2 id="import-picker-heading">选择课文文件</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/02f_import_picker.md">Markdown 说明</a></figcaption>
+          <img src="mobile/02f_import_picker.svg" alt="选择课文文件竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/02f_import_picker_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/02f_import_picker_wide.svg" alt="选择课文文件横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="language-pack" class="example" aria-labelledby="language-pack-heading">
+      <h2 id="language-pack-heading">管理语言资料包</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/03b_language_pack.md">Markdown 说明</a></figcaption>
+          <img src="mobile/03b_language_pack.svg" alt="管理语言资料包竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/03b_language_pack_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/03b_language_pack_wide.svg" alt="管理语言资料包横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="language-model" class="example" aria-labelledby="language-model-heading">
+      <h2 id="language-model-heading">管理本地语言模型</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/03c_language_model.md">Markdown 说明</a></figcaption>
+          <img src="mobile/03c_language_model.svg" alt="管理本地语言模型竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/03c_language_model_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/03c_language_model_wide.svg" alt="管理本地语言模型横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="translation-model" class="example" aria-labelledby="translation-model-heading">
+      <h2 id="translation-model-heading">管理翻译模型</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/03d_translation_model.md">Markdown 说明</a></figcaption>
+          <img src="mobile/03d_translation_model.svg" alt="管理翻译模型竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/03d_translation_model_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/03d_translation_model_wide.svg" alt="管理翻译模型横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="voice-pack" class="example" aria-labelledby="voice-pack-heading">
+      <h2 id="voice-pack-heading">管理朗读语音包</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/03e_voice_pack.md">Markdown 说明</a></figcaption>
+          <img src="mobile/03e_voice_pack.svg" alt="管理朗读语音包竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/03e_voice_pack_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/03e_voice_pack_wide.svg" alt="管理朗读语音包横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="system-speech" class="example" aria-labelledby="system-speech-heading">
+      <h2 id="system-speech-heading">系统朗读语音</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/03k_system_speech.md">Markdown 说明</a></figcaption>
+          <img src="mobile/03k_system_speech.svg" alt="系统朗读语音竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/03k_system_speech_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/03k_system_speech_wide.svg" alt="系统朗读语音横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="resource-file-picker" class="example" aria-labelledby="resource-file-picker-heading">
+      <h2 id="resource-file-picker-heading">选择资源文件</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/03h_resource_file_picker.md">Markdown 说明</a></figcaption>
+          <img src="mobile/03h_resource_file_picker.svg" alt="选择资源文件竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/03h_resource_file_picker_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/03h_resource_file_picker_wide.svg" alt="选择资源文件横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="resource-import-review" class="example" aria-labelledby="resource-import-review-heading">
+      <h2 id="resource-import-review-heading">导入资源预览</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/03i_resource_import_review.md">Markdown 说明</a></figcaption>
+          <img src="mobile/03i_resource_import_review.svg" alt="导入资源预览竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/03i_resource_import_review_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/03i_resource_import_review_wide.svg" alt="导入资源预览横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="resource-transfer" class="example" aria-labelledby="resource-transfer-heading">
+      <h2 id="resource-transfer-heading">正在导入</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/03f_resource_transfer.md">Markdown 说明</a></figcaption>
+          <img src="mobile/03f_resource_transfer.svg" alt="正在导入竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/03f_resource_transfer_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/03f_resource_transfer_wide.svg" alt="正在导入横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="resource-import-result" class="example" aria-labelledby="resource-import-result-heading">
+      <h2 id="resource-import-result-heading">导入结果</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/03j_resource_import_result.md">Markdown 说明</a></figcaption>
+          <img src="mobile/03j_resource_import_result.svg" alt="导入结果竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/03j_resource_import_result_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/03j_resource_import_result_wide.svg" alt="导入结果横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="resource-remove" class="example" aria-labelledby="resource-remove-heading">
+      <h2 id="resource-remove-heading">确认卸载资源</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/03g_remove_resource.md">Markdown 说明</a></figcaption>
+          <img src="mobile/03g_remove_resource.svg" alt="确认卸载资源竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/03g_remove_resource_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/03g_remove_resource_wide.svg" alt="确认卸载资源横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="settings-korean" class="example" aria-labelledby="settings-korean-heading">
+      <h2 id="settings-korean-heading">设置（韩语）</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/04r_settings_korean.md">Markdown 说明</a></figcaption>
+          <img src="mobile/04r_settings_korean.svg" alt="设置（韩语）竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/04r_settings_korean_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/04r_settings_korean_wide.svg" alt="设置（韩语）横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="learning-language" class="example" aria-labelledby="learning-language-heading">
+      <h2 id="learning-language-heading">选择学习语言</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/04e_learning_language.md">Markdown 说明</a></figcaption>
+          <img src="mobile/04e_learning_language.svg" alt="选择学习语言竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/04e_learning_language_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/04e_learning_language_wide.svg" alt="选择学习语言横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="reference-picker" class="example" aria-labelledby="reference-picker-heading">
+      <h2 id="reference-picker-heading">选择参考语言</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/04f_reference_picker.md">Markdown 说明</a></figcaption>
+          <img src="mobile/04f_reference_picker.svg" alt="选择参考语言竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/04f_reference_picker_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/04f_reference_picker_wide.svg" alt="选择参考语言横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="add-reference" class="example" aria-labelledby="add-reference-heading">
+      <h2 id="add-reference-heading">添加参考语言</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/04p_add_reference.md">Markdown 说明</a></figcaption>
+          <img src="mobile/04p_add_reference.svg" alt="添加参考语言竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/04p_add_reference_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/04p_add_reference_wide.svg" alt="添加参考语言横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="japanese-input" class="example" aria-labelledby="japanese-input-heading">
+      <h2 id="japanese-input-heading">日语输入方式</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/04g_japanese_input.md">Markdown 说明</a></figcaption>
+          <img src="mobile/04g_japanese_input.svg" alt="日语输入方式竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/04g_japanese_input_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/04g_japanese_input_wide.svg" alt="日语输入方式横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="shortcuts" class="example" aria-labelledby="shortcuts-heading">
+      <h2 id="shortcuts-heading">键盘快捷键</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/04h_shortcuts.md">Markdown 说明</a></figcaption>
+          <img src="mobile/04h_shortcuts.svg" alt="键盘快捷键竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/04h_shortcuts_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/04h_shortcuts_wide.svg" alt="键盘快捷键横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="shortcut-capture" class="example" aria-labelledby="shortcut-capture-heading">
+      <h2 id="shortcut-capture-heading">修改快捷键</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/04i_shortcut_capture.md">Markdown 说明</a></figcaption>
+          <img src="mobile/04i_shortcut_capture.svg" alt="修改快捷键竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/04i_shortcut_capture_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/04i_shortcut_capture_wide.svg" alt="修改快捷键横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="analysis-settings" class="example" aria-labelledby="analysis-settings-heading">
+      <h2 id="analysis-settings-heading">课文解读设置</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/04j_analysis_settings.md">Markdown 说明</a></figcaption>
+          <img src="mobile/04j_analysis_settings.svg" alt="课文解读设置竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/04j_analysis_settings_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/04j_analysis_settings_wide.svg" alt="课文解读设置横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="api-profiles" class="example" aria-labelledby="api-profiles-heading">
+      <h2 id="api-profiles-heading">远端 API 配置</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/04t_api_profiles.md">Markdown 说明</a></figcaption>
+          <img src="mobile/04t_api_profiles.svg" alt="远端 API 配置竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/04t_api_profiles_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/04t_api_profiles_wide.svg" alt="远端 API 配置横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="api-profile-editor" class="example" aria-labelledby="api-profile-editor-heading">
+      <h2 id="api-profile-editor-heading">编辑 API 配置</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/04u_api_profile_editor.md">Markdown 说明</a></figcaption>
+          <img src="mobile/04u_api_profile_editor.svg" alt="编辑 API 配置竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/04u_api_profile_editor_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/04u_api_profile_editor_wide.svg" alt="编辑 API 配置横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="model-routing" class="example" aria-labelledby="model-routing-heading">
+      <h2 id="model-routing-heading">模型路由</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/04v_model_routing.md">Markdown 说明</a></figcaption>
+          <img src="mobile/04v_model_routing.svg" alt="模型路由竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/04v_model_routing_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/04v_model_routing_wide.svg" alt="模型路由横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="feed-manager" class="example" aria-labelledby="feed-manager-heading">
+      <h2 id="feed-manager-heading">资讯来源</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/04k_feed_manager.md">Markdown 说明</a></figcaption>
+          <img src="mobile/04k_feed_manager.svg" alt="资讯来源竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/04k_feed_manager_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/04k_feed_manager_wide.svg" alt="资讯来源横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="feed-editor" class="example" aria-labelledby="feed-editor-heading">
+      <h2 id="feed-editor-heading">编辑资讯来源</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/04l_feed_editor.md">Markdown 说明</a></figcaption>
+          <img src="mobile/04l_feed_editor.svg" alt="编辑资讯来源竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/04l_feed_editor_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/04l_feed_editor_wide.svg" alt="编辑资讯来源横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="backup" class="example" aria-labelledby="backup-heading">
+      <h2 id="backup-heading">备份与恢复</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/04m_backup.md">Markdown 说明</a></figcaption>
+          <img src="mobile/04m_backup.svg" alt="备份与恢复竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/04m_backup_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/04m_backup_wide.svg" alt="备份与恢复横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="file-picker" class="example" aria-labelledby="file-picker-heading">
+      <h2 id="file-picker-heading">选择备份文件</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/04o_file_picker.md">Markdown 说明</a></figcaption>
+          <img src="mobile/04o_file_picker.svg" alt="选择备份文件竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/04o_file_picker_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/04o_file_picker_wide.svg" alt="选择备份文件横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="save-file" class="example" aria-labelledby="save-file-heading">
+      <h2 id="save-file-heading">保存导出文件</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/04q_save_file.md">Markdown 说明</a></figcaption>
+          <img src="mobile/04q_save_file.svg" alt="保存导出文件竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/04q_save_file_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/04q_save_file_wide.svg" alt="保存导出文件横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="restore-confirm" class="example" aria-labelledby="restore-confirm-heading">
+      <h2 id="restore-confirm-heading">确认恢复备份</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/04n_restore_confirm.md">Markdown 说明</a></figcaption>
+          <img src="mobile/04n_restore_confirm.svg" alt="确认恢复备份竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/04n_restore_confirm_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/04n_restore_confirm_wide.svg" alt="确认恢复备份横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="word-detail" class="example" aria-labelledby="word-detail-heading">
+      <h2 id="word-detail-heading">单词详情</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/05d_word_detail.md">Markdown 说明</a></figcaption>
+          <img src="mobile/05d_word_detail.svg" alt="单词详情竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/05d_word_detail_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/05d_word_detail_wide.svg" alt="单词详情横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="occurrence" class="example" aria-labelledby="occurrence-heading">
+      <h2 id="occurrence-heading">课文原句</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/05e_passage_occurrence.md">Markdown 说明</a></figcaption>
+          <img src="mobile/05e_passage_occurrence.svg" alt="课文原句竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/05e_passage_occurrence_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/05e_passage_occurrence_wide.svg" alt="课文原句横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="portion-complete" class="example" aria-labelledby="portion-complete-heading">
+      <h2 id="portion-complete-heading">长文片段完成</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/05f_portion_complete.md">Markdown 说明</a></figcaption>
+          <img src="mobile/05f_portion_complete.svg" alt="长文片段完成竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/05f_portion_complete_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/05f_portion_complete_wide.svg" alt="长文片段完成横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="storage-other" class="example" aria-labelledby="storage-other-heading">
+      <h2 id="storage-other-heading">其他本地数据</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/08c_storage_other.md">Markdown 说明</a></figcaption>
+          <img src="mobile/08c_storage_other.svg" alt="其他本地数据竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/08c_storage_other_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/08c_storage_other_wide.svg" alt="其他本地数据横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="cache-article" class="example" aria-labelledby="cache-article-heading">
+      <h2 id="cache-article-heading">管理单篇缓存</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/08d_cache_article.md">Markdown 说明</a></figcaption>
+          <img src="mobile/08d_cache_article.svg" alt="管理单篇缓存竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/08d_cache_article_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/08d_cache_article_wide.svg" alt="管理单篇缓存横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="cache-slim" class="example" aria-labelledby="cache-slim-heading">
+      <h2 id="cache-slim-heading">确认精简缓存</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/08e_cache_slim.md">Markdown 说明</a></figcaption>
+          <img src="mobile/08e_cache_slim.svg" alt="确认精简缓存竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/08e_cache_slim_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/08e_cache_slim_wide.svg" alt="确认精简缓存横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="cache-clear" class="example" aria-labelledby="cache-clear-heading">
+      <h2 id="cache-clear-heading">确认清除解读</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/08f_cache_clear.md">Markdown 说明</a></figcaption>
+          <img src="mobile/08f_cache_clear.svg" alt="确认清除解读竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/08f_cache_clear_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/08f_cache_clear_wide.svg" alt="确认清除解读横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="cache-rebuild" class="example" aria-labelledby="cache-rebuild-heading">
+      <h2 id="cache-rebuild-heading">重新解析</h2>
+      <div class="pair">
+        <figure class="mobile">
+          <figcaption>竖屏 · <a href="notes/mobile/08g_cache_rebuild.md">Markdown 说明</a></figcaption>
+          <img src="mobile/08g_cache_rebuild.svg" alt="重新解析竖屏线稿" width="360" height="740" loading="lazy">
+        </figure>
+        <figure class="wide">
+          <figcaption>横屏 · <a href="notes/widescreen/08g_cache_rebuild_wide.md">Markdown 说明</a></figcaption>
+          <img src="widescreen/08g_cache_rebuild_wide.svg" alt="重新解析横屏线稿" width="1200" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+  </main>
+  <script>
+    const modeButtons = document.querySelectorAll('[data-mode-button]');
+    for (const button of modeButtons) {
+      button.addEventListener('click', () => {
+        document.body.dataset.mode = button.dataset.modeButton;
+        for (const choice of modeButtons) {
+          choice.setAttribute('aria-pressed', String(choice === button));
+        }
+      });
+    }
+  </script>
+</body>
+</html>

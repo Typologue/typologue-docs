@@ -1,0 +1,66 @@
+/* Typologue brand palette & typography overrides for MkDocs Material */
+
+:root,
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #5b5ce6;
+  --md-primary-fg-color--light: #7c7df0;
+  --md-primary-fg-color--dark: #4344c4;
+  --md-accent-fg-color: #5b5ce6;
+  --md-typeset-a-color: #4b4cd6;
+  --typologue-surface-border: rgba(24, 24, 38, 0.1);
+  --typologue-shot-shadow: 0 10px 28px rgba(24, 24, 48, 0.08);
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #6c6ef0;
+  --md-primary-fg-color--light: #8e90f5;
+  --md-primary-fg-color--dark: #4d4fd1;
+  --md-accent-fg-color: #8e90f5;
+  --md-typeset-a-color: #9b9df8;
+  --typologue-surface-border: rgba(255, 255, 255, 0.12);
+  --typologue-shot-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* Crisp CJK + Latin body typography */
+body,
+input {
+  font-family: "Inter", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans JP", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+}
+
+/* Clean rounded presentation for UI screenshots */
+.md-typeset img {
+  border-radius: 10px;
+  border: 1px solid var(--typologue-surface-border);
+  box-shadow: var(--typologue-shot-shadow);
+  margin: 0.5rem 0 1rem;
+  max-height: 760px;
+  width: auto;
+  max-width: 100%;
+}
+
+/* Keep tables readable on wide & narrow screens */
+.md-typeset table:not([class]) {
+  font-size: 0.78rem;
+  border-radius: 8px;
+}
+
+.md-typeset table:not([class]) th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Subtle header & code refinements */
+.md-typeset code {
+  border-radius: 4px;
+}
+
+.md-typeset h1 {
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+
+.md-typeset h2 {
+  border-bottom: 1px solid var(--typologue-surface-border);
+  padding-bottom: 0.3rem;
+}
