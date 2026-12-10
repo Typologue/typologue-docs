@@ -1,6 +1,6 @@
 site_name: Typologue 文档中心
 site_description: Typologue 离线优先多语种打字与阅读学习应用 — 使用说明、技术实现、自顶向下产品设计与验证文档
-docs_dir: .
+docs_dir: content
 site_dir: site
 use_directory_urls: true
 

@@ -4,7 +4,7 @@ Typologue 坚持本地优先与完全解耦的三仓架构：`app` 构建产物�
 
 ## 3.1 四类外部离线资源、语言包结构与原子安装事务
 
-`resources` 仓库按引擎 `resource_install::Kind` 的 4 种外部资源类型划分为顶层目录，各目录下再按语种或翻译方向组织：`language-packs/`（含 `definitions/{ja,en,ko,shared}/`、`sources/` 与 `builds/{multilingual,ja,en,ko}/`）、`language-models/`（离线 GGUF 语言模型）、`translation-models/`（按方向划分的 CTranslate2 模型）与 `speech-models/`（按语种划分的 Sherpa-ONNX 神经语音包）。
+`resources` 仓库按引擎 `resource_install::Kind` 的 4 种外部资源类型划分为顶层目录，各目录下再按语种或翻译方向组织：`language-packs/`（含 `definitions/{ja,en,ko,shared}/`、`sources/` 与 `builds/{multilingual,ja,en,ko}/`）、`language-models/`（离线 GGUF 语言模型）、`translation-models/`（按方向划分并由 Git LFS 托管的 CTranslate2 INT8 `.tar` 归档，含 `ja-en`、`en-zh-CN`、`ko-en` 与构建脚本 `scripts/build_translation_models.py`）与 `speech-models/`（按语种划分并由 Git LFS 托管的 Sherpa-ONNX VITS `.tar` 归档，含 `en` VCTK、`ko` Mimic 3 KSS 与构建脚本 `scripts/build_speech_models.py`）。
 
 语言包可按 `starter`（精简档，1,074 个文件，约 115.9 MB 资料 + 62.8 MB 语音）与 `expanded`（完整档，1,075 个文件，扩展全量词典与 Tatoeba 语料）或单语种包（如韩语交换包）从外部构建并打包为 `.typopack`，通过 `manifest.json` 声明每个载荷的路径、类型（`kind`）、精确字节数和 SHA-256 校验和。应用在未导入任何语言包时以空词典壳（`typologue-empty`）正常启动，支持直接导入用户文本、配置远端大模型并按需加载任意外部语言包（历史演进见 [CHANGELOG.md](../CHANGELOG.md)）。
 
