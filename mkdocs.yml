@@ -1,5 +1,8 @@
 site_name: Typologue Documentation
 site_description: Offline-first multilingual typing and reading study app — User Guide, Product Design, Technical Implementation, and Verification
+repo_url: https://github.com/Typologue
+repo_name: Typologue
+edit_uri: ""
 docs_dir: content
 site_dir: site
 use_directory_urls: true
@@ -143,6 +146,12 @@ extra_css:
 extra_javascript:
   - styles/mathjax.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Typologue
+      name: Typologue on GitHub
 
 nav:
   - Home: index.md

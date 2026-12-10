@@ -14,6 +14,10 @@ Typologue 是一款本地优先的打字与阅读语言学习软件，面向日�
 - [验证与进度](content/DEVELOPMENT_PROGRESS.zh.md)：功能进度矩阵、多平台实测验证报告与本地模型评测记录。
 - [变更日志](content/CHANGELOG.zh.md)：版本里程碑、语言包演进与已归档的历史设计。
 
-## 在线阅读
+## 在线阅读与项目仓库
 
 文档站点支持在右上角切换 **English** 与 **简体中文** 阅读全部章节。
+
+- GitHub 组织主页：[github.com/Typologue](https://github.com/Typologue)
+- 软件本体与安装包：[Typologue/typologue-app](https://github.com/Typologue/typologue-app)（[Releases 下载](https://github.com/Typologue/typologue-app/releases)）
+- 语言包与离线模型：[Typologue/typologue-resources](https://github.com/Typologue/typologue-resources)（[Releases 下载](https://github.com/Typologue/typologue-resources/releases)）

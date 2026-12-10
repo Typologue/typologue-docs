@@ -2,6 +2,8 @@
 
 Welcome to the Typologue documentation. Browse the User Guide, Product Design, Technical Implementation, Verification logs, and Changelog in **English** or **简体中文** using the language switcher in the top bar.
 
+All Typologue repositories are publicly hosted under [github.com/Typologue](https://github.com/Typologue): [typologue-app](https://github.com/Typologue/typologue-app) (application & installers), [typologue-resources](https://github.com/Typologue/typologue-resources) (language packs & offline models), and [typologue-docs](https://github.com/Typologue/typologue-docs) (documentation). Looking to install right away? Start with [Download and Install](guide/00_Download_and_Install.md).
+
 ## Documentation Map
 
 - [User Guide](guide/README.md): End-to-end learner manual illustrated with 47 up-to-date Web and Flutter screenshots, covering packless first-run startup, typing practice, lenient Japanese romaji, Focus Mode, review and mistakes, importing all four external offline resource kinds, remote LLM routing, scoped public-dictionary lookup, and backup/restore.

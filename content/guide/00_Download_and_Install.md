@@ -1,20 +1,30 @@
 # 00. Download and Install: Application and Offline Language Packs
 
+Typologue is published publicly under the [Typologue GitHub Organization](https://github.com/Typologue), organized into three independent repositories:
+
+| Repository | Purpose | Quick Links |
+| --- | --- | --- |
+| [Typologue/typologue-app](https://github.com/Typologue/typologue-app) | Application source code and 5-platform installers (Web & Flutter) | [Latest Release](https://github.com/Typologue/typologue-app/releases/latest) · [All Releases](https://github.com/Typologue/typologue-app/releases) · [CI Builds](https://github.com/Typologue/typologue-app/actions) · [Build Guide](https://github.com/Typologue/typologue-app#readme) |
+| [Typologue/typologue-resources](https://github.com/Typologue/typologue-resources) | Offline `.typopack` language packs, translation models, and neural speech packs | [Latest Release](https://github.com/Typologue/typologue-resources/releases/latest) · [All Releases](https://github.com/Typologue/typologue-resources/releases) · [Translation Models](https://github.com/Typologue/typologue-resources/tree/main/translation-models) · [Speech Models](https://github.com/Typologue/typologue-resources/tree/main/speech-models) |
+| [Typologue/typologue-docs](https://github.com/Typologue/typologue-docs) | Bilingual User Guide, Product Design, Technical Implementation, and Verification | [GitHub Repository](https://github.com/Typologue/typologue-docs) |
+
 Typologue distributes the **application** and **offline language resources** separately. The installer stays lightweight and ships without bundled corpora or language packs: you can paste text or import an article immediately after launch, and download official language packs, offline translation models, or neural speech voices whenever you need them.
 
 ## 1. Download and Install the Application
 
-Download the package for your platform from the official application repository:
+Download the release package for your platform from [Typologue/typologue-app](https://github.com/Typologue/typologue-app):
 
-- Official releases: [Typologue App Releases (GitHub)](https://github.com/Typologue/typologue-app/releases)
-- Latest CI build artifacts: [Typologue App Actions (GitHub)](https://github.com/Typologue/typologue-app/actions)
+- Latest stable or preview release: [typologue-app/releases/latest](https://github.com/Typologue/typologue-app/releases/latest)
+- Browse all versions and checksums (`SHA256SUMS`): [typologue-app/releases](https://github.com/Typologue/typologue-app/releases)
+- Latest automated CI builds across all 5 platforms: [typologue-app/actions](https://github.com/Typologue/typologue-app/actions)
+- Building from source: [typologue-app README](https://github.com/Typologue/typologue-app#readme)
 
 ### Choosing Between Web and Flutter Editions
 
 Every platform ships both **Web** and **Flutter** editions with identical features and the same shared Rust engine:
 
-- **Web edition (recommended for most learners)**: Smaller download size and native desktop font rendering.
-- **Flutter edition**: Pixel-consistent rendering across desktop and mobile platforms.
+- Web edition (recommended for most learners): Smaller download size and native desktop font rendering.
+- Flutter edition: Pixel-consistent rendering across desktop and mobile platforms.
 
 ### Platform Installation Guide
 
@@ -26,6 +36,12 @@ Every platform ships both **Web** and **Flutter** editions with identical featur
 | Linux / Cross-Desktop Browser Mode | `Typologue-browser-web-*.tar` | No desktop GUI runtime required. Extract and run `node typologue/launch.mjs`, then open the printed loopback URL (`127.0.0.1`) in Chrome or Firefox. |
 | Android (11+ / ARM64) | `Typologue_*_aarch64-web.apk` / `-flutter.apk` | Transfer to your phone or tablet and install. Supports both Bluetooth/USB physical keyboards and virtual IMEs. |
 | iOS / iPadOS (ARM64) | `Typologue_*_arm64-web.ipa` / `-flutter.ipa` | Sideload with your own signing certificate or sign and install locally via Xcode. |
+
+Optional checksum verification before installing (using `SHA256SUMS` from the same release):
+
+```bash
+sha256sum -c --ignore-missing SHA256SUMS
+```
 
 Example for Linux portable browser mode:
 
@@ -42,22 +58,24 @@ Offline language packs add curated graded lessons, complete public-domain litera
 
 ### Step 1: Download a Language Pack
 
-Download a `.typopack` archive and its `SHA256SUMS` file from the official resources repository:
+Download a `.typopack` archive and its `SHA256SUMS` file from [Typologue/typologue-resources](https://github.com/Typologue/typologue-resources):
 
-- Language pack releases: [Typologue Resources Releases (GitHub)](https://github.com/Typologue/typologue-resources/releases)
+- Latest resource release (`.typopack` packs + model archives): [typologue-resources/releases/latest](https://github.com/Typologue/typologue-resources/releases/latest)
+- All resource releases: [typologue-resources/releases](https://github.com/Typologue/typologue-resources/releases)
+- Pack definitions and reproducible compiler scripts (if you prefer building packs locally): [language-packs/definitions](https://github.com/Typologue/typologue-resources/tree/main/language-packs/definitions) · [scripts](https://github.com/Typologue/typologue-resources/tree/main/scripts)
 
 Choose the edition that fits your needs:
 
 | Edition | Typical Size | Contents and Recommended Audience |
 | --- | --- | --- |
-| `typologue-starter-*.typopack` (recommended) | ~170–180 MB | 14 curated lessons across Japanese, English, and Korean, 2 complete public-domain Japanese works, core offline dictionaries, lenient Japanese romaji rules, and lesson audio. Best for most learners. |
-| `typologue-expanded-*.typopack` | ~840–850 MB | Everything in `starter` plus complete full-size offline dictionaries and the searchable Tatoeba parallel sentence corpus for advanced lookup. |
+| `typologue-starter.typopack` (recommended) | ~170–180 MB | 14 curated lessons across Japanese, English, and Korean, 2 complete public-domain Japanese works, core offline dictionaries, lenient Japanese romaji rules, and lesson audio. Best for most learners. |
+| `typologue-expanded.typopack` | ~840–850 MB | Everything in `starter` plus complete full-size offline dictionaries and the searchable Tatoeba parallel sentence corpus for advanced lookup. |
 | Single-language exchange packs (for example `typologue-korean-starter-*.typopack`) | ~12 MB+ | Dictionary and starter lessons for a single target language to minimize disk usage. |
 
 Optionally verify the download checksum before importing:
 
 ```bash
-sha256sum -c SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS
 ```
 
 ### Step 2: Import Inside Typologue
@@ -73,9 +91,9 @@ sha256sum -c SHA256SUMS
 
 Beyond language packs, Typologue supports three optional offline model families, all managed through **Resources -> Import resource**:
 
-- **Dedicated offline translation models (`TranslationModel`, `.tar`)**: Hosted via Git LFS under [typologue-resources/translation-models](https://github.com/Typologue/typologue-resources/tree/main/translation-models) (`ja-en`, `en-zh-CN`, and `ko-en` INT8 CTranslate2 archives, ~83–86 MB each). Pair with a local CTranslate2 runner to translate arbitrary sentences offline without a large language model.
-- **Offline neural speech packs (`SpeechModel`, `.tar`)**: Hosted via Git LFS under [typologue-resources/speech-models](https://github.com/Typologue/typologue-resources/tree/main/speech-models) (English VCTK and Korean Mimic 3 KSS Sherpa-ONNX VITS archives, ~64–77 MB each). When no neural voice is installed, Typologue automatically falls back to packaged audio or OS system voices.
-- **Local language models (`LanguageModel`, GGUF)**: Enables completely offline passage overviews, contextual sense disambiguation, and contextual grammar suggestions (Qwen2.5-1.5B or Qwen3-4B Q4_K_M recommended). Fetch and package weights with the scripts in `typologue-resources`, or configure an optional remote LLM API / provider subscription under **Settings -> Remote Models** instead (see [03. Import Content, Resources, Remote Models, and Backup](03_Import_Resources_Settings_and_Backup.md)).
+- Dedicated offline translation models (`TranslationModel`, `.tar`): Download directly from [typologue-resources/releases](https://github.com/Typologue/typologue-resources/releases) or via Git LFS under [typologue-resources/translation-models](https://github.com/Typologue/typologue-resources/tree/main/translation-models) (`ja-en`, `en-zh-CN`, and `ko-en` INT8 CTranslate2 archives, ~83–86 MB each). Pair with a local CTranslate2 runner to translate arbitrary sentences offline without a large language model.
+- Offline neural speech packs (`SpeechModel`, `.tar`): Download directly from [typologue-resources/releases](https://github.com/Typologue/typologue-resources/releases) or via Git LFS under [typologue-resources/speech-models](https://github.com/Typologue/typologue-resources/tree/main/speech-models) (English VCTK and Korean Mimic 3 KSS Sherpa-ONNX VITS archives, ~64–77 MB each). When no neural voice is installed, Typologue automatically falls back to packaged audio or OS system voices.
+- Local language models (`LanguageModel`, GGUF): Enables completely offline passage overviews, contextual sense disambiguation, and contextual grammar suggestions (Qwen2.5-1.5B or Qwen3-4B Q4_K_M recommended). Fetch and package weights using [typologue-resources/scripts/fetch.py](https://github.com/Typologue/typologue-resources/blob/main/scripts/fetch.py) and [typologue-resources README](https://github.com/Typologue/typologue-resources#download-and-run-local-models), or configure an optional remote LLM API / provider subscription under **Settings -> Remote Models** instead (see [03. Import Content, Resources, Remote Models, and Backup](03_Import_Resources_Settings_and_Backup.md)).
 
 ## Next Step
 

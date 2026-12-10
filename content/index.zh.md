@@ -2,6 +2,8 @@
 
 欢迎查阅 Typologue 完整文档。本站提供与当前软件一致的使用说明、产品设计、技术实现、实测验证与变更日志，可通过右上角语言切换器在 **简体中文** 与 **English** 之间自由切换。
 
+Typologue 全部仓库均公开托管于 [github.com/Typologue](https://github.com/Typologue)：[typologue-app](https://github.com/Typologue/typologue-app)（软件本体与安装包）、[typologue-resources](https://github.com/Typologue/typologue-resources)（离线语言包与模型）与 [typologue-docs](https://github.com/Typologue/typologue-docs)（文档）。如需立即安装，请直接查看 [下载与安装](guide/00_Download_and_Install.md)。
+
 ## 文档导航
 
 - [使用说明](guide/README.md)：面向学习者的完整操作手册，配有 47 张最新 Web 与 Flutter 实机界面截图，覆盖无包冷启动、打字练习、日语宽容罗马音、专注模式、回顾复习、4 类外部离线资源导入、远端大模型路由、本地联网公开辞典与备份恢复。
