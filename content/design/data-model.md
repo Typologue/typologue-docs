@@ -1,6 +1,6 @@
 # Data Model
 
-Typologue separates raw article text, linguistic tokenization and readings, executable typing plans, and personal study records into distinct immutable or versioned layers. Because each layer has its own stable identity, editing a custom article, changing reference languages, or updating a language pack never corrupts an unfinished typing session or orphans saved notes.
+Typologue separates raw article text, linguistic tokenization and readings, executable typing plans, and personal study records into distinct immutable or versioned layers designed for any target language and writing system. Because each layer has its own stable identity, editing a custom article, changing reference languages, or updating a language pack never corrupts an unfinished typing session or orphans saved notes.
 
 ## Core Identifiers and Coordinates
 

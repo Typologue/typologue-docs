@@ -56,7 +56,7 @@ A fresh Typologue installation starts cleanly with an empty in-memory resource s
 
 ### 1. Portable Language Packs (`.typopack`)
 
-A `.typopack` archive is an uncompressed `USTAR` tar archive starting with a UTF-8 `manifest.json` (`schemaVersion: 1`) that declares the pack `id`, positive integer `revision`, supported `{id, target, reference}` study tracks, publisher `sources` (with attribution, licenses, and optional `discoverGroup` sharing a Discover filter pill across multi-lesson courses), optional `lessonSequences` (linking multi-lesson courses for `Next Lesson`), and every payload file's exact byte size and lower-case `SHA-256` digest:
+A `.typopack` archive is a language-agnostic uncompressed `USTAR` tar archive starting with a UTF-8 `manifest.json` (`schemaVersion: 1`) that declares the pack `id`, positive integer `revision`, supported `{id, target, reference}` BCP 47 study tracks for any target and reference languages, publisher `sources` (with attribution, licenses, and optional `discoverGroup` sharing a Discover filter pill across multi-lesson courses), optional `lessonSequences` (linking multi-lesson courses for `Next Lesson`), and every payload file's exact byte size and lower-case `SHA-256` digest (script-specific payloads such as `morphology` and `romaji` are optional modules included only for languages that need them):
 
 | Payload Kind | Path inside Pack | Contents |
 | --- | --- | --- |
@@ -88,9 +88,9 @@ Per-language `USTAR` archives (`en` VCTK, `ko` Mimic 3 KSS, ~64–77 MB each) co
 
 ## Open Linguistic Data and Public Feed Sources
 
-All dictionaries, corpora, and default feeds (`app/shared/configs/rss_sources.json`) use open licenses or learner-fetched public endpoints with zero commercial API fees:
+All dictionaries, corpora, and default feeds (`app/shared/configs/rss_sources.json`) use open licenses or learner-fetched public endpoints with zero commercial API fees. During development, we built and experimentally verified reference packs around Japanese, English, and Korean, while keeping the `.typopack` / `dictionary.jsonl`, `OPUS-MT`, `Sherpa-ONNX`, and RSS/Atom pipelines open to any language:
 
 - Japanese: `JMdict` / `Tomoshi` and `KANJIDIC2` (`EDRDG`, `CC BY-SA 4.0`), `KanjiVG` (`CC BY-SA 3.0`), `IPADIC 2.7.0` (`Lindera`), `OpenJLPT`, public-domain `Aozora Bunko` classics (*I Am a Cat* by Natsume Soseki — 11 chapters, 9,106 sentences, 318,338 non-whitespace characters with 100% verified kanji readings — and *The Cat Office* by Kenji Miyazawa — 221 sentences, 6,210 characters) alongside two original Japanese cafe dialogues, plus `NHK News` official RSS, `Yahoo! Japan News` RSS, and Japanese `Wikipedia Featured` Atom feeds.
 - English: `ECDICT` (`MIT`), `Princeton WordNet 3.1` (`BSD`), `CMU Pronouncing Dictionary`, six consecutive `VOA Learning English` Level 1 dialogues with original conversation recordings, plus `BBC News`, `NPR`, and English `Wikipedia Featured` Atom feeds.
 - Korean: National Institute of Korean Language `KRDict` (`CC BY-SA 2.0 KR`, beginner subset in `starter` and full ordinary headwords with inflections and publisher grades in `expanded`, across English, Simplified Chinese, and Japanese glosses), original polite-register Korean dialogues, plus `Yonhap News` RSS, `Hankyoreh` RSS, `KBS WORLD Radio` Korean news RSS, and Korean `Wikipedia` reviewed featured articles fetched via the `MediaWiki` category API (`wikipedia_category`, importing the clean article lead).
-- Bilingual examples and future language expansion: `Tatoeba` (`CC BY 2.0 FR`) sentence pairs in the expanded pack, with `Kaikki.org` pre-parsed `Wiktionary` JSONL dumps retained as the open lexical path for future languages.
+- Bilingual examples and adding new languages: `Tatoeba` (`CC BY 2.0 FR`) sentence pairs in the expanded pack, paired with `Kaikki.org` pre-parsed `Wiktionary` JSONL dumps, `OPUS-MT` directional checkpoints, and `Sherpa-ONNX` VITS / `eSpeak NG` voices as the standard open resource stack for packaging French, German, Spanish, Russian, and other target languages into `.typopack` and `.tar` archives.

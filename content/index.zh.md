@@ -1,6 +1,6 @@
 # Typologue 文档
 
-Typologue 是一款本地优先的日语、英语与韩语打字阅读学习软件。你随时可以通过页面右上角的语言切换器在简体中文与 English 之间切换。
+Typologue 是一款面向各类语言的本地优先打字阅读学习软件（开发阶段率先以英语、日语和韩语开展实验并提供了配套语言包）。你随时可以通过页面右上角的语言切换器在简体中文与 English 之间切换。
 
 Typologue 全部仓库均开源托管于 [github.com/Typologue](https://github.com/Typologue)：[typologue-app](https://github.com/Typologue/typologue-app)（软件本体与各平台安装包）、[typologue-resources](https://github.com/Typologue/typologue-resources)（离线语言包、翻译模型与语音包）以及 [typologue-docs](https://github.com/Typologue/typologue-docs)（双语文档）。如果想马上安装体验，请直接阅读 [下载与安装](guide/00_Download_and_Install.md)。
 

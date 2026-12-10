@@ -2,7 +2,7 @@ English | [简体中文](README.zh.md)
 
 # Typologue Documentation
 
-Typologue is a local-first typing and reading app for learning Japanese, English, and Korean. You read original books, situational dialogues, and articles by typing them sentence by sentence, with readings, dictionary lookup, grammar explanations, offline speech, and personal notes right beside the text.
+Typologue is a local-first foreign-language typing and reading app built for learners of any language through modular offline language packs (with initial experiments and packs covering English, Japanese, and Korean). You read original books, situational dialogues, and articles by typing them sentence by sentence, with readings, dictionary lookup, grammar explanations, offline speech, and personal notes right beside the text.
 
 All documentation is available in both English and Simplified Chinese.
 

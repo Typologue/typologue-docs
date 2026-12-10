@@ -56,7 +56,7 @@ Typologue 由三个彼此独立的公开仓库组成——软件本体 `typologu
 
 ### 1. 便携语言包（`.typopack`）
 
-`.typopack` 是以 UTF-8 `manifest.json`（`schemaVersion: 1`）开头的未压缩 `USTAR` 归档文件。清单声明语言包 `id`、正整数 `revision`、支持的 `{id, target, reference}` 学习语向、带有署名与许可证的 `sources`（支持通过 `discoverGroup` 将多节系列课归入同一个发现页筛选标签）、可选的连续课程序列 `lessonSequences`（驱动完成页的`下一课`跳转），以及包内每个文件的精确字节数和小写 `SHA-256` 校验值：
+`.typopack` 是与具体语种无关的未压缩 `USTAR` 归档文件，以 UTF-8 `manifest.json`（`schemaVersion: 1`）开头。清单声明语言包 `id`、正整数 `revision`、任意 BCP 47 目标语与参考语组合的 `{id, target, reference}` 学习语向、带有署名与许可证的 `sources`（支持通过 `discoverGroup` 将多节系列课归入同一个发现页筛选标签）、可选的连续课程序列 `lessonSequences`（驱动完成页的`下一课`跳转），以及包内每个文件的精确字节数和小写 `SHA-256` 校验值（其中 `morphology` 与 `romaji` 等特定文字模块均为按需选配项）：
 
 | 载荷类型 | 包内相对路径 | 具体内容 |
 | --- | --- | --- |
@@ -88,9 +88,9 @@ Typologue 由三个彼此独立的公开仓库组成——软件本体 `typologu
 
 ## 开源词典、公版语料与公开订阅来源
 
-所有离线语言数据与默认资讯源（`app/shared/configs/rss_sources.json`）均来自开源词典、公版作品或免费公开接口，无任何商业 API 抽成：
+所有离线语言数据与默认资讯源（`app/shared/configs/rss_sources.json`）均来自开源词典、公版作品或免费公开接口，无任何商业 API 抽成。开发阶段率先围绕日语、英语与韩语构建并实验验证了参考资源包，同一套 `.typopack` / `dictionary.jsonl`、`OPUS-MT`、`Sherpa-ONNX` 与公开订阅管线可直接用于打包任意语种：
 
 - 日语：`JMdict` / `Tomoshi` 与 `KANJIDIC2`（`EDRDG`，`CC BY-SA 4.0`）、`KanjiVG`（`CC BY-SA 3.0`）、`IPADIC 2.7.0`（`Lindera`）、`OpenJLPT`、青空文库完整公版名著（夏目漱石《我是猫》全 11 章 9,106 句 318,338 非空白字符、宫泽贤治《猫事务所》221 句 6,210 字符，全部汉字读音经三轮校订实现 100% 键位覆盖）与两节原创咖啡馆情景对话，以及 `NHK News` 官方 RSS、`Yahoo! Japan News` RSS 与日文维基百科精选条目 Atom 源。
 - 英语：`ECDICT`（`MIT`）、`Princeton WordNet 3.1`（`BSD`）、`CMU Pronouncing Dictionary`、连续 6 课 `VOA Learning English` Level 1 情景对话及原声录音，以及 `BBC News`、`NPR` 与英文维基百科精选条目 Atom 源。
 - 韩语：韩国国立国语院《韩国语基础辞典》`KRDict`（`CC BY-SA 2.0 KR`，入门包收录初级词条、扩展包收录全部常规词头及活用词形与出版方等级，覆盖英、简中、日三语对应释义）、原创礼貌体日常会话，以及韩联社（`Yonhap`）RSS、韩民族日报（`Hankyoreh`）RSS、`KBS WORLD Radio` 韩文新闻 RSS 与通过 `MediaWiki` 分类接口（`wikipedia_category`）抓取导言段落的韩文维基百科典范条目。
-- 双语例句与多语种扩展路径：扩展语言包收录 `Tatoeba`（`CC BY 2.0 FR`）双语对齐例句库，并预留 `Kaikki.org` 预解析 `Wiktionary` JSONL 数据作为后续新增语种的开放词典来源。
+- 双语例句与更多语种扩展：扩展语言包收录 `Tatoeba`（`CC BY 2.0 FR`）双语对齐例句库，并结合 `Kaikki.org` 预解析 `Wiktionary` JSONL 词表、各语向 `OPUS-MT` 模型以及 `Sherpa-ONNX` VITS / `eSpeak NG` 语音作为通用开源资源栈，无需改动应用架构即可封装法语、德语、西班牙语、俄语等各类目标语言的 `.typopack` 与 `.tar` 资源包。

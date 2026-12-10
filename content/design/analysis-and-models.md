@@ -1,6 +1,6 @@
 # Text Analysis and Models
 
-Typing and reading in Typologue never depend on an AI model being installed or online. Base tokenization, readings, dictionary definitions, and grammar matching run immediately from deterministic local rules and SQLite indexes; dedicated neural translation, small local language models, allowlisted public dictionary lookup, and third-party remote LLMs layer on top asynchronously whenever you enable them.
+Typing and reading in Typologue never depend on an AI model being installed or online. Across any target language, base tokenization, readings, dictionary definitions, and grammar matching run immediately from deterministic local rules and SQLite indexes provided by the installed `.typopack` language pack (with built-in Unicode whitespace/punctuation segmentation when no pack is installed, and deep morphological rules verified first on Japanese, Korean, and English during development); dedicated neural translation, small local language models, allowlisted public dictionary lookup, and third-party remote LLMs layer on top asynchronously whenever you enable them.
 
 ## Layered Reading Assistance and Scheduling
 
@@ -9,7 +9,7 @@ Typing and reading in Typologue never depend on an AI model being installed or o
 | Typing, readings, and romaji/jamo hints | In-memory typing state machine, `Lindera` IPADIC Japanese tokenizer, Hangul jamo splitter, and pack-embedded lenient romaji rules | Optional remote structured segmentation on complex newly imported prose, or on-demand spelling/reading resolution for unindexed words |
 | Long-text portion stopping point | Whole-sentence boundary scorer favoring chapter and paragraph ends within $\pm 15\%$ of daily target | Local model selection among up to 6 eligible sentence-end candidates (`1,200` UTF-8 bytes of nearby excerpts, `6.5 s` deadline) |
 | Word lookup and character reference | Indexed SQLite dictionaries (`JMdict`, `Tomoshi`, `ECDICT`, `WordNet 3.1`, `CMUdict`, `KRDict`) + bundled `KanjiVG` & `KANJIDIC2` (`< 5 ms` hot lookup) | Contextual sense selection among competing dictionary entries, short usage notes (`<= 40` chars), and optional allowlisted public dictionary lookup for idioms and neologisms |
-| Grammar explanations | Token-sequence and FTS5 trigram matching against versioned Japanese, Korean, and English construction and expression catalogs | Concise sentence-specific explanation (`<= 96` chars) anchored to the matched span, plus on-demand comparison suggestions within $\pm 4$ sentences |
+| Grammar explanations | Token-sequence and FTS5 trigram matching against versioned construction and expression catalogs in the language pack (verified on Japanese, Korean, and English catalogs) | Concise sentence-specific explanation (`<= 96` chars) anchored to the matched span, plus on-demand comparison suggestions within $\pm 4$ sentences |
 | Sentence translation | Authored/corpus translation -> dedicated quantized `OPUS-MT` (`CTranslate2` INT8, ~85 MB per direction) | Fact-checked local GGUF translation or user-configured remote LLM translation |
 | Lesson or portion summary | Authored summary bundled with language-pack lessons | One-sentence summary with cited source-line numbers and up to two reference-language translations |
 
@@ -33,7 +33,7 @@ Benchmarking `Qwen2.5-0.5B`, `Qwen2.5-1.5B`, and `Qwen3-4B` (`Q4_K_M` GGUF on CP
 
 ### Versioned `harness/` Assets Inside `.typopack`
 
-All local-model rules ship inside `.typopack` archives under `harness/` (`kind: "harness"`, SHA-256 verified, with built-in defaults for older packs) so linguistic cues evolve via language-pack updates without rebuilding the app:
+All local-model rules ship inside `.typopack` archives under `harness/` (`kind: "harness"`, SHA-256 verified, with built-in defaults for older packs) so new target languages and linguistic cues can be added or refined via language-pack updates without rebuilding the app:
 
 - `model-profiles.json`: Detects model chat templates from GGUF metadata (`chatml`, `gemma`, `llama3`, `phi`) and assigns capability tiers — `sub_1b` (`< 1B`, fallback translation behind `OPUS-MT` only), `compact_2b` (`1–2.5B`, default mobile/laptop tier for 1-token WSD, fact-checked translation, and reading-pinned glosses), and `standard_4b` (`3–8B`, desktop tier adding contextual grammar notes and article overviews).
 - `wsd-cues.json`: Declarative token, POS, inflection, and collocation rules (such as `-てくれる` benefactive cues, `鍵をかける` collocations, English `do/does/did not` verb cues, and Korean `-고 싶다` / `-지 말다` stem prioritization) emitting `<= 80`-char prompts or exact sense overrides.

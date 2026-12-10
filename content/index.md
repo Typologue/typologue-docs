@@ -1,6 +1,6 @@
 # Typologue Documentation
 
-Typologue is a local-first typing and reading app for learning Japanese, English, and Korean. Switch between English and 简体中文 at any time using the language selector in the top bar.
+Typologue is a local-first foreign-language typing and reading app designed for learning any language, with initial experiments and offline packs covering English, Japanese, and Korean. Switch between English and 简体中文 at any time using the language selector in the top bar.
 
 All project repositories are hosted publicly under [github.com/Typologue](https://github.com/Typologue): [typologue-app](https://github.com/Typologue/typologue-app) (application and installers), [typologue-resources](https://github.com/Typologue/typologue-resources) (language packs and offline models), and [typologue-docs](https://github.com/Typologue/typologue-docs) (documentation). Ready to install? Start with [Download and Install](guide/00_Download_and_Install.md).
 

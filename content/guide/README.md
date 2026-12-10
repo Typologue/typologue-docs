@@ -8,7 +8,7 @@ Typologue adapts its layout automatically to your screen width: desktop and land
 
 ![Typologue My Practice workspace](../screenshots/web-practice-wide.png)
 
-- Practice: Your home workspace, showing your active `Continue studying` checkpoint, `Studied articles` for review, `Available passages`, full-length works, and a shortcut to `Mistake Words`, with a learning-language switcher (`Japanese`, `English`, `Korean`) in the top right.
+- Practice: Your home workspace, showing your active `Continue studying` checkpoint, `Studied articles` for review, `Available passages`, full-length works, and a shortcut to `Mistake Words`, with a learning-language switcher in the top right (`Japanese`, `English`, and `Korean` in the current starter pack, or any language from your installed `.typopack` packs).
 - Discover: Browse graded short lessons, public-domain books, and public RSS/Atom feeds with search and source filters, or add pasted text, `.txt` / `.md` files, `.epub` books, and public web articles via `Import text`.
 - Favorites: Review your saved words, grammar constructions, sentences, and study notes in one place and jump straight back to any source sentence.
 - Resources: Import and switch `.typopack` language packs, offline translation models, neural voices, and local language models, or open `Storage` to inspect disk usage and clean caches.
