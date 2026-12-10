@@ -19,8 +19,8 @@
 | 按场景分配模型 | [模型路由](04v_model_routing_wide.md)。 |
 | 返回 | 来源页面。 |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 在单行清晰易扫的列表项中展示每条配置的名称、接口协议、默认模型、思考深度设置以及非机密凭证状态。切勿显示原始 API 密钥或 OAuth 令牌。
 
-[远端 LLM 提供商与结构化输出](../../../subsystems/remote-llm-and-routing.md) · [引擎协议](../../../architecture/engine-protocol.md#7-remote-llm-profiles-subscription-auth-and-per-task-routing-operations)
+[远端 LLM 提供商与结构化输出](../../../analysis-and-models.md) · [引擎协议](../../../engine-protocol.md)

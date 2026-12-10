@@ -25,12 +25,12 @@
 | 管理文章缓存 | [文章缓存](08_analysis_cache_wide.md) |
 | 查看文章缓存行 | [管理单篇缓存](08d_cache_article_wide.md) |
 | 查看其他本地数据 | [其他本地数据](08c_storage_other_wide.md) |
-| 返回 | [来源页面](../../README.md#shared-navigation-and-overlays)。返回离线资源目录或设置入口页面。 |
+| 返回 | [来源页面](../../README.md)。返回离线资源目录或设置入口页面。 |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 在同一概览下将资源项与文章缓存分列显示。
 
 为每一项使用一致的十进制单位标明大小。使用按比例分段进度条，并在图例中展示名称与容量。确保小占比分类清晰可读，且共享字节只计入一次。
 
-[存储管理](../../../product/vision-and-prd.md#331-storage-management) · [存储空间统计](../../../architecture/storage-and-backup.md#7-storage-inventory-and-size-accounting)
+[存储管理](../../../study-and-interface.md) · [存储空间统计](../../../storage-and-backup.md)

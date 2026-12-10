@@ -9,7 +9,7 @@ Edit shared preferences and the selected Japanese learning profile.
 - From [选择学习语言](04e_learning_language.md) via `日语（设置）`.
 - From [日语输入方式](04g_japanese_input.md) via `选择模式 / 取消`.
 
-This view belongs to the app’s [shared navigation](../../README.md#shared-navigation-and-overlays).
+This view belongs to the app’s [shared navigation](../../README.md).
 
 | Control or event | Destination and behavior |
 | --- | --- |
@@ -26,7 +26,7 @@ This view belongs to the app’s [shared navigation](../../README.md#shared-navi
 | 语言包与模型 | [离线资源](03_resource_manager.md) |
 | 输入方式 | [日语输入方式](04g_japanese_input.md) |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Use the shared content labels `语法` and `单词` wherever the analysis switches are shown.
 
@@ -34,4 +34,4 @@ Show Japanese-specific options above common settings and the three bottom action
 
 Kana and romaji help determine how to type kanji. Preserve on-demand reading when inline hints are off, and apply matcher changes through a new input plan.
 
-[Preferences and configuration](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [Preference and backup contracts](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[Preferences and configuration](../../../study-and-interface.md) · [Local storage and backup](../../../storage-and-backup.md)

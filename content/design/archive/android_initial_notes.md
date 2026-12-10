@@ -1,51 +1,41 @@
-# Procedural Archive: Initial Android-Specific Architecture and Low-Level Optimizations
+# Archived Notes: Early Android Platform Explorations
 
-This archive preserves the `Android`-specific technical decisions, SDK choices, and mobile hardware optimizations from the initial single-platform design draft (`../design-draft/language-typing-learn/langtype-android-design-pack/`) and container setup notes (`../../environments/SETUP.md`). Even as the project targets five platforms (`Windows`, `Linux`, `macOS`, `Android`, `iOS`), these notes serve as an engineering reference whenever tuning the `Android` backend trait or building `Android`-native modules.
+This archive preserves Android-specific engineering notes from early mobile prototyping before Typologue expanded to all five target platforms (`Windows`, `Linux`, `macOS`, `Android`, and `iOS`). While the primary runtime now shares one Rust core and selectable Web / Flutter frontends across platforms, these hardware and SDK options remain useful references when tuning Android traits or low-memory mobile builds.
 
----
+## Early Android Client Candidates
 
-## 1. Original `Android`-First Stack Options (Historical Context)
+Before adopting a unified five-platform `Tauri v2` + Rust core architecture, three Android-first client stacks were evaluated:
 
-In the initial `Android`-only exploration, three `Android` client stacks were evaluated prior to adopting the five-platform shared responsive UI strategy:
+- `Kotlin + Jetpack Compose`: Direct access to JVM `Kuromoji` (`com.atilika.kuromoji:kuromoji-ipadic`), `Google ML Kit On-Device Translation`, `android.speech.tts.TextToSpeech`, and `llama.cpp` over JNI with zero cross-platform UI bridge overhead, at the cost of maintaining separate desktop and iOS codebases.
+- `Flutter` (`Dart` + native FFI): Evaluated for consistent high-frame-rate custom CJK reading layout across mobile devices, and retained today as one of Typologue's two selectable frontends.
+- `Capacitor + Web UI`: Evaluated for reusing web typing state machines and HTML `<ruby>` layout, which later evolved into `Tauri v2` (`Rust` + `WebView` / loopback `127.0.0.1` server) to cover all five desktop and mobile platforms in one workspace.
 
-- `Kotlin + Jetpack Compose` (original `Android`-only primary pick): Directly consumed `JVM` `Kuromoji` (`com.atilika.kuromoji:kuromoji-ipadic`), `Google ML Kit On-Device Translation`, `android.speech.tts.TextToSpeech`, and `llama.cpp` via `Android` `JNI` with zero cross-language UI bridge overhead.
-- `Flutter` (`Dart` + `MethodChannel` / `FFI`): Evaluated for fast custom typography painting and cross-mobile reuse.
-- `Capacitor + React / Vue`: Evaluated for reusing `Web` typing state-machine patterns (`Qwerty Learner` / `Monkeytype`), which subsequently evolved into the stronger cross-platform `Tauri v2` (`Rust` + `WebView` / `Local HTTP`) candidate for covering `Windows`, `Linux`, `macOS`, `Android`, and `iOS` simultaneously.
+## Valuable Android-Specific Optimizations
 
----
+### Low-Thermal On-Device Translation (`Google ML Kit`)
 
-## 2. Valuable `Android` Low-Level Optimizations Retained as Platform Traits
+Running unquantized neural translation continuously on mid-range phone SoCs can trigger thermal throttling. While Typologue's portable cross-platform translation path uses `CTranslate2` INT8 `OPUS-MT` archives, Android's `TranslationProvider` boundary can optionally delegate to `Google ML Kit On-Device Translation` (~30 MB per language pack via Google Play Services / `NNAPI`) for near-zero thermal cost on storage-constrained phones (noting that non-English pairs pivot through English and should be benchmarked on `ja-zh` and `ko-zh`).
 
-### 2.1 Zero-Thermal On-Device Translation (`Google ML Kit`)
+### Zero-Footprint Default Speech (`android.speech.tts.TextToSpeech`)
 
-- Why it matters on phones: Continuous neural machine translation on mid-range mobile SoCs can cause CPU throttling if run unquantized. `Google ML Kit On-Device Translation` uses compact $\approx 30\text{ MB}$ language packs optimized via Google Play Services / `NNAPI` delegates, translating sentences offline in milliseconds with negligible battery drain or heat.
-- How to leverage in cross-platform builds: While `Windows`, `Linux`, `macOS`, and `iOS` use the portable `ONNX Runtime` / `CTranslate2` (`MarianMT` / `OPUS-MT` `INT8`) translation engine, the `Android` backend implementation of `TranslationProvider` can optionally delegate to `ML Kit` via `JNI` to save storage and thermals on memory-constrained phones.
+Android's built-in `TextToSpeech` service uses system-installed offline English, Japanese, and Korean voices without adding a single megabyte to the APK, supporting both slower learner playback (`0.85x`) and natural speed (`1.0x`). Typologue uses `android.speech.tts.TextToSpeech` as the zero-download default on Android and treats imported `Sherpa-ONNX` VITS archives (`50–80 MB`) as an optional neural-voice upgrade.
 
-### 2.2 Zero-Footprint Offline Speech (`android.speech.tts.TextToSpeech`)
+### Mobile RAM Tiers and `ARMv8` Quantization
 
-- Why it matters on phones: `Android` ships a built-in system `TextToSpeech` service backed by downloadable offline Google voice packs for English, Japanese, and Korean at zero APK/bundle size cost, supporting speech-rate scaling (`0.85x` learner rate vs. `1.0x` natural rate).
-- How to leverage in cross-platform builds: Expose `android.speech.tts.TextToSpeech` as the zero-download default `TtsProvider` on `Android`, with `Sherpa-ONNX` (`Piper` / `VITS` / `Kokoro`, $50\text{--}80\text{ MB}$) offered as an optional high-naturalness neural voice upgrade unified across all five platforms.
+- Memory-aware model sizing: Devices with $\ge 8\text{ GB}$ RAM fit `Qwen2.5-1.5B-Instruct` (`GGUF` `Q4_K_M`, ~1.12 GB on disk, ~1.8 GiB peak RSS), whereas $4\text{--}6\text{ GB}$ RAM phones require tighter memory budgets (such as dedicated `85 MB` `OPUS-MT` translation models and eager `30 s` idle / `onTrimMemory` unloading so Android's Low Memory Killer Daemon `lmkd` never terminates the foreground app).
+- `ARM` SIMD compilation: `arm64-v8a` `llama.cpp` builds enable `ARM NEON`, `dotprod`, and `i8mm` instructions, with optional `Vulkan` compute evaluation for Qualcomm Adreno and ARM Mali GPUs.
 
-### 2.3 Mobile `RAM` & `ARMv8` Quantization Guardrails for `Qwen2.5`
+### Physical `QWERTY` and External Keyboard Handling
 
-- Tiered model selection by device memory: Offer `Qwen2.5-1.5B-Instruct` (`GGUF` `Q4_K_M`, $\approx 1.05\text{ GB}$ disk, $\approx 1.5\text{ GB}$ peak `RAM`) as default on $\ge 8\text{ GB}$ `RAM` devices, and automatically recommend `Qwen2.5-0.5B-Instruct` (`GGUF` `Q4_K_M`, $\approx 380\text{ MB}$ disk, $\approx 700\text{ MB}$ `RAM`, $20\text{--}40\text{ tok/s}$) on $4\text{--}6\text{ GB}$ `RAM` phones.
-- `ARM` SIMD & mobile GPU flags: Compile `llama.cpp` for `arm64-v8a` with `ARM NEON`, `dotprod`, and `i8mm` instructions enabled (plus optional `Vulkan` compute backend for Qualcomm Adreno and ARM Mali GPUs).
-- Historical completion trigger and delayed context eviction (superseded by [the active scheduling design](../subsystems/local-analysis.md#4-scheduling-and-lifecycle)): Render the 6-cell passage-completion overview immediately upon typing the final character while spawning `Qwen2.5` inference on a background worker thread; automatically free the `llama_context` / `KV` cache 30 seconds after summary completion if the user leaves the summary screen so `Android`'s `lmkd` (Low Memory Killer Daemon) does not terminate the app.
+Inspired by physical-keyboard Android devices (such as `Zinwa` `Q25` / `P26` / `Q27` builds) as well as Bluetooth and USB keyboards, the Android host inspects `Configuration.keyboard == KEYBOARD_QWERTY` and `InputDevice` hardware IDs on incoming key events. When a physical keyboard types into the study view, the host hides the soft `InputMethodManager` keyboard — reclaiming nearly half the vertical portrait screen for the passage — and feeds raw keystrokes straight into Typologue's lenient `romaji` or `jamo` matcher without fighting `Gboard` / `Mozc` candidate popups.
 
-### 2.4 Physical `QWERTY` & External Keyboard Handling on `Android`
+### `JVM` `Kuromoji` Reference
 
-- Inspired by `Zinwa` physical-keyboard `Android` phones (`Q25` / `P26` / `Q27`) and `Bluetooth` / `USB` keyboards: listen to `Configuration.keyboard == KEYBOARD_QWERTY` and `KeyEvent` hardware device IDs to suppress the soft `InputMethodManager` (`IME`) automatically, reclaiming almost half the vertical viewport for ghost-text lines.
-- Bypassing OS Japanese `IME` composition: By capturing raw `QWERTY` key events and driving the app's internal lenient `romaji` state machine directly, learners never wrestle with `Gboard` / `Mozc` kanji candidate selection popups during immersive passage practice.
+If an Android-only Kotlin helper module ever needs standalone JVM tokenization, `com.atilika.kuromoji:kuromoji-ipadic` (`Apache 2.0`, ~15–20 MB) produces token surfaces and readings compatible with Typologue's Rust `Lindera` (`IPADIC`) pipeline.
 
-### 2.5 `JVM` `Kuromoji` Reference
+## Containerized Android Testing (`Redroid` + `scrcpy`)
 
-- If a `Kotlin` / `JNI` helper module is ever compiled specifically for `Android`, `com.atilika.kuromoji:kuromoji-ipadic` (`Apache 2.0`, $\approx 15\text{--}20\text{ MB}$) remains a battle-tested `JVM` reference matching the output schema of `Rust` `Lindera` (`IPADIC` / `UniDic`).
+Minimum Android support targets `Android 11` (`API 30`) / `Android 12` (`API 31`):
 
----
-
-## 3. Containerized `Android` Verification Baseline (`Redroid` + `scrcpy`)
-
-Per `../../environments/SETUP.md`, minimum `Android` OS support targets `Android 11` (`API 30`) or `Android 12` (`API 31`, never requiring higher than `API 31` as minimum SDK):
-
-- Local containerized `Android` test targets run via `Redroid` (`redroid/redroid:11.0.0-latest` on `ADB` port `6511` and `redroid/redroid:12.0.0-latest` on `ADB` port `6512` at `1080x1920`, `480 dpi`).
-- Audio-enabled visual debugging connects via `scrcpy -s localhost:6511 --audio-codec=aac` (avoiding `opus` encoder initialization errors inside `Redroid`).
+- Containerized verification runs against `redroid/redroid:11.0.0-latest` (`ADB` port `6511`) and `redroid/redroid:12.0.0-latest` (`ADB` port `6512`) at `1080x1920`, `480 dpi`.
+- Interactive visual and audio debugging connects via `scrcpy -s localhost:6511 --audio-codec=aac` (avoiding `opus` encoder initialization issues inside `Redroid`).

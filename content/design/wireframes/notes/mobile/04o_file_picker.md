@@ -15,10 +15,10 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 选择备份文件 | [确认恢复备份](04n_restore_confirm.md) |
 | 取消 | [备份与恢复](04m_backup.md) |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Use the system open-file picker.
 
 Use the host picker with backup-type filtering. Validate the chosen backup before enabling replacement. Cancel keeps the store and current screen state.
 
-[Preferences and configuration](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [Preference and backup contracts](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[Preferences and configuration](../../../study-and-interface.md) · [Local storage and backup](../../../storage-and-backup.md)

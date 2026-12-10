@@ -15,10 +15,10 @@
 
 | 控件或事件 | 目标与行为 |
 | --- | --- |
-| 取消 | [来源界面](../../README.md#shared-navigation-and-overlays)。返回至所选资源的详情页。 |
-| 卸载 | [来源界面](../../README.md#shared-navigation-and-overlays)。在刷新清单后返回至资源目录或存储管理界面。 |
+| 取消 | [来源界面](../../README.md)。返回至所选资源的详情页。 |
+| 卸载 | [来源界面](../../README.md)。在刷新清单后返回至资源目录或存储管理界面。 |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 采用居中确认弹窗，并在取消时恢复焦点。
 
@@ -26,4 +26,4 @@
 
 进入时默认聚焦“取消”，取消后将焦点返回至“卸载”。从资源目录卸载推荐资料包后，刷新列表并将焦点置于重新显示的推荐项的“导入”按钮上。
 
-[资源与模型管理](../../../product/vision-and-prd.md#33-offline-resource--model-manager-03_resource_managersvg--03_resource_manager_widesvg) · [分发与安装](../../../subsystems/local-analysis.md#32-distribution-and-on-demand-installation)
+[资源与模型管理](../../../study-and-interface.md) · [分发与安装](../../../analysis-and-models.md)

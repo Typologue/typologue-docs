@@ -14,10 +14,10 @@
 | --- | --- |
 | 保存 / 取消 | [备份与恢复](04m_backup_wide.md) |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 使用桌面系统的保存文件对话框。
 
 由宿主系统控制保存对话框及其覆盖确认行为。备份导出使用 ZIP 格式，错词报告导出使用 CSV 格式。两者在操作完成后均将结果返回至“备份与恢复”。
 
-[偏好与配置](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [偏好与备份契约](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[偏好与配置](../../../study-and-interface.md) · [本地存储与备份](../../../storage-and-backup.md)

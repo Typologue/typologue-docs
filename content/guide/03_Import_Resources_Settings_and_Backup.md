@@ -1,115 +1,100 @@
-# Importing Custom Content, Offline Resources, Remote LLMs, and Backups
+# Import Content, Resources, Remote Models, and Backup
 
-Typologue launches in a lightweight, pack-free state by default. It lets you import any foreign-language reading material of your own along with external offline language packs, voices, and model resources. You can also optionally configure third-party LLM APIs or provider subscription accounts to invoke proprietary LLMs flexibly per task while staying strictly local-first, alongside fine-grained study settings and full database backup and restore.
+Typologue works out of the box without forcing you to download gigabytes of bundled data up front. You can import your own books and articles, add offline language packs, translation models, and neural voices whenever you want them, optionally route tasks to third-party cloud or local LLM servers, and export everything in a single portable `.zip` backup.
 
-## Importing Articles: Pasted Text, Local Files, and Public Web Pages
+## Importing Texts, Books, Web Pages, and Feeds
 
-On the **Discover** page, click the purple **Import text** button to open the import editor, which offers three import methods at the top:
+Click the purple `Import text` button on the `Discover` page to open the import editor:
 
-![Import article screen (Paste text / Local file / Article URL)](../screenshots/web-import-wide.png)
+![Import article screen showing Paste text, Local file, and Article URL modes](../screenshots/web-import-wide.png)
 
-![Import article screen in the Flutter app](../screenshots/flutter-import-wide.png)
+![Import article screen in the Flutter client](../screenshots/flutter-import-wide.png)
 
-1. **Paste text**: Enter an optional title, paste your foreign-language passage into the **Original text** box, and select the corresponding **Learning language** (Japanese, English, or Korean). After clicking **Import article**, the engine automatically performs sentence segmentation and tokenization locally (for Japanese, kana readings and romaji are generated automatically via the built-in IPADIC dictionary).
-2. **Local file**: Directly select local `.txt` plain text files and `.epub` e-books. When importing an EPUB, Typologue lists the full table of contents locally so you can choose which chapters to practice, automatically extracting the body text and author metadata.
-3. **Article URL**: Paste any publicly accessible `http://` or `https://` article URL (or paste the URL directly into the search bar at the top of **Discover**). After fetching, Typologue cleans the web page body and saves an offline copy so you can practice repeatedly anytime without an internet connection.
-4. **Feed subscriptions**: Manage public RSS/Atom feeds under **Settings -> Data and content -> Feed sources**, then click **Refresh feeds** in **Discover** to pull the latest headlines. Selecting and importing an article converts it into a local offline article.
+1. Paste text: Enter an optional title, paste a Japanese, English, or Korean passage, and click `Import article`. Typologue normalizes and tokenizes the text locally (generating kana readings and romaji automatically via `Lindera` IPADIC when a Japanese pack is installed).
+2. Local file: Pick a local `.txt`, `.md`, or `.epub` file. When you choose an `.epub` book, Typologue lists its table of contents in reading order so you can pick the exact chapter to import while preserving author metadata and embedded Japanese `<ruby>` readings.
+3. Article URL: Paste any public `https://` article URL (or paste it straight into the `Discover` search box) to extract a clean offline reading copy that works without an internet connection afterward.
+4. Public RSS and Atom feeds: Manage feed subscriptions under `Settings -> Data and content -> Feed sources`, then click `Refresh feeds` in `Discover` to pull recent headlines and save selected articles offline.
 
-All custom imported articles support editing the title or body later. Typologue retains previous revisions so that existing study records, favorites, and notes always trace back accurately to their original text.
+Local pasted texts and file imports can be edited at any time; Typologue saves a new revision while keeping earlier practiced revisions and notes intact.
 
-## Offline Resources and Storage Management
+## Managing Offline Resources and Storage
 
-Click **Resources** in the left navigation bar to open the **Offline resources** page, where you can import on demand and manage all four categories of external offline resources (language packs, local language models, dedicated offline translation models, and neural voice packs) alongside system offline speech:
+Open `Resources` from the main navigation to manage your `.typopack` language packs, local GGUF language models, `CTranslate2` offline translation models, `Sherpa-ONNX` neural voice packs, and OS offline speech voices:
 
 ![Offline resources management screen](../screenshots/web-resources-wide.png)
 
-- **Language packs card**: Displays the name, version (for example, `typologue-starter · Version 37`), actual disk usage, and status of currently imported and active external language packs. When launching for the first time with no pack installed, click **Import resource** (**Resources -> Import**) to select a locally obtained `.typopack` archive (such as the compact `starter` pack or the full `expanded` pack). After verification, installation, and restart, the bundled lessons, dictionaries, grammar catalogs, and pack audio become active, and you can safely switch or roll back between multiple versions.
-- **Models and voices card**: Shows language-pack audio, system offline speech voices (such as Linux `eSpeak NG`, with per-language preview), as well as optional user-imported local language models (GGUF `.tar`), dedicated translation models (CTranslate2 `.tar`), and neural voice packs (Sherpa-ONNX `.tar`).
-- **Sources and licenses**: Transparently lists the sources and open-source licenses of all included dictionaries, public-domain corpora, and grammar catalogs at the bottom of the page.
+- Language packs: Displays the active pack name, revision, disk size, and status. Click `Import resource` to install a downloaded `.typopack` (such as `typologue-starter.typopack` or `typologue-expanded.typopack`), switch safely between installed revisions, or roll back without losing study checkpoints.
+- Models and voices: Lists packaged lesson audio, zero-footprint OS speech voices (with per-language preview), and any imported local language models, dedicated translation models, or neural voice packs.
+- Open-source attributions: Lists upstream dictionary, corpus, and grammar licenses transparently at the bottom of the screen.
 
-Click **View storage details** to open the **Storage** management page (responsive across widescreen two-column and mobile portrait layouts):
+Click `View storage details` to open `Storage` management:
 
-![Storage management widescreen view](../screenshots/web-storage-wide.png)
+![Storage management in widescreen layout](../screenshots/web-storage-wide.png)
 
-![Storage management portrait view](../screenshots/web-storage-portrait.png)
+![Storage management in portrait layout](../screenshots/web-storage-portrait.png)
 
-- The top capacity bar visually breaks down total usage and proportions across 6 categories: language packs, language models, translation models, read-aloud voices, article cache, and other local data.
-- Click **Article cache -> Manage** to inspect offline analysis cache usage per article, trim or clear individual articles, clear all caches, or rebuild caches in one click. Every cleanup action previews the estimated space to be freed beforehand and never deletes your typing progress checkpoints, favorites, or notes.
+- The color-coded bar breaks down disk usage across six categories: language packs, language models, translation models, voices, article cache, and other local data.
+- Open `Article cache -> Manage` to inspect cache sizes per article and slim, clear, or rebuild derived summaries and translations — previewing reclaimable space beforehand without ever deleting checkpoints, favorites, or notes.
 
-## Personalized Settings
+## Preferences and Reference Languages
 
-Click **Settings** in the left navigation bar to open global preferences (both the Web and Flutter clients support the exact same options and light/dark themes):
+Open `Settings` to customize per-language study options and shared preferences across light and dark themes:
 
-![Settings screen (light theme, widescreen)](../screenshots/web-settings-wide.png)
+![Settings screen in light widescreen layout](../screenshots/web-settings-wide.png)
 
-![Settings screen (dark theme, widescreen)](../screenshots/web-settings-dark-wide.png)
+![Settings screen in dark widescreen layout](../screenshots/web-settings-dark-wide.png)
 
-![Settings screen (mobile portrait)](../screenshots/flutter-settings-portrait.png)
+![Settings screen in mobile portrait layout](../screenshots/flutter-settings-portrait.png)
 
-Core settings sections:
+- Top quick controls: Choose the learning language (`Japanese`, `English`, `Korean`) whose options you want to edit, set your daily study target (with live personal reading-time estimates), configure up to two ordered reference languages per learning language (independently of `English` / `简体中文` UI language), and switch between `Follow system`, `Light`, and `Dark` themes.
+- Language-specific options: Toggle Japanese furigana, romaji hints, lenient matching, and direct romaji vs. system IME; toggle English `IPA` phonetic display.
+- General typing and shortcuts: Toggle `Auto-skip punctuation`, `Haptic feedback`, `Hide the on-screen keyboard when a keyboard is connected`, live `Typing statistics` (`CPM` / `WPM`), and custom `Keyboard shortcuts`.
+- Article analysis: Toggle `Article summary`, `Grammar`, and `Words`, or open the dedicated `Article analysis` page to configure model routing, optional public dictionary lookup, and remote API profiles.
 
-- **Top quick configuration bar**:
-  - **Learning language**: Switch the active learning language (Japanese, English, or Korean) whose language-specific options you are adjusting.
-  - **Daily study amount**: Set your daily target by characters or words. Adjusting the slider updates the estimated study minutes in real time based on your personal pace, and you can toggle **Prefer slightly above the target**.
-  - **Reference languages**: Configure up to 2 reference languages and their priority order per learning language (for example, showing Chinese definitions first and English definitions second for Japanese), either inheriting the global order or overriding it individually.
-  - **Interface language & Appearance**: Switch between Chinese and English UI with one click, and choose from **Follow system**, **Light**, or **Dark** appearance.
-- **Language-specific typing and display**:
-  - **Japanese options**: Independently toggle **Kana readings**, **Romaji typing hints**, and **Lenient matching**, and switch **Input method** between **Direct romaji input** and **Japanese input method editor (IME)**.
-  - **English options**: Independently toggle **Show IPA** phonetic transcriptions.
-- **General typing and Typing statistics**:
-  - Toggle **Auto-skip punctuation**, **Haptic feedback**, and **Hide the on-screen keyboard when a keyboard is connected**.
-  - Click **Typing statistics >** in the upper right to toggle the live pace, accuracy, and error counters at the top of the practice screen (this setting does not affect the distraction-free, counter-free Focus Mode).
-  - Click **Keyboard shortcuts** to view or customize key bindings for reading the current sentence aloud, reading the current word aloud, entering/exiting Focus Mode, and more.
-- **Article analysis**: Independently toggle **Article summary**, **Grammar**, and **Dictionary definitions**. Click the arrow on the right of the section header to enter the advanced **Article analysis** page, where you can manage reference languages, local language packs and models, task-based model routing, and remote API profiles.
+## Optional Remote LLM Profiles and Per-Task Routing
 
-## Remote LLM APIs, Subscription Sign-In, and Task-Based Model Routing
+Typologue runs completely offline by default. If you want to use cloud models (or a local `Ollama` / `vLLM` server) for specific study tasks, open `Settings -> Article analysis`:
 
-Typologue runs completely offline by default. If you want higher-quality proprietary LLM assistance for sentence translation, article summaries, contextual words and grammar, segmentation and tokenization of imported articles, or spelling and reading lookup for unfamiliar words, you can connect third-party APIs or sign in with provider subscription accounts under **Settings -> Article analysis**.
+![Model routing and Remote API profiles in Article analysis settings](../screenshots/web-analysis-settings-wide.png)
 
-![Model routing and Remote API profiles entries in Article analysis settings](../screenshots/web-analysis-settings-wide.png)
+### Setting Up Remote API Profiles
 
-### Managing Remote API Profiles
+Open `Remote API profiles` to manage providers across `OpenAI-compatible`, `Anthropic`, and `Google Gemini` protocols:
 
-Click **Remote API profiles** to open the unified profile list, where you can maintain multiple profiles across different providers and protocols (such as OpenAI-compatible, Anthropic, and Google Gemini) and inspect each profile's default model, thinking depth, and credential status at a glance:
+![Remote API profiles list](../screenshots/web-api-profiles-wide.png)
 
-![Remote API profiles list screen](../screenshots/web-api-profiles-wide.png)
+Click `Add profile` or select an existing profile to open the editor:
 
-Click **Add profile** or select any existing profile to open the profile editor (responsive across widescreen and mobile portrait layouts):
+![API profile editor in widescreen showing verified structured-output probe](../screenshots/web-api-profile-editor-wide.png)
 
-![Edit API profile screen (widescreen, showing connection and structured output verification result)](../screenshots/web-api-profile-editor-wide.png)
+![API profile editor in mobile portrait](../screenshots/web-api-profile-editor-portrait.png)
 
-![Edit API profile screen (mobile portrait)](../screenshots/web-api-profile-editor-portrait.png)
+1. Enter a profile name and select `OpenAI-compatible`, `Anthropic`, or `Google Gemini` to prefill the default endpoint URL and model.
+2. Choose `API key` (stored write-only and shown only as a masked suffix like `sk-...7654`) or `Subscription sign-in` (browser OAuth 2.0 PKCE or device-code sign-in with one-click `Sign out`).
+3. Confirm the endpoint URL and default model (or click `Fetch models` to pick from the server's live model list).
+4. Keep `Thinking depth` at `Off` (default) for snappy responses without long chain-of-thought delays; every remote request automatically enforces strict JSON Schema output so the model returns only the required fields.
+5. Click `Test connection` to verify credentials, schema compliance, and round-trip latency, then click `Save`.
 
-Setup steps:
+### Routing Individual Study Tasks
 
-1. Enter a **Profile name** and choose a **Protocol** (`OpenAI-compatible`, `Anthropic`, or `Google Gemini`). Switching protocols automatically populates the corresponding default endpoint URL and recommended model.
-2. Choose an **Authentication** method:
-   - **API key**: Paste your provider's API key. Once saved, the interface displays only a masked suffix (such as `sk-...7654`); leave the field blank when editing other settings to keep the existing key.
-   - **Subscription sign-in**: Fill in the corresponding OAuth endpoint parameters and click **Sign in**. Typologue opens the authorization page in your browser (or displays a device code) and polls automatically in the background to complete token issuance. You can click **Sign out** at any time to clear the local token.
-3. Confirm the **Endpoint URL** and **Default model**: Click **Fetch models** to retrieve the list of available models directly from the remote endpoint and select one with a single click.
-4. Configure **Thinking depth**, **Timeout (seconds)**, and **Max output tokens**: **Thinking depth** defaults to **Off** so reasoning models do not slow down your reading flow with lengthy thinking traces. When sending requests remotely, Typologue automatically attaches strict grammar constraints (JSON Schema / forced tool schema / `responseSchema`) so only the structured fields required for the active task are returned.
-5. Click **Test connection** to verify network reachability, authentication credentials, and server compliance with structured output constraints. Once you see the green **Connected and structured output verified** indicator, click **Save** to apply.
+Open `Model routing` to choose local execution or any enabled remote profile independently for each of the five tasks:
 
-### Assigning Models Per Task
+![Per-task model routing in widescreen](../screenshots/web-model-routing-wide.png)
 
-Return to **Article analysis** and open **Model routing** (or click **Assign models by task** directly from the **Remote API profiles** page). You can independently assign either the local engine or any enabled remote profile to each of the 5 LLM task scenarios, and override the model name and thinking depth per task:
+![Per-task model routing in mobile portrait](../screenshots/web-model-routing-portrait.png)
 
-![Task-based model routing screen (widescreen)](../screenshots/web-model-routing-wide.png)
+- Sentence translation: Defaults to local (`OPUS-MT` first), or routes to a fast remote model while retaining number, weekday, and unit checks.
+- Article summary: Defaults to local GGUF, or routes to a remote model for longer passages.
+- Contextual words and grammar: Defaults to local GGUF, or routes to a remote model while keeping exact word and span anchors.
+- Structured segmentation & tokenization: Defaults to local tokenizers, or routes complex newly imported prose to lossless remote segmentation.
+- Unfamiliar word spelling & reading: Powers the `Fetch spelling & reading` button on unlisted words, returning readings, typing keys, glosses, and dictionary source badges (`Jisho.org`, `Free Dictionary API`, `Wiktionary`).
+- Fall back to local when remote unavailable: Keep enabled so offline travel, timeouts, or expired quotas fall back seamlessly to local tools without interrupting typing.
+- Local model public dictionary lookup: Off by default for strict offline operation. Turning it on lets local analysis query the language pack's allowlist of free public HTTPS dictionaries for unlisted words or idioms (sending only the word itself and caching results locally for 30 days).
 
-![Task-based model routing screen (mobile portrait)](../screenshots/web-model-routing-portrait.png)
+## Portable Backups and Mistake Export
 
-- **Sentence translation**: Defaults to **Local auto (dedicated translator first)**, or can be routed to a lightweight, fast remote model with thinking depth set to **Off**.
-- **Article summary**: Can be assigned to a remote model with stronger long-context comprehension (for example, with thinking depth set to **Minimal**).
-- **Contextual words and grammar**: Can be routed to a remote model to improve polysemous word disambiguation and complex sentence grammar explanations while keeping exact anchor alignment with the source sentence.
-- **Structured segmentation & tokenization**: Defaults to the local tokenizer, and can be switched to remote structured segmentation and tokenization when importing archaic registers or complexly formatted articles.
-- **Unfamiliar word spelling & reading**: When you encounter a newly coined word or proper noun not found in the offline dictionary, the **Words** panel on the right side of the practice screen displays a **Fetch spelling & reading** button. Clicking it queries the selected model on demand for the word's reading, romaji/pronunciation, accepted typing keys, and concise definition, then caches the result locally. If a public dictionary source matches, a **Source** badge appears below the entry (for example, `Jisho.org (JMdict / EDRDG)`, `Free Dictionary API`, or `Wiktionary`).
-- **Fall back to local when remote unavailable**: Recommended to keep enabled. When you are offline, experience a remote timeout, or run out of quota, Typologue seamlessly falls back to local dictionaries, tokenizers, or local models so your typing practice is never interrupted.
-- **Local model public dictionary lookup**: Disabled by default to keep local usage strictly offline with zero outbound requests. If you use the local engine (Local Language Mini-Agent) and want to automatically query the language pack's built-in allowlist of free public dictionaries (such as Jisho.org, Free Dictionary API, and Wiktionary) for trending slang, loanwords, or unlisted proper nouns, you can enable this toggle manually. Lookups transmit only the current unfamiliar term, results are cached locally for 30 days, and Japanese kana readings along with the complete set of lenient Japanese romaji input keys are deterministically generated by local rules.
+Under `Settings -> Data and content -> Backup and restore`, export all local study data into a single `.zip` archive:
 
-## Backup and Restore
-
-Under **Settings -> Data and content -> Backup and restore**, you can export all of your local study data into a single ZIP archive:
-
-- **What is included**: Practice progress and checkpoints for all articles, daily study targets and preferences, favorites, personal notes, mistake records, custom imported articles and their revision histories, plus non-sensitive remote API profile metadata and model routing rules. (Large offline language packs and model binaries are excluded, and for security, API keys and subscription OAuth tokens are never exported into the backup ZIP.)
-- **Migrating across devices or restoring after reinstall**: Select the exported backup ZIP on the new device. Typologue first shows a backup preview (matching language pack version and record summary) and then atomically restores all data once confirmed. If you use remote APIs, simply re-enter your API keys or sign in to your subscriptions again under **Remote API profiles** after restoring.
-- **Exporting mistake words**: From the same page, you can export your mistake word list as a `.csv` file for importing into other study tools or printing for review.
+- Included in `.zip` backups: Checkpoints, archived sessions, daily targets, preferences, favorites, personal notes, mistake history, imported articles and revisions, plus non-secret remote profile settings and task routes. Large offline resource packages are kept separately, and raw API keys and OAuth tokens are always excluded for safety.
+- Restoring on another device: Pick a backup `.zip` to inspect its verified preview summary, then confirm to restore all progress atomically (if you use remote APIs, simply re-enter your API key or sign in again afterward).
+- Mistake `.csv` export: Export mistyped words and source citations as a `.csv` file from the same screen.

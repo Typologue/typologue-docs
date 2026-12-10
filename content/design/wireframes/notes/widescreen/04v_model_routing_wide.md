@@ -18,8 +18,8 @@ Assign each LLM-assisted scenario independently to a local provider or a configu
 | 管理远端 API 配置 | [远端 API 配置](04t_api_profiles_wide.md). |
 | 返回 | Originating screen. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Keep each scenario's provider selector, model field, and thinking-depth control on one horizontal row in widescreen. Hide remote-only model and thinking selectors when a scenario uses a local provider (such as `本地分词器`).
 
-[Remote LLM providers and structured outputs](../../../subsystems/remote-llm-and-routing.md#4-per-task-model-routing-taskmodelroutingconfig) · [Engine protocol](../../../architecture/engine-protocol.md#7-remote-llm-profiles-subscription-auth-and-per-task-routing-operations)
+[Remote LLM providers and structured outputs](../../../analysis-and-models.md) · [Engine protocol](../../../engine-protocol.md)

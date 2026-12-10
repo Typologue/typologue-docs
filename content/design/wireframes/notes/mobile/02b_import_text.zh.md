@@ -6,9 +6,9 @@
 
 ## 进入与返回
 
-- 从 [发现与导入](02_discover_articles.md) 通过`导入文本`进入。
-- 从 [导入课文（文件）](02c_import_file.md) 通过`粘贴文本`进入。
-- 从 [导入课文（网址）](02d_import_url.md) 通过`粘贴文本`进入。
+- 从 [发现与导入](02_discover_articles.md) 通过 `导入文本` 进入。
+- 从 [导入课文（文件）](02c_import_file.md) 通过 `粘贴文本` 进入。
+- 从 [导入课文（网址）](02d_import_url.md) 通过 `粘贴文本` 进入。
 
 当下列操作路由至调用方时，使用来源视图作为返回或取消目标，并保留其选中状态与滚动位置。
 
@@ -20,7 +20,7 @@
 | 导入课文 | [摘要准备中](06b_article_overview_pending.md) |
 | 取消 / 返回 | [发现与导入](02_discover_articles.md) |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 采用多行文本输入框，为软键盘和独立的操作按钮行预留空间。
 
@@ -28,4 +28,4 @@
 
 使用等宽模式选择器以及取消和导入操作行。键盘进入时聚焦至返回按钮。返回发现页时恢复原导入入口、搜索词、来源筛选及滚动位置。
 
-[发现与导入](../../../product/vision-and-prd.md#32-discover--import-articles-view-02_discover_articlessvg--02_discover_articles_widesvg) · [文章检索与资源操作](../../../architecture/engine-protocol.md#2-article-lookup-and-resource-operations)
+[发现与导入](../../../study-and-interface.md) · [文章检索与资源操作](../../../engine-protocol.md)

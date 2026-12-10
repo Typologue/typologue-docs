@@ -12,7 +12,7 @@
 - 从 [导入课文（网址）](02d_import_url_wide.md) 通过 `取消 / 返回` 进入。
 - 从 [筛选资讯来源](02e_source_filter_wide.md) 通过 `选择来源 / 取消` 进入。
 
-此界面属于应用的[共享导航](../../README.md#shared-navigation-and-overlays)。
+此界面属于应用的[共享导航](../../README.md)。
 
 | 控件或事件 | 目标页面与行为 |
 | --- | --- |
@@ -28,7 +28,7 @@
 | 管理离线副本 | [移除离线副本](02g_offline_copy_wide.md)，用于管理已导入的公开文章。 |
 | 下载离线副本 | [离线副本已移除](02h_removed_copy_wide.md)。在原结果条目中恢复该公开文章。 |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 使用独立的结果卡片并展示可用的来源开篇片段。未选中条目时最多排列三列；选中文章后将卡片重新排布在侧边预览旁，并保持结果可访问；再次点击同一卡片可关闭其预览。
 
@@ -44,4 +44,4 @@
 
 已保存的订阅源文章在其原始来源筛选条件下占有一条结果条目；当标题轮出在线订阅源后，其面板仍可显示已保存的开篇片段、字词计数与打字时长估算。
 
-[发现与导入](../../../product/vision-and-prd.md#32-discover--import-articles-view-02_discover_articlessvg--02_discover_articles_widesvg) · [课文操作](../../../architecture/engine-protocol.md#2-article-lookup-and-resource-operations)
+[发现与导入](../../../study-and-interface.md) · [课文操作](../../../engine-protocol.md)

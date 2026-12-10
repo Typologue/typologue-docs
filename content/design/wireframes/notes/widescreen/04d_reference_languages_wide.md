@@ -20,13 +20,13 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 添加语言 | [添加参考语言](04p_add_reference_wide.md) |
 | 学习语言 | [选择学习语言](04e_learning_language_wide.md) |
 | 首选参考语言 / 第二参考语言 | [选择参考语言](04f_reference_picker_wide.md) |
-| 保存 / 取消 | [Originating screen](../../README.md#shared-navigation-and-overlays). Return to Settings or the source analysis panel. |
+| 保存 / 取消 | [Originating screen](../../README.md). Return to Settings or the source analysis panel. |
 | 拖动 / 移除 / 使用全局顺序 | Same screen. Edit the staged list and affected inherited choices. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Place global priority and the selected learning profile side by side.
 
 The global list can contain many languages. Resolve at most two distinct references per learning language and exclude that learning language. Preserve explicit custom order and restore inheritance from the switch. Keep locale independent.
 
-[Preferences and configuration](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [Preference and backup contracts](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[Preferences and configuration](../../../study-and-interface.md) · [Local storage and backup](../../../storage-and-backup.md)

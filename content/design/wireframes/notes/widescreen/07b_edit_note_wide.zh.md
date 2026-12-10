@@ -14,10 +14,10 @@
 | 控件或事件 | 去向与行为 |
 | --- | --- |
 | 打开原句 | [课文原句](05e_passage_occurrence_wide.md) |
-| 保存笔记 / 取消 / 返回 | [来源界面](../../README.md#shared-navigation-and-overlays)。返回来源卡片或收藏页面。 |
+| 保存笔记 / 取消 / 返回 | [来源界面](../../README.md)。返回来源卡片或收藏页面。 |
 | 朗读 / 取消收藏 | 留在本页面。对当前已收藏要素执行该操作，并保留当前笔记草稿。 |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 将出处置于笔记编辑器旁，并将操作按钮对齐在编辑器右下角。
 
@@ -25,4 +25,4 @@
 
 通过键盘进入时聚焦“返回”。取消、返回与保存均恢复调用方卡片、其滚动位置以及原打开操作（若仍存在）。删除某条目最后一条笔记并将其从“笔记”列表中移除后，选中剩余条目或聚焦空“笔记”标签页。
 
-[回顾与个人记录](../../../product/vision-and-prd.md#35-passage-completion-and-article-review-05_completion_summarysvg--05_completion_summary_widesvg) · [知识回顾与笔记](../../../subsystems/knowledge-graph-and-notes.md)
+[回顾与个人记录](../../../study-and-interface.md)

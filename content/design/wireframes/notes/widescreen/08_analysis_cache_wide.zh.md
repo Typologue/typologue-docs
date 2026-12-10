@@ -17,10 +17,10 @@
 | 清除解读（全部） | [确认清除解读](08f_cache_clear_wide.md) |
 | 返回 | [存储管理](08b_storage_manager_wide.md) |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 将各篇文章卡片并排排列，并在下方放置全局缓存操作。
 
 显示每篇文章及各组成部分的占用大小，包括分词与分句边界、衍生解读结果以及输入方案。将实际已占用字节数与可回收空间明确区分开来，并保留持久化的个人学习记录。
 
-[存储管理](../../../product/vision-and-prd.md#331-storage-management) · [存储空间统计](../../../architecture/storage-and-backup.md#7-storage-inventory-and-size-accounting)
+[存储管理](../../../study-and-interface.md) · [存储空间统计](../../../storage-and-backup.md)

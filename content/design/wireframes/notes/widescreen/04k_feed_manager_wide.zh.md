@@ -17,12 +17,12 @@
 | 控件或事件 | 目标页面与行为 |
 | --- | --- |
 | 添加来源 / 编辑来源 | [编辑资讯来源](04l_feed_editor_wide.md) |
-| 返回 | [来源页面](../../README.md#shared-navigation-and-overlays)。返回发现页的资讯来源筛选或设置页。 |
+| 返回 | [来源页面](../../README.md)。返回发现页的资讯来源筛选或设置页。 |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 在设置栏内展示清晰可读的资讯来源列表。
 
 保持来源标识稳定，并在允许的离线优先网络边界内读取资讯源。从资讯来源管理返回时，保留现有的发现页搜索筛选条件。
 
-[偏好与配置](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [偏好与备份契约](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[偏好与配置](../../../study-and-interface.md) · [本地存储与备份](../../../storage-and-backup.md)

@@ -11,7 +11,7 @@
 - 从 [设置（韩语）](04r_settings_korean_wide.md) 通过 `语言包与模型` 进入。
 - 从 [课文解读设置](04j_analysis_settings_wide.md) 通过 `语言包与模型` 进入。
 
-本界面属于应用的 [共享导航](../../README.md#shared-navigation-and-overlays)。
+本界面属于应用的 [共享导航](../../README.md)。
 
 | 控件或事件 | 目标与行为 |
 | --- | --- |
@@ -24,7 +24,7 @@
 | 导入资源 / 导入（推荐资料包） | [选择资源文件](03h_resource_file_picker_wide.md) |
 | 存储管理 / 查看存储明细 | [存储管理](08b_storage_manager_wide.md) |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 从随附的发行目录中展示韩语入门推荐资源，显示其已发布的归档文件大小，并使用限定范围的文件选择器。该发行版安装后，在已安装卡片上显示实测占用空间大小。
 
@@ -32,4 +32,4 @@
 
 为已安装条目显示实测占用体积，并在目录中标注已发布的文件体积。本地导入时打开宿主文件选择器，随后显示实测源文件字节数与预估安装体积。采用独立分发机制，并离线复用已安装的资源。
 
-[资源与模型管理](../../../product/vision-and-prd.md#33-offline-resource--model-manager-03_resource_managersvg--03_resource_manager_widesvg) · [分发与安装](../../../subsystems/local-analysis.md#32-distribution-and-on-demand-installation)
+[资源与模型管理](../../../study-and-interface.md) · [分发与安装](../../../analysis-and-models.md)

@@ -1,19 +1,19 @@
-# 01. Overall Architecture and Cross-Platform Delivery Pipeline
+# Runtime and Cross-Platform Delivery
 
-Typologue's runtime architecture is built around a single core goal: consolidating all business logic, dictionary and tokenization engines, local databases, offline models, and audio pipelines into a single Rust crate (`typologue`), so that both the Web and Flutter frontends remain pure presentation and interaction layers and can seamlessly reuse the exact same frontend build artifacts across native desktop shells, native mobile containers, and local browser mode.
+Typologue puts all domain logic, tokenization, SQLite persistence, offline inference, and audio synthesis inside one Rust crate (`typologue`) so that the Web and Flutter frontends stay thin presentation layers and run unchanged across native desktop windows, mobile apps, and local browser tabs.
 
-## 1.1 Single Core and Dual Delivery Forms
+## Native Shell and Desktop Browser Daemon
 
-In `app/src-tauri/Cargo.toml`, the Rust project is organized using the Rust 2024 Edition (MSRV 1.88) and uses Cargo features to isolate two categories of executable targets:
+In `app/src-tauri/Cargo.toml` (Rust 2024 Edition, MSRV `1.88`), Cargo features separate two executable targets from the same library core:
 
-- Native application binary `typologue` (`default = ["desktop-shell"]`): enables `tauri = "2"` and `gtk = "=0.18.2"` on Linux, bundles static frontend assets into a native WebView shell, and invokes core Rust functions directly via Tauri commands with zero network overhead.
-- Local daemon binary `typologue-daemon` (`--no-default-features --features daemon-cli`): strips out Tauri and GTK dependencies, retaining only the core engine and a standard I/O JSON-RPC channel (`app/src-tauri/src/bin/typologue-daemon.rs`) to support headless desktop environments and browser mode.
+- Native desktop and mobile app (`typologue`, default feature `desktop-shell`): Embeds the compiled Web or Flutter assets inside a `Tauri v2` WebView container and calls Rust operations directly in process without network overhead.
+- Standalone loopback daemon (`typologue-daemon`, `--no-default-features --features daemon-cli`): Drops Tauri and GUI windowing libraries (`GTK`, `WebKitGTK`), exposing the exact same engine operations over newline-delimited JSON on `stdin` / `stdout` (`app/src-tauri/src/bin/typologue-daemon.rs`).
 
-In the browser distribution package, the Node.js launcher chain (`app/scripts/browser-launcher.mjs` -> `browser-server.mjs` -> `browser-engine.mjs` -> `browser-socket.mjs`) assumes the host role:
+For portable desktop browser archives, a small Node.js host (`app/scripts/browser-launcher.mjs` -> `browser-server.mjs` -> `browser-engine.mjs` -> `browser-socket.mjs`) bridges the browser to `typologue-daemon`:
 
 ```mermaid
 sequenceDiagram
-  participant User as Browser (Chrome/Firefox)
+  participant User as Web Browser
   participant Server as browser-server.mjs (127.0.0.1)
   participant Bridge as browser-bridge.js
   participant Daemon as typologue-daemon (stdio JSON-RPC)
@@ -21,61 +21,43 @@ sequenceDiagram
   Server->>Daemon: Spawn child process with data_dir & pack_dir
   User->>Server: GET /?token=<one-time-token>
   Server-->>User: HTML + browser-bridge.js
-  Bridge->>Bridge: Move token from URL hash/query to sessionStorage
+  Bridge->>Bridge: Move token from URL into tab sessionStorage
   Bridge->>Server: POST /api/invoke (X-Typologue-Token + Origin check)
   Server->>Daemon: JSON-RPC request line (correlated by id)
   Daemon-->>Server: JSON-RPC response / async notification
   Server-->>Bridge: JSON response or WebSocket push event
 ```
 
-This browser bridge implementation provides the following security and engineering properties:
+- One-time launch token isolation: On initial load, `browser-bridge.js` transfers the random token out of the URL into tab-scoped `sessionStorage` and scrubs the address bar so tokens never linger in browser history or `Referer` headers.
+- Loopback and origin enforcement: `browser-server.mjs` listens only on `127.0.0.1`, checks HTTP `Origin` and WebSocket upgrade headers, caps request body sizes, and blocks path traversal (`app/scripts/browser-server.test.mjs`).
+- Correlated requests and push events: Monotonic request IDs keep synchronous RPC replies cleanly separated from interleaved background analysis or import notifications.
 
-- One-time token isolation: immediately upon initial page load, `browser-bridge.js` moves the random token from the URL into tab-scoped `sessionStorage` and cleans the address bar, preventing the token from leaking into browser history or Referer headers.
-- Strict origin and request body limits: `browser-server.mjs` binds exclusively to an ephemeral port on `127.0.0.1`, validates HTTP `Origin` and WebSocket handshake headers, and rejects oversized payloads, unauthorized static path traversal, and exposure of internal error stack traces (verified by `app/scripts/browser-server.test.mjs`).
-- Decoupled notifications and responses: `browser-engine.mjs` assigns a monotonically increasing ID to every request, so when the Rust engine proactively pushes asynchronous events during long-running analysis or resource imports, the response correlator never mismatches RPC return values due to interleaved notifications.
+## Transport-Independent `EngineBridge`
 
-## 1.2 `EngineBridge` Abstraction and Transparent Frontend Switching
+Web calls `window.__TAURI__.core.invoke` via `app/web/src/bridge.ts`, and Flutter binds to the same global entrypoint via JS interop in `app/flutter/lib/bridge.dart`. In browser mode, `browser-bridge.js` provides a drop-in `window.__TAURI__.core.invoke` and event listener API before application scripts run. Neither frontend needs `if (isBrowser)` branches, which also lets headless Chrome run end-to-end tests and screenshot captures directly against the real Rust daemon.
 
-The Web frontend calls `window.__TAURI__.core.invoke` through `app/web/src/bridge.ts` (538 lines), while the Flutter frontend bridges to the same global object via JS Interop in `app/flutter/lib/bridge.dart` (224 lines). In browser mode, `browser-bridge.js` injects a `window.__TAURI__.core.invoke` and event subscription interface with the exact same signature before any page scripts execute.
+## Build Metadata and Three-Repository Independence
 
-Frontend business logic requires no conditional branches to detect whether it is running inside a Tauri WebView or in Chrome/Firefox. This design allows all end-to-end smoke tests, screenshot captures, and cross-platform debugging to run directly in headless Chrome against the real daemon while guaranteeing identical behavior between the native shell and the browser bundle.
+- Compile-time build identity: `app/src-tauri/build.rs` injects raw Git and toolchain fields (`gitCommit`, `gitTimestamp`, `gitTag`, `gitDirty`, compiler version, target triple, and minimum ABI such as `GLIBC_2.34`) into `BuildInfo`, exposed via `library` for diagnostics.
+- Zero build-time dependency on external corpora: `typologue-app` relies only on build-essential files inside `app/shared/` (UI catalogs, default settings, IPA fallback font, `KanjiVG` components, and baseline romaji rules). Without external packs installed, the engine boots cleanly with `Pack::empty` (`typologue-empty`); all `.typopack` language packs and model archives live independently in `typologue-resources`.
+- Five-platform CI pipeline: `app/scripts/build.mjs` and `app/scripts/build-platform.mjs` drive builds across `npm run build -- web|flutter [--browser | --android | --ios | --no-bundle]`. GitHub Actions (`app/.github/workflows/build.yml`) pins Node `22.15.0`, Rust `1.100.1`, Flutter `3.50.2`, Java `17`, Android SDK `36` / Build-Tools `35.0.0` / NDK `30.0.16248370`, and Xcode `16.2` to test and build all 2 frontends $\times$ 5 platforms automatically.
 
-## 1.3 Compile-Time Version and Environment Metadata Injection
+### Linux `x86-64`: Ubuntu 22.04 `glibc 2.35` Sysroot Linking
 
-At compile time, `app/src-tauri/build.rs` embeds build identity metadata into dedicated raw environment variables, which the Rust engine assembles into a read-only `BuildInfo` struct exposed to the `library` RPC and diagnostic logs:
+Linking directly against a rolling-release developer workstation's `libc` breaks compatibility with Ubuntu 22.04 LTS. `app/scripts/relocate_linux_sysroot.py` and `app/scripts/linux-sysroot-cc.sh` provide a relocatable Jammy sysroot when `TYPOLOGUE_LINUX_SYSROOT` is set; post-build checks inspect `readelf --version-info` to verify all `GLIBC_*` symbols remain $\le 2.35$ (measured maximum `GLIBC_2.34`) and resolve cleanly under Jammy's dynamic loader.
 
-- Git state fields: `gitCommit`, `gitTimestamp`, `gitTag`, and `gitDirty` (computed from `git describe` and working-tree state; left empty with a warning when built outside Git).
-- Toolchain and runtime baselines: primary compiler version, target architecture triple, and minimum ABI requirements (such as `GLIBC_2.34` on Linux).
-- Packaging cleanliness verification: release candidate build scripts run offline compilation inside an isolated `git worktree add --detach <tag>` directory, ensuring `gitDirty == "false"` and keeping build artifacts from polluting the development workspace.
+### Android `ARM64`: 16 KiB Page Alignment and WebAssembly Probe
 
-## 1.4 Cross-Platform Build Orchestration, Pack-Free Delivery, and CI Pipeline
+- Android 15+ 16 KiB page alignment: `app/src-tauri/build.rs` statically links optional mobile runtimes (`libtypologue_gguf.a`, `libtypologue_mobile_speech.a`, `libtypologue_mobile_translation.a`), strips debug symbols with `llvm-strip`, stores `lib/arm64-v8a/libtypologue.so` uncompressed (`ZIP_STORED`), aligns with `zipalign -P 16 -p 4`, signs with `apksigner` v2, and verifies 16,384-byte `PT_LOAD` alignment.
+- Flutter WebView safety check: On Android startup, the Flutter bootstrapper tests WebAssembly compilation under CanvasKit's Content Security Policy before loading the renderer, showing a localized offline WebView update guide instead of a blank screen on restricted older WebViews.
 
-The project follows a decoupled three-repository architecture (`app` / `docs` / `resources`): `app` depends solely on its in-repo `app/shared/` directory (i18n catalogs, default configuration, IPA fonts, KanjiVG components, and baseline rules), stages only frontend UI assets in `generated/ui` at build time, and never bundles any language packs or corpora. On first launch, the engine starts in pack-free mode (`Pack::empty` / `typologue-empty`), and all four categories of offline resources are imported externally by the user on demand.
+### Platform Host Modules
 
-The unified build entry point consists of `app/scripts/build.mjs` and the platform helper module `app/scripts/build-platform.mjs`, selecting the frontend and delivery format via positional and flag arguments: `npm run build -- web|flutter [--browser | --android | --ios | --no-bundle] [--debug] [--ui-only]`. The automated CI pipeline lives in `app/.github/workflows/build.yml`, pinning all toolchain versions (Node `22.15.0`, Rust `1.100.1`, Flutter `3.50.2`, Java `17`, Android API `36` / Build-Tools `35.0.0` / NDK `30.0.16248370`, and Xcode `16.2`), automatically running standalone tests and building artifacts across both frontends × 5 platforms (Linux / macOS / Windows / Android / iOS).
+OS-specific adapters under `app/src-tauri/src/platform/` isolate file pickers, Trash/delete file-ID verification (`windows/file_id.rs`, `ios/document.m`, `android/host.rs`), lazy warm `llama-server` management (`warm_server.rs`), native TTS (`desktop_speech.rs`, `ios/speech.m`), and mobile lifecycle/TLS bridges (`ios/network.m`).
 
-### Linux x86-64: Ubuntu 22.04 Jammy `glibc 2.35` Compatibility
+## Web and Flutter Home Views Side by Side
 
-When a development host runs a newer Linux distribution, linking directly against the host `libc` produces binaries that fail to start on Ubuntu 22.04 LTS. The project solves this with a relocatable Jammy sysroot:
-
-- `app/scripts/relocate_linux_sysroot.py` and `app/scripts/linux-sysroot-cc.sh` relocate symlinks and linker paths inside the sysroot, and allow Cargo to take over `CC` and `LINKER` whenever `TYPOLOGUE_LINUX_SYSROOT` is configured.
-- After producing each `.deb` package and browser `.tar` archive, the verification pipeline runs `readelf --version-info` to extract all `GLIBC_*` symbols, asserts that the maximum version is `$\le 2.35$` (measured maximum is `GLIBC_2.34`), and uses Jammy's `ld-linux-x86-64.so.2 --list` to confirm full dynamic library resolution.
-
-### Android ARM64: 16 KiB Page Alignment and Static C++ Runtime Linking
-
-Android 15+ devices mandate 16 KiB memory page alignment for native `.so` libraries, while offline speech and inference must be linked into the package without requiring network access:
-
-- When `TYPOLOGUE_ANDROID_{INFERENCE,SPEECH,TRANSLATION}_ROOT` are detected, `link_mobile_runtime` in `app/src-tauri/build.rs` statically links `libtypologue_gguf.a`, `libtypologue_mobile_speech.a`, and `libtypologue_mobile_translation.a` for the target ABI, enabling the `typologue_mobile_speech_espeak` conditional compilation flag as needed.
-- During packaging, NDK `llvm-strip --strip-debug` strips debug symbols, `lib/arm64-v8a/libtypologue.so` is stored uncompressed (`ZIP_STORED`) in the APK, aligned via `zipalign -P 16 -p 4`, and signed with `apksigner` v2; finally, ELF `PT_LOAD` segment header verification confirms that all four load segments satisfy both the 16,384-byte alignment and virtual-offset congruence constraints.
-- The Android Flutter shell includes startup probe logic (covered by unit tests in `app/scripts/build-platform.test.mjs`) that launches the CanvasKit renderer only when WebView supports WebAssembly compilation, and otherwise displays a localized WebView upgrade prompt to prevent blank-screen crashes on older systems.
-
-### Windows / macOS / iOS Platform Adaptation Boundaries
-
-The engine's low-level platform layer under `app/src-tauri/src/platform/` is split by operating system into `desktop.rs`, `warm_server.rs`, `desktop_document/{macos,windows}.rs`, `desktop_speech.rs`, `windows/{file_id,translation_process}.rs`, `android/host.rs`, and `ios/{document,network,speech}.rs`, abstracting native file pickers, file-identifier safeguards against accidental deletion, persistent pre-warmed local inference processes, system text-to-speech, and mobile lifecycle suspend/resume handling. The Linux and Android build and alignment verification pipelines are fully closed-loop; the Windows browser bundle has been verified under Wine for daemon and launch workflows; and the Apple Silicon macOS cross-compilation pipeline and iOS native bridges have completed compile-and-link probing, with code signing and physical-device acceptance awaiting dedicated hardware hosts.
-
-## 1.5 Main Screen Live Delivery Comparison (Web vs. Flutter)
-
-Both frontends render the "My Practice" main screen via the same Rust engine, maintaining a consistent information hierarchy, full-width card balance, and top-right target-language selector in the widescreen layout:
+Both frontends render `My Practice` against the same Rust engine state:
 
 ![Web My Practice widescreen view](../screenshots/web-practice-wide.png)
 

@@ -9,7 +9,7 @@
 - 来自[选择学习语言](04e_learning_language_wide.md)，通过 `日语（设置）` 进入。
 - 来自[日语输入方式](04g_japanese_input_wide.md)，通过 `选择模式 / 取消` 返回。
 
-该视图属于应用的[共享导航](../../README.md#shared-navigation-and-overlays)。
+该视图属于应用的[共享导航](../../README.md)。
 
 | 控件或事件 | 目标页面与行为 |
 | --- | --- |
@@ -26,12 +26,12 @@
 | 语言包与模型 | [离线资源](03_resource_manager_wide.md) |
 | 输入方式 | [日语输入方式](04g_japanese_input_wide.md) |
 
-## 布局与已确认约束
+## 界面与交互要点
 
-凡是显示解读开关的位置，均使用统一的内容标签 `语法` 与 `单词`。
+凡是显示解读开关的位置，均使用统一的内容标签 `语法 ` 与 ` 单词`。
 
 在日语选项旁嵌入共享的打字、解读与数据分区。
 
 假名与罗马字用于辅助确定汉字的输入方式。关闭行内提示时保留按需查看读音的能力，并通过新的输入计划应用匹配器变更。
 
-[偏好与配置](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [偏好与备份契约](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[偏好与配置](../../../study-and-interface.md) · [本地存储与备份](../../../storage-and-backup.md)

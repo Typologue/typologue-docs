@@ -1,4 +1,4 @@
-# iOS 构建验证
+# iOS 构建记录归档
 
 iOS 与 iPadOS 构建采用与其他原生宿主相同的已暂存 Web 或 Flutter 界面及入门语言包。Tauri 的 Xcode 配置链接了 `AVFAudio`、`GameController`、`Network`、`Security` 和 `UniformTypeIdentifiers`，设置了 iPhone 与 iPad 的屏幕方向，并包含 `assets/` 应用包资源目录。iOS 构建说明（`typologue-app: README.md#ios-and-ipados`）
 
@@ -26,7 +26,7 @@ ARM64 iOS 15 真机版已将引擎与链接的 CTranslate2 及 SentencePiece 运
 
 仍需在 iPhone 或 iPad 上对“文件”选择、废纸篓、就地启用及实际 OPUS-MT 输出进行运行时测试。需使用构建说明中所述的同一托管归档包，并在飞行模式下测试预览、常规精读、缓存复用及未启用版本的移除。构建说明（`typologue-app: README.md#ios-and-ipados`）
 
-支持由模型定义源标签的移动端桥接层已针对 ARM64 iOS 及两种模拟器架构编译通过。ARM64 iOS 真机探针将更新后的翻译归档与语音运行时一并链接。两项模拟器链接检查则因不完整模拟器 SDK 中缺少系统导出表而受阻。[带标签的模型格式](../design/architecture/storage-and-backup.md#31-published-pack-and-local-installation-formats)
+支持由模型定义源标签的移动端桥接层已针对 ARM64 iOS 及两种模拟器架构编译通过。ARM64 iOS 真机探针将更新后的翻译归档与语音运行时一并链接。两项模拟器链接检查则因不完整模拟器 SDK 中缺少系统导出表而受阻。[带标签的模型格式](../design/storage-and-backup.md)
 
 ## 托管神经语音
 

@@ -12,13 +12,14 @@ Choose a manually obtained resource file using the system file picker.
 | Control or event | Destination and behavior |
 | --- | --- |
 | 选择文件 | [导入资源预览](03i_resource_import_review_wide.md) |
-| 取消 | [Originating screen](../../README.md#shared-navigation-and-overlays) |
+| 取消 | [Originating screen](../../README.md) |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
-This frame illustrates the host picker handoff and a file selected from the Downloads folder. Use the host’s actual picker. Learners obtain files themselves, for example from a public GitHub release.
+This frame illustrates the host picker handoff and a file selected from the Downloads folder. Use the host's actual picker. Learners obtain files themselves, for example from a public GitHub release.
+
 Opening a file creates a preview. Carry any expected pack identity for an update. Keep the resource list, selection and scroll position on cancel. For keyboard entry, return focus to the action that opened the picker.
 
 If validation fails, Choose resource file reopens this picker from the import screen with the same update constraints. Cancel returns to the original resource screen.
 
-[Import storage contract](../../../architecture/storage-and-backup.md#31-published-pack-and-local-installation-formats) · [Resource import design](../../../product/vision-and-prd.md#332-importing-local-resource-files)
+[Local storage and backup](../../../storage-and-backup.md) · [Resource import design](../../../study-and-interface.md)

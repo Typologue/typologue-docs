@@ -15,10 +15,10 @@
 | 选择中文 / 英语 | [双语选段](09b_portion_preview_bilingual.md) |
 | 取消 / Esc | [双语选段](09b_portion_preview_bilingual.md) |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 在文章预览上方呈现一个紧凑的选择器。
 
 沿用所选学习配置及其最多两种激活参考语言。关闭选择器时保留原文锚点、起止手柄与当前滚动位置。
 
-[练习与响应式布局](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [每日学习量与选段边界](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[练习与响应式布局](../../../study-and-interface.md)

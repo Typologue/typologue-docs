@@ -6,9 +6,9 @@
 
 ## 进入与返回
 
-- 从 [导入课文（粘贴）](02b_import_text.md) 通过`本地文件`进入。
-- 从 [导入课文（网址）](02d_import_url.md) 通过`本地文件`进入。
-- 从 [选择课文文件](02f_import_picker.md) 通过`选择课文文件 / 取消`进入。
+- 从 [导入课文（粘贴）](02b_import_text.md) 通过 `本地文件` 进入。
+- 从 [导入课文（网址）](02d_import_url.md) 通过 `本地文件` 进入。
+- 从 [选择课文文件](02f_import_picker.md) 通过 `选择课文文件 / 取消` 进入。
 
 当下列操作路由至调用方时，使用来源视图作为返回或取消目标，并保留其选中状态与滚动位置。
 
@@ -21,7 +21,7 @@
 | 导入课文 | [摘要准备中](06b_article_overview_pending.md) |
 | 取消 / 返回 | [发现与导入](02_discover_articles.md) |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 将文件选择器与语言选择器设为各自独立的触控目标。
 
@@ -31,4 +31,4 @@
 
 将语言选择器置于文件面板上方。当新替换的文件被拒绝时，保留先前的已选文件与章节。取消或拒绝选择时将键盘焦点返回至“选择文件”按钮；成功打开 EPUB 时将焦点移至章节选择器。
 
-[发现与导入](../../../product/vision-and-prd.md#32-discover--import-articles-view-02_discover_articlessvg--02_discover_articles_widesvg) · [文章检索与资源操作](../../../architecture/engine-protocol.md#2-article-lookup-and-resource-operations)
+[发现与导入](../../../study-and-interface.md) · [文章检索与资源操作](../../../engine-protocol.md)

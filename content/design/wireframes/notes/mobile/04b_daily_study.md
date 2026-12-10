@@ -15,13 +15,13 @@ After Save, Cancel or Back, return to the originating Settings profile and resto
 | Control or event | Destination and behavior |
 | --- | --- |
 | 学习语言 | [选择学习语言](04e_learning_language.md) |
-| 保存 / 取消 | [Originating screen](../../README.md#shared-navigation-and-overlays). Return to the selected Settings profile. |
+| 保存 / 取消 | [Originating screen](../../README.md). Return to the selected Settings profile. |
 | 滑块 / 字数 / 词数 / 略多 | Same screen. Update the value, direction and time estimate in place. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Place the preference switch below the range slider and keep the estimate visible.
 
 The slider and numeric field share a value. A valid target is a whole number from 1 to 10,000. Keep invalid input visible with the range message until it is corrected or changed using the slider. Display an estimate for the current language, amount and unit, and mark the estimate when it uses the learner’s saved pace. The Boolean setting selects slightly above or below with slightly below as default. The target applies to whole-sentence suggestions.
 
-[Preferences and configuration](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [Preference and backup contracts](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[Preferences and configuration](../../../study-and-interface.md) · [Local storage and backup](../../../storage-and-backup.md)

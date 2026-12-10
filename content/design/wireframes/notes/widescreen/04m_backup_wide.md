@@ -19,12 +19,12 @@ Back returns to the originating Settings profile with its scroll position and ke
 | --- | --- |
 | 导出备份 / 导出错词表 | [保存导出文件](04q_save_file_wide.md) |
 | 恢复备份 | [选择备份文件](04o_file_picker_wide.md) |
-| 返回 | [Originating screen](../../README.md#shared-navigation-and-overlays). Return to the active settings profile. |
+| 返回 | [Originating screen](../../README.md). Return to the active settings profile. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Show each format beside its action.
 
 Use a local backup and filesystem destinations. Preserve included reading history, progress and notes. Treat CSV as a report and verify backup contents before replacing data.
 
-[Preferences and configuration](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [Preference and backup contracts](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[Preferences and configuration](../../../study-and-interface.md) · [Local storage and backup](../../../storage-and-backup.md)

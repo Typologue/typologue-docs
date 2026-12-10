@@ -14,8 +14,8 @@ Open `打字统计` in the shared typing section of [Japanese Settings](04_setti
 | CPM / WPM | Save one unit for the live pace reading. |
 | 返回 | Return to the source settings profile. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Align the back arrow’s visible center with the title. Keep the switch and unit selector in the shared settings pane. The same preference applies to the portrait view. The screenshot shows the bundled defaults, on with CPM. Verify that the group to the right of reading progress and below the Focus Mode button appears and hides together. Keep the saved unit across toggle and viewport changes. Focus Mode keeps its number-free header, and recorded counters remain available for completion and time estimates.
 
-[Widescreen practice](01_typing_practice_wide.md) · [Live statistics specification](../../../product/vision-and-prd.md#313-live-typing-statistics)
+[Widescreen practice](01_typing_practice_wide.md) · [Study workflow and interface](../../../study-and-interface.md)

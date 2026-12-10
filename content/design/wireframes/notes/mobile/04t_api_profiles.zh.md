@@ -19,10 +19,10 @@
 | 按场景分配模型 | [模型路由](04v_model_routing.md)。 |
 | 返回 | 来源页面。 |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
-展示每项配置的用户名称、默认模型以及非机密凭证状态（`已登录`、`已配置密钥`、`登录已过期` 或 `未配置凭证`）。切勿在列表中显示原始 API 密钥或 OAuth 令牌。
+展示每项配置的用户名称、默认模型以及非机密凭证状态（`已登录 `、` 已配置密钥 `、` 登录已过期 ` 或 ` 未配置凭证`）。切勿在列表中显示原始 API 密钥或 OAuth 令牌。
 
-将操作按钮组（`添加配置` 和 `按场景分配模型`）紧贴置于配置列表卡片下方。
+将操作按钮组（`添加配置 ` 和 ` 按场景分配模型`）紧贴置于配置列表卡片下方。
 
-[远端大语言模型与结构化输出](../../../subsystems/remote-llm-and-routing.md) · [引擎协议](../../../architecture/engine-protocol.md#7-remote-llm-profiles-subscription-auth-and-per-task-routing-operations)
+[远端大语言模型与结构化输出](../../../analysis-and-models.md) · [引擎协议](../../../engine-protocol.md)

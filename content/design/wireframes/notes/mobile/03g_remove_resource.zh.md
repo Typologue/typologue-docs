@@ -15,10 +15,10 @@
 
 | 控件或事件 | 目标页面与行为 |
 | --- | --- |
-| 取消 | [来源页面](../../README.md#shared-navigation-and-overlays)。返回所选资源的详情页。 |
-| 卸载 | [来源页面](../../README.md#shared-navigation-and-overlays)。刷新资源清单后返回资源目录或存储管理页面。 |
+| 取消 | [来源页面](../../README.md)。返回所选资源的详情页。 |
+| 卸载 | [来源页面](../../README.md)。刷新资源清单后返回资源目录或存储管理页面。 |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 在资源详情页上方使用确认弹层，并将“取消”与“卸载”作为分离的操作按钮。
 
@@ -26,4 +26,4 @@
 
 进入确认弹层时将键盘焦点置于“取消”，取消后将焦点返回至“卸载”。从资源目录中卸载推荐资料包后，刷新列表并将焦点置于还原后的推荐条目“导入”按钮上。
 
-[离线资源与模型管理](../../../product/vision-and-prd.md#33-offline-resource--model-manager-03_resource_managersvg--03_resource_manager_widesvg) · [分发与按需安装](../../../subsystems/local-analysis.md#32-distribution-and-on-demand-installation)
+[离线资源与模型管理](../../../study-and-interface.md) · [分发与按需安装](../../../analysis-and-models.md)

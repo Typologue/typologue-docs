@@ -13,12 +13,12 @@ Use the originating view for Back or Cancel when an action below routes to the c
 
 | Control or event | Destination and behavior |
 | --- | --- |
-| 清除 / 取消 | [Originating screen](../../README.md#shared-navigation-and-overlays). Return to the selected cache view. Refresh sizes after a successful cleanup. |
+| 清除 / 取消 | [Originating screen](../../README.md). Return to the selected cache view. Refresh sizes after a successful cleanup. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Keep clear confirmation distinct from slim confirmation.
 
 Show the estimated reclaimable space and retain readable source text, pinned dependencies, progress, favorites and notes. Only a new explicit request can rebuild cleared results.
 
-[Storage management](../../../product/vision-and-prd.md#331-storage-management) · [Storage accounting](../../../architecture/storage-and-backup.md#7-storage-inventory-and-size-accounting)
+[Storage management](../../../study-and-interface.md) · [Storage accounting](../../../storage-and-backup.md)

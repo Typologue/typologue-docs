@@ -1,10 +1,10 @@
-# Linux 上的第 2 阶段离线词典查询
+# 词典查询性能测试
 
-在这台 Linux 主机上，全部 3,096 次热态词典请求以及初始化后的 6 次首次查询均达到了 5 ms 的目标。热态观测到的最大耗时为 0.896 ms。[第 2 阶段路线图](../design/product/roadmap.md#phase-2-public-rss-ingestion-morphological-pipeline-and-offline-sqlite-lexicons)
+在这台 Linux 主机上，全部 3,096 次热态词典请求以及初始化后的 6 次首次查询均达到了 5 ms 的目标。热态观测到的最大耗时为 0.896 ms。[第 2 阶段路线图](../design/roadmap.md)
 
 ## 测试环境
 
-2026 年 12 月 7 日的运行使用了 Debian 13.8 x86-64、Linux 6.9.10、glibc 2.41、Intel Core i5-12500H 处理器以及约 15.4 GiB 可见内存。调试版 Typologue 守护进程报告的版本为 0.1.4，提交为 `72d304d`（工作区存在未提交改动），Rust 版本为 1.100.1。其 SHA-256 为 `3fe97224ae0ca5138074a7bd5c835362729dcd9b63b4e5e2bb02f153203daf50`。测试框架使用 Python 3.15.1，并为每个进程创建全新的临时配置文件。守护进程报告推理不可用，并以离线方式响应查询。[守护进程绑定](../design/architecture/engine-protocol.md#11-draft-daemon-process-binding)
+2026 年 12 月 7 日的运行使用了 Debian 13.8 x86-64、Linux 6.9.10、glibc 2.41、Intel Core i5-12500H 处理器以及约 15.4 GiB 可见内存。调试版 Typologue 守护进程报告的版本为 0.1.4，提交为 `72d304d`（工作区存在未提交改动），Rust 版本为 1.100.1。其 SHA-256 为 `3fe97224ae0ca5138074a7bd5c835362729dcd9b63b4e5e2bb02f153203daf50`。测试框架使用 Python 3.15.1，并为每个进程创建全新的临时配置文件。守护进程报告推理不可用，并以离线方式响应查询。[前后端通信协议](../design/engine-protocol.md)
 
 | 修订版 9 语言包 | 已索引词义行数 | `dictionary.sqlite3` 的 SHA-256 |
 | --- | ---: | --- |
@@ -36,7 +36,7 @@
 | `voa-welcome` 中的 Meet | `en-zh-CN` | `(1, 4)` | ECDICT `meet:1` | 1.407 | 1.195 |
 | `korean-library-dialogue` 中的 갑니다 | `ko-en` | `(2, 3)` | KRDict `27500:1` | 2.104 | 0.998 |
 
-测试框架将守护进程返回的每一条出版方词典记录与对应的只读语言包查询结果进行比对验证，逐一核对有序来源 ID、词义 ID、词目、读音与释义。日语到简体中文条目来自 Tomoshi。三条韩语对照轨道使用 KRDict。[语言包与词典来源](../design/architecture/runtime-and-language-packs.md#portable-pack-format-1)
+测试框架将守护进程返回的每一条出版方词典记录与对应的只读语言包查询结果进行比对验证，逐一核对有序来源 ID、词义 ID、词目、读音与释义。日语到简体中文条目来自 Tomoshi。三条韩语对照轨道使用 KRDict。[语言包与词典来源](../design/architecture-and-resources.md)
 
 对于这两个数据库，使用守护进程内置的 SQLite 3.50.2 执行 `EXPLAIN QUERY PLAN` 后均返回以下步骤。该索引覆盖了三个等值约束条件以及 `rank, entry` 排序。词典 SQL（`typologue-app: src-tauri/src/review.rs`）
 
@@ -71,7 +71,7 @@ env -u TYPOLOGUE_LLAMA_COMPLETION -u TYPOLOGUE_MODEL \
 
 ## 0.1.5 候选版本与语言包修订版 31
 
-优化后的 Linux 守护进程取自干净提交 `3c0198cb6be28cf3f7166457a643f6e97a198f9d` 对应的 Web 浏览器归档包，其 SHA-256 为 `bda92b9f435bc9f429ae7d125a9bd4e2d127488453c81e8c71320f0efc795ffd`。测量在同款 Intel Core i5-12500H 主机、Debian glibc 2.41 及本地 NDJSON 端点下进行，当时主机上仍在运行候选版本打包任务。基础版包含 109,672 行已索引词义，扩展版包含 2,606,646 行。测试框架为每个已索引拼写形式与对照轨道保留首次出现的内置课文地址，随后针对每种语言包运行三个全新进程，每个进程执行一轮预热遍历和八轮正式测量遍历。每一个不同地址均至少返回了一个存在于已安装词典中的来源与词义标识。[候选版本交接](../HANDOFF.md#build-checkpoint)
+优化后的 Linux 守护进程取自干净提交 `3c0198cb6be28cf3f7166457a643f6e97a198f9d` 对应的 Web 浏览器归档包，其 SHA-256 为 `bda92b9f435bc9f429ae7d125a9bd4e2d127488453c81e8c71320f0efc795ffd`。测量在同款 Intel Core i5-12500H 主机、Debian glibc 2.41 及本地 NDJSON 端点下进行，当时主机上仍在运行候选版本打包任务。基础版包含 109,672 行已索引词义，扩展版包含 2,606,646 行。测试框架为每个已索引拼写形式与对照轨道保留首次出现的内置课文地址，随后针对每种语言包运行三个全新进程，每个进程执行一轮预热遍历和八轮正式测量遍历。每一个不同地址均至少返回了一个存在于已安装词典中的来源与词义标识。[候选版本交接](../HANDOFF.md#构建检查点)
 
 | 语言包修订版 31 | 热态调用次数 | 中位数（ms） | p95（ms） | p99（ms） | 最大值（ms） | 超过 5 ms 次数 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |

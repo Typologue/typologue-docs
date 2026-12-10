@@ -23,7 +23,7 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 收藏 | Same screen. Toggle the saved item through the durable snapshot. |
 | 返回 | Return to Study, vocabulary review, Favorites or language elements at the saved scroll position. From Study or vocabulary review, keyboard entry focuses Back and keyboard return restores the opening control or the active filter if the word left the list. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Use `单词` as the page title. Keep the component term in internal implementation and notes.
 
@@ -49,4 +49,4 @@ For English entries with CMUdict pronunciations, place an American English (ARPA
 
 When WordNet has senses for the English headword, show English definitions in the same detail column as pronunciation and related words. Each row shows the spelling, part of speech, English gloss, and dictionary citation. The linked detail opens that WordNet sense and its published synonyms, antonyms, and derivations.
 
-[Review and personal records](../../../product/vision-and-prd.md#35-passage-completion-and-article-review-05_completion_summarysvg--05_completion_summary_widesvg) · [Knowledge review and notes](../../../subsystems/knowledge-graph-and-notes.md)
+[Review and personal records](../../../study-and-interface.md)

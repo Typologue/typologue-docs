@@ -18,16 +18,16 @@
 | 语言包与模型 | [离线资源](03_resource_manager_wide.md) |
 | 模型路由 | [模型路由](04v_model_routing_wide.md) |
 | 远端 API 配置 | [远端 API 配置](04t_api_profiles_wide.md) |
-| 返回 | [来源页面](../../README.md#shared-navigation-and-overlays)。返回当前活动的设置配置页。 |
+| 返回 | [来源页面](../../README.md)。返回当前活动的设置配置页。 |
 | 摘要 / 语法 / 单词 | 当前页面。在原位更改视图显示偏好。 |
 | 跨篇复习 | 当前页面。启用或暂停共享跨篇索引及其关联列表。 |
 
-## 布局与已确认约束
+## 界面与交互要点
 
-对相应开关使用内容标签 `语法` 与 `单词`。
+对相应开关使用内容标签 `语法 ` 与 ` 单词`。
 
 在设置的解读分区中同样可以进入这些控件。
 
-保持解读过程在本地异步执行。复用当前生效的参考语言偏好，不再另行引入独立的译文语言顺序。设置变更保留已确认的会话状态。
+保持解读过程在本地异步执行。复用当前生效的参考语言偏好，不再另行引入独立的译文语言顺序。设置变更保留已保存的练习状态。
 
-[偏好与配置](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [偏好与备份契约](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[偏好与配置](../../../study-and-interface.md) · [本地存储与备份](../../../storage-and-backup.md)

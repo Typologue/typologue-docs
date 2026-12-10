@@ -15,8 +15,8 @@ Choose `关系图` under `相关表达` in [语言要素](07c_language_elements.
 | Linked construction | Open the existing related construction detail with its published citation and any pinned original sentence. |
 | 返回 from a linked item | Restore the graph and result-list positions and return keyboard focus to the selected connection. |
 
-## Layout
+## Layout and Interaction
 
 Place the current element above a fixed vertical stem. Draw each available published connection to a selectable node labeled with its relationship type. Use the current content column and normal page scroll. Keyboard entry to the linked detail focuses Back. Switching to List inside that detail preserves the calling graph. Model suggestions keep their own section with original sentence links.
 
-[Knowledge review and notes](../../../subsystems/knowledge-graph-and-notes.md#3-relationship-rules)
+[Knowledge review and notes](../../../study-and-interface.md)

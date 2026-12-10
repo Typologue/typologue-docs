@@ -12,7 +12,7 @@ Find saved-source articles or start a local text or URL import.
 - From [导入课文（网址）](02d_import_url.md) via `取消 / 返回`.
 - From [筛选资讯来源](02e_source_filter.md) via `选择来源 / 取消`.
 
-This view belongs to the app’s [shared navigation](../../README.md#shared-navigation-and-overlays).
+This view belongs to the app’s [shared navigation](../../README.md).
 
 | Control or event | Destination and behavior |
 | --- | --- |
@@ -26,7 +26,7 @@ This view belongs to the app’s [shared navigation](../../README.md#shared-navi
 | 管理离线副本 | [移除离线副本](02g_offline_copy.md) for an imported public article. |
 | 下载离线副本 | [离线副本已移除](02h_removed_copy.md). Recover the public article in its original result. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Use a single column of result cards with their available source openings. Selecting a card opens the article's own overview.
 
@@ -36,4 +36,4 @@ Show the configured difficulty and UTC publication date when the feed provides t
 
 A saved feed article occupies one result under its original source filter and opens from local storage. Retain the saved publication date, difficulty and source attribution when the headline rotates out of the feed.
 
-[Discover and import](../../../product/vision-and-prd.md#32-discover--import-articles-view-02_discover_articlessvg--02_discover_articles_widesvg) · [Article operations](../../../architecture/engine-protocol.md#2-article-lookup-and-resource-operations)
+[Discover and import](../../../study-and-interface.md) · [Article operations](../../../engine-protocol.md)

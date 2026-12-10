@@ -11,10 +11,10 @@ Track validation and the local installation of the selected resource.
 | Control or event | Destination and behavior |
 | --- | --- |
 | 导入完成 | [导入结果](03j_resource_import_result.md) |
-| 取消导入 / 返回 | [Originating screen](../../README.md#shared-navigation-and-overlays) |
+| 取消导入 / 返回 | [Originating screen](../../README.md) |
 | 导入失败 | [导入资源预览](03i_resource_import_review.md). Show the error and retain the original file. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Keep the selected filename and progress visible together. Base the percentage on measured archive reads during staging. Show an indeterminate indicator during verification and publication.
 
@@ -22,4 +22,4 @@ Keep the last reported phase visible when a progress query fails. Continue readi
 
 Enable cancel and Back through staging and verification. Disable both at publication. Discard the private staging data on cancellation and keep the existing active installation and source file. Perform approved original-file cleanup after publishing the verified installation. Label permanent deletion `正在删除原文件`.
 
-[Import storage contract](../../../architecture/storage-and-backup.md#31-published-pack-and-local-installation-formats) · [Resource import design](../../../product/vision-and-prd.md#332-importing-local-resource-files)
+[Local storage and backup](../../../storage-and-backup.md) · [Resource import design](../../../study-and-interface.md)

@@ -1,26 +1,26 @@
-# Typologue Technical Implementation (Architecture & Engineering Decisions)
+# Technical Implementation
 
-This documentation suite records Typologue's complete technical implementation path, core subsystem designs, and engineering trade-offs. Unlike the product requirements and contract specifications under `docs/design/`, this suite focuses on codebase organization, data flows, algorithmic details, the decoupled three-repository build pipeline (`app` / `docs` / `resources`), and the practical trade-offs made across performance, privacy, binary size, and maintainability. For historical evolution and deprecated designs, see [CHANGELOG.md](../CHANGELOG.md).
+These chapters explain how Typologue is built under the hood: how the shared Rust engine, SQLite database, lenient Japanese romaji matcher, offline and remote model pipelines, Web and Flutter frontends, CJK typography, and five-platform builds fit together, along with the engineering trade-offs behind each choice.
 
-## 1. Codebase Scale and Overall Architecture
+## Codebase Overview
 
-The core application consists of a single Rust core engine paired with two functionally equivalent frontends, totaling roughly 104,000 lines of core business logic:
+The application centers on a single Rust engine (`typologue`) paired with two feature-equivalent frontends (TypeScript Web and Dart Flutter), totaling roughly 104,000 lines of application and test-orchestration code:
 
-| Subsystem | Directory | Files | Lines of Code | Core Responsibilities |
+| Component | Directory | Files | Lines | Primary Responsibilities |
 | --- | --- | ---: | ---: | --- |
-| Rust Core Engine & Platform Bridges | `app/src-tauri/src/` | 124 | 62,172 | SQLite persistence, tokenization and dictionary lookup, lenient Japanese romaji matching, local and remote LLM structured-inference routing, OAuth subscription sign-in, speech synthesis, resource pack transactions, and backup import/export |
-| Web Frontend (TypeScript + Vite) | `app/web/src/` and `app/web/public/` | 24 | 14,130 | Lightweight DOM responsive UI, remote API configuration and model-routing workbench, shared instant preview and keyboard state machine, frontend EPUB parsing, and accessible focus restoration |
-| Flutter Frontend (Dart + CanvasKit) | `app/flutter/lib/` | 38 | 27,976 | Pixel-consistent cross-platform UI, remote API configuration and model-routing UI, custom typography and caret animations, and full business-route and keyboard-accessibility parity with Web |
-| Browser Host, Build & Automated Tests | `app/scripts/` | 29 | 17,570 | Local HTTP/WebSocket daemon bridge, dual-frontend multi-target build orchestration, and headless end-to-end smoke test and canonical screenshot capture suites |
+| Rust Core Engine and Platform Layer | `app/src-tauri/src/` | 124 | 62,172 | Bundled SQLite storage, tokenization and dictionary lookup, kana-graph Japanese romaji matching, local and remote structured LLM routing, OAuth subscription sign-in, offline TTS, atomic resource installs, and `.zip` backups |
+| Web Frontend (TypeScript + Vite) | `app/web/src/` and `app/web/public/` | 24 | 14,130 | Framework-free DOM responsive UI, isomorphic input preview, browser-side EPUB reader, remote API and routing views, and keyboard focus restoration |
+| Flutter Frontend (Dart + CanvasKit) | `app/flutter/lib/` | 38 | 27,976 | Cross-platform pixel-consistent UI, custom CJK reading layout and caret animation, and full screen and keyboard parity with Web |
+| Browser Host, Build, and Test Scripts | `app/scripts/` | 29 | 17,570 | `127.0.0.1` HTTP/WebSocket daemon bridge, five-platform build scripts, and headless browser visual and interaction tests |
 
 ```mermaid
 flowchart LR
   subgraph UI["Selectable Frontends"]
-    Web["Web UI (TypeScript + Vite)"]
-    Flutter["Flutter UI (Dart + CanvasKit/Skia)"]
+    Web["Web UI (TypeScript)"]
+    Flutter["Flutter UI (Dart)"]
   end
 
-  subgraph Transport["EngineBridge Transport Layer"]
+  subgraph Transport["EngineBridge Transport"]
     TauriIPC["Tauri v2 Native IPC"]
     LocalHTTP["Local HTTP + WebSocket (127.0.0.1)"]
   end
@@ -29,9 +29,9 @@ flowchart LR
     Practice["Practice, Romaji Graph & Pace"]
     Storage["SQLite Store, Revisions & Backup"]
     Content["External Language Packs, Dictionaries & Articles"]
-    Analysis["Warm Local Agent Harness (H1/H2/H3) & OPUS-MT"]
-    RemoteLLM["Remote LLM Profiles, OAuth & Grammar Schema"]
-    Speech["Pack Audio, eSpeak NG & Sherpa-ONNX"]
+    Analysis["Lazy Warm Local Models & OPUS-MT"]
+    RemoteLLM["Remote LLM Profiles, OAuth & JSON Schema"]
+    Speech["Pack Audio, Sherpa-ONNX & OS TTS"]
   end
 
   Web --> TauriIPC
@@ -42,19 +42,17 @@ flowchart LR
   LocalHTTP --> Core
 ```
 
-## 2. Chapter Guide
+## Chapters
 
-- [01. Overall Architecture and Cross-Platform Delivery Pipeline](01_Architecture_and_Runtime_Delivery.md): Three-repository decoupling and pack-free cold start, dual runtime modes (Tauri native shell and standalone browser daemon), `EngineBridge` transport decoupling, the dual-frontend × 5-platform CI pipeline, Ubuntu 22.04 Jammy `glibc 2.35` compatibility, and Android 16 KiB page-alignment strategy.
-- [02. Core Engine, Storage Architecture, and Input Pipeline](02_Engine_Storage_and_Input_Pipeline.md): SQLite schema and revision retention, optimistic concurrent write queue for practice sessions, full lenient Japanese romaji matching engine (`romaji/japanese-romaji.json`), zero-latency preview synchronization across both frontends, and long-passage segmentation estimation algorithms.
-- [03. External Offline Resources, Local & Remote Analysis, and Speech Pipeline](03_Offline_Resources_Analysis_and_Speech.md): Architecture and atomic installation transactions for the four categories of external offline resources, dictionary and grammar lookup, resident warm Local Language Mini-Agent (`H1/H2/H3`) with allowlisted public dictionary lookup, third-party remote API configuration and subscription sign-in, grammar-constrained structured output, reasoning-depth suppression and per-scenario model routing, offline speech synthesis, and storage governance.
-- [04. Dual-Frontend Implementation, Typography Engine, and Headless Visual Regression](04_Dual_Frontend_UI_and_Typography.md): Architectural comparison between Web and Flutter frontends, responsive layouts, CJK punctuation-clustering and zero-baseline-drift typography algorithms, dual-frontend UI parity for remote API and model routing, unified light/dark theme system, keyboard focus preservation, and full-surface headless screenshot comparison.
-- [05. Core Engineering Trade-Offs and Measured Verification Metrics](05_Engineering_Tradeoffs_and_Verification.md): Summary of alternatives and rationale behind key architectural decisions, dual-mode test baselines (standalone pack-free and with external resources), end-to-end wire-protocol benchmarks for the Local Language Mini-Agent and remote LLMs, and cross-platform real-device acceptance paths.
+- [Runtime and Cross-Platform Delivery](01_Architecture_and_Runtime_Delivery.md): Three-repository separation, native Tauri window vs. `127.0.0.1` browser daemon, `EngineBridge` transport decoupling, five-platform CI builds, Ubuntu 22.04 `glibc 2.35` linking, and Android 16 KiB page alignment.
+- [Engine, Storage, and Input Matching](02_Engine_Storage_and_Input_Pipeline.md): Immutable SQLite article revisions, optimistic typing preview and serialized batch saves, the kana-graph lenient Japanese romaji matcher, long-text portion planning, and multi-format article imports.
+- [Offline Resources, Models, and Speech](03_Offline_Resources_Analysis_and_Speech.md): External `.typopack` and model installation transactions, `< 5 ms` dictionary and grammar lookup, numeral/unit translation checks, small local model runtime (`WarmServer`, 1-token sense selection, allowlisted public dictionary lookup), remote LLM profiles and JSON Schema enforcement, and three-tier offline speech.
+- [Web and Flutter Frontends and Typography](04_Dual_Frontend_UI_and_Typography.md): Side-by-side comparison of the Web and Flutter frontends, trailing punctuation clustering, collapsed ruby rows, unified light/dark theming, and keyboard focus management.
+- [Design Trade-offs and Benchmarks](05_Engineering_Tradeoffs_and_Verification.md): Key architectural alternatives and trade-offs, test and latency benchmarks, and target-device verification steps.
 
-## 3. Canonical UI Screenshot Asset Policy
+## Automated Visual Regression and Screenshots
 
-All UI screens visited via headless browser automation are written automatically under canonical filenames into `content/screenshots/`. During verification of a new release, existing files are overwritten in place so the repository always keeps a complete set of real screenshots for the current version while avoiding historical binary bloat.
-
-Generation and refresh command (uses headless Chrome 158 and ChromeDriver to capture 30 Web screenshots and 17 Flutter screenshots—47 real screenshots in total; supports `--candidate-dir` or `--web-tar` / `--flutter-tar` + `--pack-from-tar`):
+Headless browser tests (`app/scripts/capture_docs_screenshots.py`, driving Chrome 158 and ChromeDriver against the real daemon) visit every major screen across Web (30 views) and Flutter (17 views), assert CJK layout geometry, and refresh the 47 canonical screenshots in `content/screenshots/` in place:
 
 ```bash
 python3 app/scripts/capture_docs_screenshots.py \
@@ -63,10 +61,10 @@ python3 app/scripts/capture_docs_screenshots.py \
   --out docs/content/screenshots
 ```
 
-To refresh only a single frontend, append `--frontend web` or `--frontend flutter`.
+Append `--frontend web` or `--frontend flutter` to refresh a single frontend.
 
-## 4. Related Documentation
+## Related Sections
 
-- For the end-to-end learner manual, see the [Typologue User Guide](../guide/README.md).
-- For upstream Product Design requirements, data contracts, and the 72 wireframe specifications, see [design/README.md](../design/README.md).
-- For release history and archived deprecated designs, see [CHANGELOG.md](../CHANGELOG.md).
+- Step-by-step learner manual: [User Guide](../guide/README.md)
+- Product philosophy, UI workflows, data model, and wireframes: [Product Design](../design/README.md)
+- Release milestones and retired early designs: [Changelog](../CHANGELOG.md)

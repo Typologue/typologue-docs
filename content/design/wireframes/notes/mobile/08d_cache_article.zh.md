@@ -17,12 +17,12 @@
 | 精简缓存 | [确认精简缓存](08e_cache_slim.md) |
 | 清除解读 | [确认清除解读](08f_cache_clear.md) |
 | 重新解析 | [重新解析](08g_cache_rebuild.md) |
-| 返回 | [来源页面](../../README.md#shared-navigation-and-overlays)。返回文章缓存列表或存储总览页面。 |
+| 返回 | [来源页面](../../README.md)。返回文章缓存列表或存储总览页面。 |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 纵向堆叠总大小、记录分组与针对该文章的操作按钮。
 
 将解析、生成结果与输入计划的占用大小分开列示。保护检查点与个人学习记录所引用的数据，仅重建所选范围内的缓存。
 
-[存储管理](../../../product/vision-and-prd.md#331-storage-management) · [存储计量](../../../architecture/storage-and-backup.md#7-storage-inventory-and-size-accounting)
+[存储管理](../../../study-and-interface.md) · [存储计量](../../../storage-and-backup.md)

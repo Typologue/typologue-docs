@@ -15,7 +15,7 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 完成 / 取消解析 | [管理单篇缓存](08d_cache_article.md) |
 | 返回 | [管理单篇缓存](08d_cache_article.md) |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Keep progress and cancel visible in the same workspace.
 
@@ -25,4 +25,4 @@ If a progress request fails after a task starts, request cancellation for that t
 
 Count fully prepared sentences with all applicable translations and contextual results ready. Report partial results and the number of incomplete sentences when work settles. Keep the chosen range visible throughout.
 
-[Storage management](../../../product/vision-and-prd.md#331-storage-management) · [Storage accounting](../../../architecture/storage-and-backup.md#7-storage-inventory-and-size-accounting)
+[Storage management](../../../study-and-interface.md) · [Storage accounting](../../../storage-and-backup.md)

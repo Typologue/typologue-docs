@@ -1,4 +1,4 @@
-# iOS build verification
+# iOS Build Archive
 
 The iOS and iPadOS build uses the same staged Web or Flutter UI and starter pack as the other native hosts. Tauri's Xcode configuration links `AVFAudio`, `GameController`, `Network`, `Security` and `UniformTypeIdentifiers`, sets iPhone and iPad orientations, and includes the `assets/` bundle resource directory. iOS build instructions (`typologue-app: README.md#ios-and-ipados`)
 
@@ -26,7 +26,7 @@ The Files picker resolves TAR by extension to support iOS 15. The shared importe
 
 An iPhone or iPad runtime test is still required for Files selection, Trash, in-place activation and actual OPUS-MT output. Use the same managed archive described in the build instructions and exercise Preview, Standard Study, cache reuse and inactive release removal in airplane mode. Build instructions (`typologue-app: README.md#ios-and-ipados`)
 
-The mobile bridge with model-defined source tags compiled for ARM64 iOS and both simulator architectures. The ARM64 iOS device probe linked the updated translation archive alongside the speech runtime. The two simulator link checks reached missing system export tables in the partial simulator SDK. [Tagged model format](../design/architecture/storage-and-backup.md#31-published-pack-and-local-installation-formats)
+The mobile bridge with model-defined source tags compiled for ARM64 iOS and both simulator architectures. The ARM64 iOS device probe linked the updated translation archive alongside the speech runtime. The two simulator link checks reached missing system export tables in the partial simulator SDK. [Tagged model format](../design/storage-and-backup.md)
 
 ## Managed neural speech
 

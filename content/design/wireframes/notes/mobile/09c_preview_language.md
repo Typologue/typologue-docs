@@ -15,10 +15,10 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 选择中文 / 英语 | [双语选段](09b_portion_preview_bilingual.md) |
 | 取消 / Esc | [双语选段](09b_portion_preview_bilingual.md) |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Present a compact picker above the article preview.
 
 Use the selected study profile and its maximum of two active reference languages. Preserve source anchors, both handles and the current position when closing the picker.
 
-[Practice and responsive layouts](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [Daily study and portion preview](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[Practice and responsive layouts](../../../study-and-interface.md)

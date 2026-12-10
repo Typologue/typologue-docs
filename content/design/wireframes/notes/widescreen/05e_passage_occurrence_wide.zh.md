@@ -24,9 +24,9 @@
 | --- | --- |
 | 打开课文概览 | 当确切保留的课程或片段修订版本可用时，打开其[课文概览](06_article_overview_wide.md)。 |
 | 朗读原句 | 留在本页面。朗读锚定的句子。 |
-| 返回 | [来源界面](../../README.md#shared-navigation-and-overlays)。返回打开该锚点的确切卡片、笔记、要素或精读面板。 |
+| 返回 | [来源界面](../../README.md)。返回打开该锚点的确切卡片、笔记、要素或精读面板。 |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 当已固定的对话提供说话人姓名时，在高亮语句上方显示原说话人，并在相邻行中标出说话人切换。
 
@@ -36,4 +36,4 @@
 
 在课文标题下方显示作者及可用的出版署名信息。保持该句高亮，并在句内强调所锚定的单词、构式或整句。当来源不可用时，保留已保存的署名与摘录（如有）。
 
-[回顾与个人记录](../../../product/vision-and-prd.md#35-passage-completion-and-article-review-05_completion_summarysvg--05_completion_summary_widesvg) · [知识回顾与笔记](../../../subsystems/knowledge-graph-and-notes.md)
+[回顾与个人记录](../../../study-and-interface.md)

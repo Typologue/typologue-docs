@@ -13,12 +13,12 @@
 
 | 控件或事件 | 去向与行为 |
 | --- | --- |
-| 清除 / 取消 | [来源页面](../../README.md#shared-navigation-and-overlays)。返回所选缓存视图，并在清理成功后刷新容量大小。 |
+| 清除 / 取消 | [来源页面](../../README.md)。返回所选缓存视图，并在清理成功后刷新容量大小。 |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 在确认对话框中保持受影响范围清晰可见。
 
 展示预计可回收空间，并保留可读课文原文、已固定的依赖项、学习进度、收藏与笔记。只有发起新的显式请求后才会重建已清除的结果。
 
-[存储管理](../../../product/vision-and-prd.md#331-storage-management) · [存储空间统计](../../../architecture/storage-and-backup.md#7-storage-inventory-and-size-accounting)
+[存储管理](../../../study-and-interface.md) · [存储空间统计](../../../storage-and-backup.md)

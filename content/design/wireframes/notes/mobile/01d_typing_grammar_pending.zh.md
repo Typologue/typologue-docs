@@ -6,7 +6,7 @@
 
 ## 进入与返回
 
-- 从 [常规精读](01_typing_practice.md) 通过`语法`进入。
+- 从 [常规精读](01_typing_practice.md) 通过 `语法` 进入。
 
 当下列操作路由至调用方时，使用来源视图作为返回或取消目标，并保留其选中状态与滚动位置。
 
@@ -20,7 +20,7 @@
 | 单词 | [当前单词](01g_study_word.md) |
 | 定位原句 | [课文原句](05e_passage_occurrence.md) |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 将可选的实时节奏、准确率与错误输入计数置于计时器与句子进度之间，使用共享的打字统计开关以及已保存的 CPM 或 WPM 单位选择。当节奏或准确率暂不可用时显示短横线，可见错误计数从零开始显示，关闭开关时隐藏该统计组。保持会话追踪、阅读时长估算及完成回顾可用。[打字统计设置](04s_typing_statistics.md)
 
@@ -32,4 +32,4 @@
 
 在精读、回顾与课文原句视图中，为经过验证的表达别名使用一致的语法结构标识与精确的原文片段位置。
 
-[精读练习与响应式布局](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [每日学习量与分段边界](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[精读练习与响应式布局](../../../study-and-interface.md)

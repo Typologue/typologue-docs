@@ -8,7 +8,7 @@ Edit shared preferences and the selected Korean learning profile.
 
 - From [选择学习语言](04e_learning_language_wide.md) via `韩语（设置）`.
 
-This view belongs to the app’s [shared navigation](../../README.md#shared-navigation-and-overlays).
+This view belongs to the app’s [shared navigation](../../README.md).
 
 | Control or event | Destination and behavior |
 | --- | --- |
@@ -23,10 +23,10 @@ This view belongs to the app’s [shared navigation](../../README.md#shared-navi
 | 资讯来源 | [资讯来源](04k_feed_manager_wide.md) |
 | 语言包与模型 | [离线资源](03_resource_manager_wide.md) |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Lay out the same shared profile and links inside the application shell.
 
 Use the current Korean capability set and keep shared typing controls available. Keep up to two active references and keep other target-language settings independent.
 
-[Preferences and configuration](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [Preference and backup contracts](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[Preferences and configuration](../../../study-and-interface.md) · [Local storage and backup](../../../storage-and-backup.md)

@@ -17,8 +17,8 @@ Create or edit a third-party LLM API profile, switch between API key and subscri
 | 保存 / 取消 / 删除配置 | [远端 API 配置](04t_api_profiles.md). Deleting resets dependent task routes to local defaults. |
 | 返回 | [远端 API 配置](04t_api_profiles.md). |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Show only a masked hint for already saved API keys; leaving the key field blank on edit preserves the stored secret. Reject non-loopback `http://` URLs with a clear validation message.
 
-[Remote LLM providers and structured outputs](../../../subsystems/remote-llm-and-routing.md) · [Storage schema](../../../architecture/storage-and-backup.md#8-remote-llm-profiles-credentials-and-task-model-routing)
+[Remote LLM providers and structured outputs](../../../analysis-and-models.md) · [Storage schema](../../../storage-and-backup.md)

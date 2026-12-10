@@ -19,7 +19,7 @@
 | 语言要素 | [语言要素](07c_language_elements_wide.md) |
 | 返回 | [我的练习](01e_practice_library_wide.md) |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 将已完成摘录与两项操作保持在同一阅读工作区中。
 
@@ -29,4 +29,4 @@
 
 当已确认范围支持朗读时，将 `朗读本段` 扬声器按钮置于摘录下方的尾端。朗读遵循已固定的句子顺序，并保持已完成检查点完整无损。
 
-[回顾与个人记录](../../../product/vision-and-prd.md#35-passage-completion-and-article-review-05_completion_summarysvg--05_completion_summary_widesvg) · [知识回顾与笔记](../../../subsystems/knowledge-graph-and-notes.md)
+[回顾与个人记录](../../../study-and-interface.md)

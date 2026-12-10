@@ -24,12 +24,12 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 日语（设置） | [设置（日语）](04_settings.md) |
 | 英语（设置） | [设置（英语）](04c_settings_english.md) |
 | 韩语（设置） | [设置（韩语）](04r_settings_korean.md) |
-| 选择语言（其他入口） / 取消 | [Originating screen](../../README.md#shared-navigation-and-overlays). Update only the originating discovery, import, source, daily amount or reference context. |
+| 选择语言（其他入口） / 取消 | [Originating screen](../../README.md). Update only the originating discovery, import, source, daily amount or reference context. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Use a short chooser with the selected language indicated.
 
 Keep the active typing session pinned to its current learning language. Preserve the caller’s draft. When opened from Settings, show the selected platform and language-specific controls.
 
-[Preferences and configuration](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [Preference and backup contracts](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[Preferences and configuration](../../../study-and-interface.md) · [Local storage and backup](../../../storage-and-backup.md)

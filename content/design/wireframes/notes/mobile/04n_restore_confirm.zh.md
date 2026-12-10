@@ -14,10 +14,10 @@
 | --- | --- |
 | 恢复备份 / 取消 | [备份与恢复](04m_backup.md) |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 在视觉上明确区分替换操作与取消操作。
 
 明确说明当前本地数据将被替换。仅当暂存备份通过校验时才启用确认按钮，且初始焦点置于“取消”按钮。替换过程中保持确认界面可见并禁用所有操作按钮。若替换失败，显示错误信息，保持原有数据完整不变，将焦点返回“取消”按钮，并允许重试。点击“取消”时释放暂存副本。
 
-[偏好与配置](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [偏好与备份契约](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[偏好与配置](../../../study-and-interface.md) · [本地存储与备份](../../../storage-and-backup.md)

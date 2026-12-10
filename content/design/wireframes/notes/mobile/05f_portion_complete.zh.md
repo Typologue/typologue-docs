@@ -6,8 +6,8 @@
 
 ## 进入与返回
 
-- 来自[常规精读](01_typing_practice.md)，通过`完成长文片段`进入。
-- 来自[专注模式](01b_typing_practice_focus.md)，通过`完成长文片段`进入。
+- 来自[常规精读](01_typing_practice.md)，通过 `完成长文片段` 进入。
+- 来自[专注模式](01b_typing_practice_focus.md)，通过 `完成长文片段` 进入。
 
 当下方操作路由回调用方时，使用来源界面执行返回或取消，并保留其选中状态与滚动位置。
 
@@ -19,7 +19,7 @@
 | 语言要素 | [语言要素](07c_language_elements.md) |
 | 返回 | [我的练习](01e_practice_library.md) |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 将实际已完成的片段摘录置于回顾与下一片段操作按钮上方。
 
@@ -27,6 +27,6 @@
 
 按假名与罗马字设置显示摘录中已固定的日语读音。在所展示的尝试中标记精确跳过的来源单元，并在摘录与课文回顾中保持其句级状态可见。
 
-当已选定片段范围支持朗读时，将`朗读本段`扬声器置于摘录下方末尾边缘。朗读遵循已固定的句子顺序，并保持已完成进度检查点完好无损。
+当已选定片段范围支持朗读时，将 `朗读本段` 扬声器置于摘录下方末尾边缘。朗读遵循已固定的句子顺序，并保持已完成进度检查点完好无损。
 
-[回顾与个人记录](../../../product/vision-and-prd.md#35-passage-completion-and-article-review-05_completion_summarysvg--05_completion_summary_widesvg) · [知识回顾与笔记](../../../subsystems/knowledge-graph-and-notes.md)
+[回顾与个人记录](../../../study-and-interface.md)

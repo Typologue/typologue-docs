@@ -17,12 +17,12 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 精简缓存 | [确认精简缓存](08e_cache_slim_wide.md) |
 | 清除解读 | [确认清除解读](08f_cache_clear_wide.md) |
 | 重新解析 | [重新解析](08g_cache_rebuild_wide.md) |
-| 返回 | [Originating screen](../../README.md#shared-navigation-and-overlays). Return to the article-cache list or storage overview. |
+| 返回 | [Originating screen](../../README.md). Return to the article-cache list or storage overview. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Make the selected article and scope clear above its actions.
 
 Keep parsing, generated results and input-plan amounts separate. Protect references held by checkpoints and personal study records. Rebuild only the chosen range.
 
-[Storage management](../../../product/vision-and-prd.md#331-storage-management) · [Storage accounting](../../../architecture/storage-and-backup.md#7-storage-inventory-and-size-accounting)
+[Storage management](../../../study-and-interface.md) · [Storage accounting](../../../storage-and-backup.md)

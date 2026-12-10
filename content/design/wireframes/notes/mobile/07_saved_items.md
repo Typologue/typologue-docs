@@ -6,7 +6,7 @@ Read a saved word and connect its attested occurrences across articles.
 
 ## Entry and return
 
-This view belongs to the app’s [shared navigation](../../README.md#shared-navigation-and-overlays).
+This view belongs to the app’s [shared navigation](../../README.md).
 
 | Control or event | Destination and behavior |
 | --- | --- |
@@ -17,7 +17,7 @@ This view belongs to the app’s [shared navigation](../../README.md#shared-navi
 | 取消收藏 / 朗读 | Same screen. Update or play the current item without leaving the page. |
 | 关系图 | [关系图](07d_relationship_graph.md). Switch the published connections for the saved item when it has two or more. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Open source and note actions in their own destinations from the stacked record.
 
@@ -29,4 +29,4 @@ When a saved English sense resolves to an installed CMUdict spelling, place the 
 
 Show index coverage in Other studied articles when some or all of its sources have been cleared. Refresh the discovered results if coverage changes between pages.
 
-[Review and personal records](../../../product/vision-and-prd.md#35-passage-completion-and-article-review-05_completion_summarysvg--05_completion_summary_widesvg) · [Knowledge review and notes](../../../subsystems/knowledge-graph-and-notes.md)
+[Review and personal records](../../../study-and-interface.md)

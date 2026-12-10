@@ -15,9 +15,9 @@
 | --- | --- |
 | 导入更新 | [选择资源文件](03h_resource_file_picker.md)。将翻译模型类型与当前翻译方向传入校验流程。 |
 | 卸载 | [确认卸载资源](03g_remove_resource.md) |
-| 返回 | [来源页面](../../README.md#shared-navigation-and-overlays)。返回打开此资源的资源目录或存储列表。 |
+| 返回 | [来源页面](../../README.md)。返回打开此资源的资源目录或存储列表。 |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 使用独立详情页，并将“导入更新”与“卸载”作为分离的操作入口。
 
@@ -25,4 +25,4 @@
 
 原生 Linux、macOS、Windows 以及支持翻译的移动端客户端均会为已导入版本提供“导入更新”、版本选择与“卸载”操作。可通过重启桌面应用或就地重载 Android、iOS、iPadOS 引擎使版本切换生效；卸载前需先停止使用所选版本并应用更改以释放相关文件。对于外部配置的解包桌面端模型，提供只读检查视图；共享的翻译条目会链接至本地语言模型，且共享文件大小仅计算一次。
 
-[离线资源与模型管理](../../../product/vision-and-prd.md#33-offline-resource--model-manager-03_resource_managersvg--03_resource_manager_widesvg) · [分发与按需安装](../../../subsystems/local-analysis.md#32-distribution-and-on-demand-installation)
+[离线资源与模型管理](../../../study-and-interface.md) · [分发与按需安装](../../../analysis-and-models.md)

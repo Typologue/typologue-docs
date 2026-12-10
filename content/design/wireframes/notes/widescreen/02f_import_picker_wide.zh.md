@@ -14,10 +14,10 @@
 | --- | --- |
 | 选择课文文件 / 取消 | [导入课文（文件）](02c_import_file_wide.md) |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 使用桌面端系统打开文件对话框。
 
 线框图用于标明所需的衔接状态，实际运行应调用支持相应课文文件类型的宿主选择器。取消操作会保留当前选中项、滚动位置以及已选章节，并将键盘焦点返回至“选择文件”。
 
-[发现与导入](../../../product/vision-and-prd.md#32-discover--import-articles-view-02_discover_articlessvg--02_discover_articles_widesvg) · [课文操作](../../../architecture/engine-protocol.md#2-article-lookup-and-resource-operations)
+[发现与导入](../../../study-and-interface.md) · [课文操作](../../../engine-protocol.md)

@@ -21,7 +21,7 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 导入课文 | [摘要准备中](06b_article_overview_pending.md) |
 | 取消 / 返回 | [发现与导入](02_discover_articles.md) |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Keep the file picker and language chooser as separate touch targets.
 
@@ -31,4 +31,4 @@ The host supplies a local file handle. Keep title and source identity when openi
 
 Place the language selector above the file panel. A rejected replacement keeps the previous file and chapter. Return keyboard focus to Choose File on cancellation or rejection and to the chapter selector when an EPUB opens.
 
-[Discover and import](../../../product/vision-and-prd.md#32-discover--import-articles-view-02_discover_articlessvg--02_discover_articles_widesvg) · [Article operations](../../../architecture/engine-protocol.md#2-article-lookup-and-resource-operations)
+[Discover and import](../../../study-and-interface.md) · [Article operations](../../../engine-protocol.md)

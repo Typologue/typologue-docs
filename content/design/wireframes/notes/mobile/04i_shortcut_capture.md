@@ -14,10 +14,10 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | --- | --- |
 | 保存 / 取消 | [键盘快捷键](04h_shortcuts.md) |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Keep the selected command and Save visible above device input.
 
 Show the pending chord in the field and validate reserved or conflicting bindings before saving. After capturing a chord, Tab moves through Cancel and Save while the field retains the chord. Refocusing the field lets the learner capture another chord. Escape or Cancel preserves the saved binding. If saving fails, retain the pending chord and show the error inside the dialog. If another window changed the settings, refresh the saved bindings and validate the pending chord again before the learner retries.
 
-[Preferences and configuration](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [Preference and backup contracts](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[Preferences and configuration](../../../study-and-interface.md) · [Local storage and backup](../../../storage-and-backup.md)

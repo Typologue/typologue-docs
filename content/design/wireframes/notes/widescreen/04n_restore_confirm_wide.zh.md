@@ -14,10 +14,10 @@
 | --- | --- |
 | 恢复备份 / 取消 | [备份与恢复](04m_backup_wide.md) |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 在模态弹窗中同时展示已校验的归档信息及其影响范围。
 
 明确说明当前本地数据将被替换。仅在暂存备份通过校验后才启用确认按钮，且初始焦点落在“取消”上。在执行替换期间保持确认弹窗可见并禁用其操作按钮。若发生失败，显示错误信息、保持原数据存储完整无损，并将焦点退回“取消”同时允许再次尝试。点击“取消”会释放暂存副本。
 
-[偏好与配置](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [偏好与备份契约](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[偏好与配置](../../../study-and-interface.md) · [本地存储与备份](../../../storage-and-backup.md)

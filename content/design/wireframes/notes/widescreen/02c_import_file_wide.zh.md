@@ -21,7 +21,7 @@
 | 导入课文 | [摘要准备中](06b_article_overview_pending_wide.md) |
 | 取消 / 返回 | [发现与导入](02_discover_articles_wide.md) |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 在导入面板中展示支持的输入格式及已选文件信息。
 
@@ -31,4 +31,4 @@
 
 将语言选择器置于文件面板上方。若替换文件被拒绝，则保留此前的文件与章节选择；取消或被拒绝时将键盘焦点返回至 `选择文件`，打开 EPUB 后则将焦点移至章节选择器。
 
-[发现与导入](../../../product/vision-and-prd.md#32-discover--import-articles-view-02_discover_articlessvg--02_discover_articles_widesvg) · [课文操作](../../../architecture/engine-protocol.md#2-article-lookup-and-resource-operations)
+[发现与导入](../../../study-and-interface.md) · [课文操作](../../../engine-protocol.md)

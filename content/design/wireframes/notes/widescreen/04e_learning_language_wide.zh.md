@@ -24,12 +24,12 @@
 | 日语（设置） | [设置（日语）](04_settings_wide.md) |
 | 英语（设置） | [设置（英语）](04c_settings_english_wide.md) |
 | 韩语（设置） | [设置（韩语）](04r_settings_korean_wide.md) |
-| 选择语言（其他入口） / 取消 | [来源页面](../../README.md#shared-navigation-and-overlays)。仅更新来源处的发现、导入、资讯来源、每日学习量或参考语言上下文。 |
+| 选择语言（其他入口） / 取消 | [来源页面](../../README.md)。仅更新来源处的发现、导入、资讯来源、每日学习量或参考语言上下文。 |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 将选择器居中展示，并在关闭时把键盘焦点还原至调用方控件。
 
 保持正在进行的打字会话锁定为其当前学习语言。保留调用方的草稿内容。从设置页打开时，展示所选平台与对应语言的专属控件。
 
-[偏好与配置](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [偏好与备份契约](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[偏好与配置](../../../study-and-interface.md) · [本地存储与备份](../../../storage-and-backup.md)

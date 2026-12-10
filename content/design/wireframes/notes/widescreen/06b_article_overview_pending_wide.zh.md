@@ -18,9 +18,9 @@
 | 摘要已就绪 | [课文概览](06_article_overview_wide.md) |
 | 开始练习 | [常规精读](01_typing_practice_wide.md) |
 | 开始练习（长文新片段） | [长文选段](09_portion_preview_wide.md) |
-| 返回 | [来源界面](../../README.md#shared-navigation-and-overlays)。返回来源列表或会话。 |
+| 返回 | [来源界面](../../README.md)。返回来源列表或会话。 |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 在摘要准备期间，根据学习者的假名与罗马音设置保持已固定的日语读音层可见。图示展示假名注音层。
 
@@ -32,4 +32,4 @@
 
 摘要就绪后，按[课文概览](06_article_overview_wide.md)中的参考语言顺序在对应位置显示各待译译文，同时保持任何已就绪的译文可见。
 
-[精读与响应式布局](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [每日学习量与片段预览](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[精读与响应式布局](../../../study-and-interface.md)

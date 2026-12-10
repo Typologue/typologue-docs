@@ -15,12 +15,12 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | --- | --- |
 | 课文 | [课文回顾](05_completion_summary.md) |
 | 单词 | [单词回顾](05b_review_vocabulary.md) |
-| 返回 | [Originating screen](../../README.md#shared-navigation-and-overlays). Return to the previous study list or completed portion. [My Practice](01e_practice_library.md) |
+| 返回 | [Originating screen](../../README.md). Return to the previous study list or completed portion. [My Practice](01e_practice_library.md) |
 | 定位原句 / 查看课文 | [课文原句](05e_passage_occurrence.md) |
 | 句子筛选 | Same screen. Filter within the current passage. |
 | 生成本句分析 / 重试本句分析 | Same screen. Prepare contextual analysis for the selected original sentence in the pinned revision. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Give each card enough room for the example and its `定位原句` arrow. Both open the original sentence at that construction's exact span. Give the arrow an accessible name that identifies the construction and sentence. Keyboard Back restores the opening control and the previous reading position and reveals the control after resizing.
 
@@ -36,4 +36,4 @@ Show `全部` and direct sentence buttons when one or two sentences have grammar
 
 Use the same construction identity and exact source span for a verified expression alias in Study, review and the original sentence view.
 
-[Review and personal records](../../../product/vision-and-prd.md#35-passage-completion-and-article-review-05_completion_summarysvg--05_completion_summary_widesvg) · [Knowledge review and notes](../../../subsystems/knowledge-graph-and-notes.md)
+[Review and personal records](../../../study-and-interface.md)

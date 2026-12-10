@@ -8,7 +8,7 @@ Edit shared preferences and the selected English learning profile.
 
 - From [选择学习语言](04e_learning_language_wide.md) via `英语（设置）`.
 
-This view belongs to the app’s [shared navigation](../../README.md#shared-navigation-and-overlays).
+This view belongs to the app’s [shared navigation](../../README.md).
 
 | Control or event | Destination and behavior |
 | --- | --- |
@@ -23,7 +23,7 @@ This view belongs to the app’s [shared navigation](../../README.md#shared-navi
 | 资讯来源 | [资讯来源](04k_feed_manager_wide.md) |
 | 语言包与模型 | [离线资源](03_resource_manager_wide.md) |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Use the shared content labels `语法` and `单词` wherever the analysis switches are shown.
 
@@ -31,4 +31,4 @@ Keep the English IPA card, analysis and data sections in the same settings shell
 
 English IPA is a display preference. Render the dictionary pronunciation locally in the Standard Study word panel and Focus lookup. Preserve the spelling matcher and the stored Japanese profile. Exclude English from its own reference choices.
 
-[Preferences and configuration](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [Preference and backup contracts](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[Preferences and configuration](../../../study-and-interface.md) · [Local storage and backup](../../../storage-and-backup.md)

@@ -16,7 +16,7 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 选择语言 / 不使用 / 取消 | [参考语言](04d_reference_languages_wide.md) |
 | 选择语言 / 取消 in Study | Return to the same Study panel and reference control. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Provide the same choices in a keyboard-accessible overlay.
 
@@ -24,4 +24,4 @@ Offer entries in the configured library that differ from the learning language a
 
 In Study, list the two active references and mark the selected one. Choosing a language updates the current translation and explanations. Cancel or Escape retains the reference. The picker receives keyboard input until it closes, and the typed prefix stays in place.
 
-[Preferences and configuration](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [Preference and backup contracts](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[Preferences and configuration](../../../study-and-interface.md) · [Local storage and backup](../../../storage-and-backup.md)

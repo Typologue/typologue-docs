@@ -15,7 +15,7 @@
 | 完成 / 取消解析 | [管理单篇缓存](08d_cache_article.md) |
 | 返回 | [管理单篇缓存](08d_cache_article.md) |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 将解析进度与取消操作保持在同一工作区内可见。
 
@@ -25,4 +25,4 @@
 
 统计所有适用译文与上下文解读均已就绪的完整句数。任务结束时报告部分完成结果及未完成句数，并在全过程中保持所选范围可见。
 
-[存储管理](../../../product/vision-and-prd.md#331-storage-management) · [存储计量](../../../architecture/storage-and-backup.md#7-storage-inventory-and-size-accounting)
+[存储管理](../../../study-and-interface.md) · [存储计量](../../../storage-and-backup.md)

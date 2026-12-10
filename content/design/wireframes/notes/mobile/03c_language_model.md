@@ -15,9 +15,9 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | --- | --- |
 | 导入更新 | [选择资源文件](03h_resource_file_picker.md). Filter the picker to compatible model companions. |
 | 卸载 | [确认卸载资源](03g_remove_resource.md) |
-| 返回 | [Originating screen](../../README.md#shared-navigation-and-overlays). Return to the catalog or storage list that opened this resource. |
+| 返回 | [Originating screen](../../README.md). Return to the catalog or storage list that opened this resource. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Use a dedicated screen with separate Import Update and Uninstall actions.
 
@@ -25,4 +25,4 @@ Describe the local model and the summary, vocabulary and grammar work it serves.
 
 The desktop build shows measured weights, runners, and support files for each imported companion. Import an update from the model detail. Use the selection and restart controls to switch releases. Uninstall an inactive release from the same detail.
 
-[Resource and model management](../../../product/vision-and-prd.md#33-offline-resource--model-manager-03_resource_managersvg--03_resource_manager_widesvg) · [Distribution and installation](../../../subsystems/local-analysis.md#32-distribution-and-on-demand-installation)
+[Resource and model management](../../../study-and-interface.md) · [Distribution and installation](../../../analysis-and-models.md)

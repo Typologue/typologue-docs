@@ -15,10 +15,10 @@
 | 选择备份文件 | [确认恢复备份](04n_restore_confirm_wide.md) |
 | 取消 | [备份与恢复](04m_backup_wide.md) |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 在桌面窗口和平板设备上调用宿主系统文件选择器。
 
 使用带有备份类型筛选的宿主文件选择器。在启用数据替换前校验所选备份。点击“取消”会保持原有数据存储和当前界面状态不变。
 
-[偏好与配置](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [偏好与备份契约](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[偏好与配置](../../../study-and-interface.md) · [本地存储与备份](../../../storage-and-backup.md)

@@ -31,7 +31,7 @@
 | 完成短课文 | [课文回顾](05_completion_summary_wide.md) |
 | 完成长文片段 | [长文片段完成](05f_portion_complete_wide.md) |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 对于带角色对话的文本，在每位说话人轮次的首句上方显示来源说话人名称，且不将其纳入学习者需要输入的文本。
 
@@ -45,4 +45,4 @@
 
 开始或恢复直接练习后即可立即使用实体键盘输入。在默认键位下，当学习者将焦点移至按钮后，按 `Space` 可激活该按钮。
 
-[练习与响应式布局](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [每日学习与选段预览](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[练习与响应式布局](../../../study-and-interface.md)

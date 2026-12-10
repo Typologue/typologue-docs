@@ -11,9 +11,9 @@
 | 控件或事件 | 目标页面与行为 |
 | --- | --- |
 | 导入 | [正在导入](03f_resource_transfer.md) |
-| 取消 / 返回 | [来源页面](../../README.md#shared-navigation-and-overlays)。返回打开选择器的资源目录或资源详情页。 |
+| 取消 / 返回 | [来源页面](../../README.md)。返回打开选择器的资源目录或资源详情页。 |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 在发布名称下方显示所选文件名。对于键盘操作，校验通过后默认将焦点置于“返回”，返回时将焦点恢复至原导入触发按钮。
 
@@ -25,4 +25,4 @@
 
 当所选语言模型归档中包含可执行运行器时，显示可执行运行器提示；移动端的 GGUF 归档则显示语言模型名称及实测归档大小。
 
-[导入存储契约](../../../architecture/storage-and-backup.md#31-published-pack-and-local-installation-formats) · [本地资源导入设计](../../../product/vision-and-prd.md#332-importing-local-resource-files)
+[本地存储与备份](../../../storage-and-backup.md) · [本地资源导入设计](../../../study-and-interface.md)

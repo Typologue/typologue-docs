@@ -1,6 +1,6 @@
-# Limited contextual language quality check on Linux
+# Contextual Sense and Grammar Tests
 
-December 9, 2026. Four newly written source sentences exercise a Korean grammar overlap, Japanese loanword and verb senses, and an English negative grammar control. The expected meanings were written independently of model output and checked against the local named catalog/dictionary entries. A single evaluator reviewed the model outputs against these expectations. This diagnostic subset uses the criteria in [design section 6](../design/subsystems/local-analysis.md#6-runtime-evaluation-and-acceptance). Existing checks already cover the Korean r31 overlap `인정하고 싶지 않았다`, scripted English `Call`, and the earlier r9 Qwen2.5 comparison. This pass uses four different inputs.
+December 9, 2026. Four newly written source sentences exercise a Korean grammar overlap, Japanese loanword and verb senses, and an English negative grammar control. The expected meanings were written independently of model output and checked against the local named catalog/dictionary entries. A single evaluator reviewed the model outputs against these expectations. This diagnostic subset uses the criteria in [design section 6](../design/analysis-and-models.md). Existing checks already cover the Korean r31 overlap `인정하고 싶지 않았다`, scripted English `Call`, and the earlier r9 Qwen2.5 comparison. This pass uses four different inputs.
 
 ## Source judgments and engine results
 
@@ -153,9 +153,9 @@ The frozen sentence reached the genuine Qwen3 4B model with `1207610:10` first f
 
 ## English do not and source-attested auxiliaries
 
-The frozen RC6 pump sentence includes the published intransitive `work:2`. Its model result gave a partly misleading explanation of `did` using the dictionary's main-verb `do:1` row. The post-RC7 draft recognizes the exact preceding `do`, `does`, or `did` and `not` when the following word has an attested ECDICT verb sense. It prioritizes that predicate in the prompt and only offers an auxiliary for the preceding occurrence if its dictionary row is tagged as such. Ordinary lookups continue to return the base senses. The narrowed ordered evidence uses a separate cache key.
+The frozen RC6 pump sentence includes the published intransitive `work:2`. Its model result gave a partly misleading explanation of `did` using the dictionary's main-verb `do:1` row. The post-RC7 recognizes the exact preceding `do`, `does`, or `did` and `not` when the following word has an attested ECDICT verb sense. It prioritizes that predicate in the prompt and only offers an auxiliary for the preceding occurrence if its dictionary row is tagged as such. Ordinary lookups continue to return the base senses. The narrowed ordered evidence uses a separate cache key.
 
-The actual starter r33 Qwen3 4B rerun chose `work:2` on units `[8,9)` and described the pump's operation. It did not publish a contextual `do` sense. The source, input-plan ID, and full base cards matched RC6. The ready result took 46.563 seconds with concurrent build work on the host and reopened exactly without another inference call. The engine was a draft debug build carrying the post-RC7 code. Metadata, raw model output and the reproducer are in `app/.artifacts/english-negative-auxiliary-r33-20261209/`.
+The actual starter r33 Qwen3 4B rerun chose `work:2` on units `[8,9)` and described the pump's operation. It did not publish a contextual `do` sense. The source, input-plan ID, and full base cards matched RC6. The ready result took 46.563 seconds with concurrent build work on the host and reopened exactly without another inference call. The engine was a debug build carrying the post-RC7 code. Metadata, raw model output and the reproducer are in `app/.artifacts/english-negative-auxiliary-r33-20261209/`.
 
 ## One contextual sense per word occurrence
 

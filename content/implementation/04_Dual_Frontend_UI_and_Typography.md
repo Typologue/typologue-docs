@@ -1,49 +1,44 @@
-# 04. Dual-Frontend Implementation, Typography Engine, and Headless Visual Regression
+# Web and Flutter Frontends and Typography
 
-Typologue maintains two frontends in parallel—Web (TypeScript + Vite) and Flutter (Dart + CanvasKit/Skia)—sharing the same Rust core engine and the same Chinese/English internationalization catalog (`app/shared/i18n/`). This chapter documents the dual-frontend code structure, responsive layout strategy, CJK ruby annotation and orphan-prevention punctuation typography engine, theming system, and automated headless visual regression mechanism.
+Typologue maintains two complete frontends — Web (`TypeScript` + `Vite`) and Flutter (`Dart` + `CanvasKit` / `Skia`) — on top of the same Rust engine and English / Simplified Chinese UI catalogs (`app/shared/i18n/`). This chapter covers how the two frontends stay aligned, how both eliminate CJK ruby and punctuation layout glitches, and how keyboard focus and visual regressions are verified.
 
-## 4.1 Dual-Frontend Architecture Comparison and Shared Logic Reuse
+## Comparing the Two Frontends
 
-| Dimension | Web Frontend (`app/web/`) | Flutter Frontend (`app/flutter/`) |
+| Aspect | Web Frontend (`app/web/`) | Flutter Frontend (`app/flutter/`) |
 | --- | --- | --- |
-| Rendering Pipeline | Native HTML5 DOM + framework-free lightweight templates + CSS Grid/Flexbox (14,130 lines) | Dart widget tree + CanvasKit/Skia cross-platform consistent rasterization (27,976 lines) |
-| Shared Input Preview | Loads `app/web/public/typologue-input-preview.js` directly | `app/flutter/lib/input_preview.dart` mirrors the isomorphic algorithm and maintains unit-test parity |
-| Keyboard & IME Capture | `typologue-study-keyboard.js` coordinates direct typing with hidden/explicit IME input fields | `FocusNode` + conditional transparent `TextField` (switching between direct physical key passthrough and touch/IME input) |
-| Smooth Caret Animation | Web Animations API (`movePassageCaret`, 90 ms `ease-out`, honoring the reduced-motion preference) | `PassageCaret` custom rendering overlay with smooth interpolation |
-| Bundle Characteristics | Lightweight native WebView shell with no extra rendering engine or CJK fonts bundled, yielding the smallest binary size | Bundled Flutter CanvasKit renderer and Noto Sans CJK fonts for pixel-level consistency across platforms |
+| Rendering stack | Native HTML5 DOM + framework-free templates + CSS Grid / Flexbox (14,130 lines) | Dart widget tree + CanvasKit / Skia rasterization (27,976 lines) |
+| Instant typing preview | Loads `app/web/public/typologue-input-preview.js` directly | Mirrors the isomorphic state machine in `app/flutter/lib/input_preview.dart` with shared unit tests |
+| Keyboard and IME handling | `typologue-study-keyboard.js` coordinates direct keystrokes with hidden/explicit IME fields | `FocusNode` tree + conditional `TextField` switching between hardware keys and touch/IME composition |
+| Caret animation | Web Animations API (`movePassageCaret`, $90\text{ ms}$ `ease-out`, honoring reduced motion) | Custom `PassageCaret` overlay with smooth within-line interpolation |
+| Packaging trade-off | Smallest installer footprint and native OS font rendering | Bundles CanvasKit and `Noto Sans CJK` for pixel-identical layout across every OS and WebView version |
 
-The two frontends maintain strict 1:1 parity in information architecture: widescreen layouts (`$\ge 768\text{ px}$`) use a left navigation rail paired with a two-column or multi-column card main area; portrait layouts (`$< 768\text{ px}$`) switch to a 5-item bottom navigation bar (Practice / Discover / Favorites / Resources / Settings), while long action pages (such as "Start practice" in Article Overview) pin their primary CTA to the bottom so it is never obscured by the bottom navigation bar.
+Both frontends share the same responsive breakpoint: widescreen windows ($\ge 768\text{ px}$) show a left navigation rail beside multi-column cards or side-by-side reference panes, while portrait screens ($< 768\text{ px}$) switch to a five-tab bottom bar and pin primary actions (such as `Start practice` in Article Overview) above the bar.
 
-## 4.2 CJK Ruby Annotation and Punctuation Clustering Typography Engine
+## CJK Ruby and Punctuation Layout Algorithms
 
-The most common visual defects in foreign-language reading and typing interfaces include orphaned periods (`。`) at the start of a line, floating romaji hovering above kana-only words with empty vertical gaps, oversized whitespace breaks between speaker labels and body text, and vertical line jitter when lenient typing hints switch. Typologue implements deterministic typography algorithms across both Web and Flutter to eliminate all of these issues.
+Foreign-language typing views commonly suffer from four layout bugs: orphaned periods (`。`) wrapping onto the start of a new line, romaji floating awkwardly high above kana-only words, huge vertical gaps between dialogue speaker labels and passage lines, and vertical line jitter when dynamic romaji hints change length. Both Web and Flutter solve all four deterministically:
 
-### 1. Non-Breaking Trailing Punctuation Clustering
+### 1. Non-Breaking Trailing Punctuation Clusters
 
-- Web (`app/web/src/reading.ts`): `isTrailingPunctuation` matches all CJK and Latin trailing punctuation characters (`。、！？．，：；」』）】〉》〕・…”’.,!?;:)]`), and `groupTrailingPunctuation` wraps each word unit together with one or more immediately following trailing punctuation marks inside `<span class="reading-cluster">` (`display: inline-flex; flex-wrap: nowrap; align-items: flex-end;`).
-- Flutter (`app/flutter/lib/reading.dart`): `groupTrailingPunctuationWidgets` binds the final fragment of an adjacent word item and its trailing punctuation widgets into a non-wrapping `Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end)`.
-- Result: At any viewport width or zoom level, line wraps always occur between words—`ください。` wraps as a single indivisible unit without ever stranding an orphaned period.
+- Web (`app/web/src/reading.ts`): `isTrailingPunctuation` matches CJK and Latin closing punctuation (`。、！？．，：；」』）】〉》〕・…”’.,!?;:)]`), and `groupTrailingPunctuation` wraps each word and its trailing punctuation inside an indivisible `<span class="reading-cluster">` (`display: inline-flex; flex-wrap: nowrap; align-items: flex-end`).
+- Flutter (`app/flutter/lib/reading.dart`): `groupTrailingPunctuationWidgets` binds the final fragment of a word with its trailing punctuation inside a non-wrapping `Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end)`.
+- Effect: Line wraps always fall between words — `ください。` moves to the next line together and never leaves an orphaned period at the start of a line.
 
-### 2. Collapsing Empty Ruby Tracks and Eliminating Baseline Gaps
+### 2. Collapsed Empty Ruby Tracks and Zero Baseline Drift
 
-- Collapsing empty tracks: On Web, `.reading-core` defaults to a three-row grid of `15px 16px auto` (romaji / kana / base text), attaching `.no-kana` (`15px 0px auto`) and `.no-romaji` (`0px 16px auto`) for kana-only or romaji-free items; on Flutter, `ReadingWord` renders a 16 px slot only when the corresponding annotation is non-empty. Romaji above kana-only words (such as `いらっしゃいませ`, `すみません`, and `ください`) sits directly against the base text instead of floating 16 px above it.
-- Eliminating Web `inline-grid` baseline strut gaps: The CSS specification defines an `inline-grid`'s baseline at its first grid row (`.reading-romaji`). When the parent `.reading-group` used `display: inline-block`, the `line-height` of the inner anonymous line box (`1` in Standard Study Mode, or inheriting `.line`'s `2.15`, i.e., `90.8 px`, in Focus Mode) pushed the entire word block downward by 27–50 px, causing severe visual disconnection between speaker labels (`店員` / `客`) and the body text. Changing `.reading-group` to `display: inline-flex; align-items: flex-end;` completely removes this anonymous line-box baseline strut, tightening the measured speaker-to-romaji gap to an exact `5.81 px` in both Standard Study Mode and Focus Mode.
-- 0 px punctuation baseline alignment and zero-jitter hint slot: Every typeable word item and trailing punctuation mark reserves an identical `18 px` bottom key-hint slot (`.reading-keyline` paired with `.reading-cluster > .unit:not(.reading-item) { margin-bottom: 18px; }` on Web, and `SizedBox(height: 18)` on Flutter). Measured baseline divergence between punctuation and word bottoms is `0.000 px`, and vertical shift when live hints switch between `irasshaimase` and `iraltusyaimase` is `0.000 px`.
+- Collapsing unused annotation rows: Web `.reading-core` uses a `15px 16px auto` grid (romaji / kana / base text) and switches to `.no-kana` (`15px 0px auto`) or `.no-romaji` (`0px 16px auto`) when a layer is empty; Flutter's `ReadingWord` allocates a $16\text{ px}$ slot only when non-empty. Romaji above kana-only words (`いらっしゃいませ`, `ください`) sits snug against the kana instead of hovering $16\text{ px}$ in mid-air.
+- Fixing CSS `inline-grid` baseline struts: Because CSS aligns an `inline-grid`'s baseline to its first row (`.reading-romaji`), wrapping it in `inline-block` let inherited `line-height` push words down by $27\text{--}50\text{ px}$ below speaker labels (`店員` / `客`). Switching `.reading-group` to `display: inline-flex; align-items: flex-end` eliminated the strut, keeping the speaker-to-romaji gap at a tight `5.81 px` in both Standard Study and Focus Mode.
+- Locked $18\text{ px}$ bottom hint slot: Both typeable words and trailing punctuation reserve a matching $18\text{ px}$ bottom slot (`.reading-keyline` on Web, `SizedBox(height: 18)` on Flutter), yielding `0.000 px` baseline difference on punctuation and `0.000 px` vertical shift when hints switch from `irasshaimase` to `iraltusyaimase`.
 
-### 3. Automatic Fragment-Level Wrapping for Long Words
+### 3. Fragment-Level Wrapping on Narrow Screens
 
-When a single long word (containing multiple `readingFragments`) exceeds the container width on a narrow mobile screen, Web's `observeReadings` (`reading.ts`) and Flutter's `ReadingWord.layout` (`reading.dart`) automatically split and wrap the word along semantic reading fragments while preserving caret positioning, highlight states, and keyboard/click word-lookup semantics. If an individual fragment still overflows an extremely narrow viewport, it degrades gracefully into a locally horizontally scrollable container while retaining a clipped caret indicator.
+When a multi-kanji word with verified `readingFragments` exceeds a narrow phone viewport, Web's `observeReadings` and Flutter's `ReadingWord.layout` split the word cleanly across its aligned fragments while preserving caret anchoring, active highlights, and tap-to-lookup behavior.
 
-## 4.3 Cross-Frontend Visual Consistency and Unified Theming System
+## Shared Light and Dark Themes
 
-The Web and Flutter frontends stay strictly aligned across theme palettes, control styling, and layout details:
+Web CSS custom properties and Flutter's `StudyPalette` (`app/flutter/lib/appearance.dart`) use identical color tokens across light (`#f5f4f9` canvas, `#fcfaf7` paper, `#ffffff` cards, `#e2dfeb` borders, `#5141b8` accent) and dark (`#171622` canvas, `#25222c` paper, `#211f2d` cards, `#49435b` borders, `#bfb3ff` accent) themes, with unified $9\text{ px}$ input/button radii, high-contrast `#8e8da2` unchecked switch tracks in light mode, `IntrinsicHeight` equal-height Discover rows in Flutter, isolated `#remote-llm-page` form state in Web (`app/web/src/remote-llm.ts`), and explicit `TypologueCJK` dropdown font inheritance in Flutter (`app/flutter/lib/remote_llm.dart`).
 
-- Light and dark dual-theme palette: Web CSS variables and Flutter's `StudyPalette` (`app/flutter/lib/appearance.dart`) share identical semantic color values (light theme: background `#f5f4f9`, paper surface `#fcfaf7`, card `#ffffff`, soft border `#e2dfeb`, primary accent `#5141b8`; dark theme: background `#171622`, paper surface `#25222c`, card `#211f2d`, border `#49435b`, primary accent `#bfb3ff` / action color `#6651c2`).
-- Unified Flutter control theming: `StudyPalette._theme()` centrally declares `outline` / `outlineVariant`, `inputDecorationTheme` (9 px corner radius, surface fill color, and soft borders), `outlinedButtonTheme` (consistent 9 px corner radius and body text color), and `switchTheme` (ensuring unchecked switches in light mode use a `#8e8da2` track with a white thumb for clear contrast, matching Web switches 1:1).
-- Card and form layout parity: Removed the 790 px maximum width cap on widescreen "My Practice"; updated Flutter's "Discover articles" view to use `IntrinsicHeight` equal-height rows to prevent uneven cards; standardized bold headings across the top three Settings cards and aligned "Interface language / Appearance" horizontally in a single row on both frontends; set `alignLabelWithHint: true` for top-aligned labels on the multi-line "Original text" field in the Import view; and removed redundant inner double borders on the segmented tabs in Favorites.
-- Dual-frontend engineering details for the Remote LLM workspace: On Web, the dedicated modular controller `app/web/src/remote-llm.ts` owns `#remote-llm-page`, explicitly excludes `#remote-llm-page` inside the global `app.addEventListener("change")` handler so form edits never trigger full-app re-renders, and suppresses background refreshes while `api-profile-editor` is actively being edited so user input is never overwritten. On Flutter, `RemoteLlmWorkspace` in `app/flutter/lib/remote_llm.dart` hosts all 3 subviews, with dropdown controls explicitly inheriting the `TypologueCJK` font family via `Theme.of(context).textTheme.bodyMedium?.copyWith(...)` to prevent Chinese text inside CanvasKit dropdown menus from falling back to a default font lacking CJK glyphs.
-
-## 4.4 Responsive and Cross-Frontend Live Screenshot Comparison
+## Side-by-Side Screenshots Across Layouts and Frontends
 
 ### Article Overview (Widescreen and Portrait)
 
@@ -59,25 +54,25 @@ The Web and Flutter frontends stay strictly aligned across theme palettes, contr
 
 ![Flutter Focus Mode (Widescreen)](../screenshots/flutter-focus-tea-wide.png)
 
-### Mobile Portrait Standard Study Mode and Dark Theme Study
+### Portrait Standard Study and Dark Theme
 
 ![Web Standard Study Mode (Portrait)](../screenshots/web-study-tea-portrait.png)
 
-![Web Standard Study Mode in Dark Theme (Widescreen)](../screenshots/web-study-tea-dark-wide.png)
+![Web Standard Study Mode in Dark Theme](../screenshots/web-study-tea-dark-wide.png)
 
-### Settings Screen Parity Across Frontends (Light, Dark, and Portrait)
+### Settings Across Frontends (Light, Dark, and Portrait)
 
-![Web Settings in Light Theme (Widescreen)](../screenshots/web-settings-wide.png)
+![Web Settings in Light Theme](../screenshots/web-settings-wide.png)
 
-![Flutter Settings in Light Theme (Widescreen)](../screenshots/flutter-settings-wide.png)
+![Flutter Settings in Light Theme](../screenshots/flutter-settings-wide.png)
 
-![Web Settings in Dark Theme (Widescreen)](../screenshots/web-settings-dark-wide.png)
+![Web Settings in Dark Theme](../screenshots/web-settings-dark-wide.png)
 
-![Flutter Settings in Dark Theme (Widescreen)](../screenshots/flutter-settings-dark-wide.png)
+![Flutter Settings in Dark Theme](../screenshots/flutter-settings-dark-wide.png)
 
-![Flutter Settings (Portrait)](../screenshots/flutter-settings-portrait.png)
+![Flutter Settings in Portrait](../screenshots/flutter-settings-portrait.png)
 
-### Import, Discover, and Favorites Screen Parity Across Frontends
+### Discover, Import, and Favorites Parity
 
 ![Web Discover Articles](../screenshots/web-discover-wide.png)
 
@@ -87,24 +82,21 @@ The Web and Flutter frontends stay strictly aligned across theme palettes, contr
 
 ![Flutter Import Article](../screenshots/flutter-import-wide.png)
 
-![Web Favorites and Note Details](../screenshots/web-personal-favorites-wide.png)
+![Web Favorites and Notes](../screenshots/web-personal-favorites-wide.png)
 
-![Flutter Favorites Tab](../screenshots/flutter-personal-wide.png)
+![Flutter Favorites](../screenshots/flutter-personal-wide.png)
 
-### Remote API Profiles, Editor, and Model Routing (Widescreen and Portrait Parity)
+### Remote API Profiles and Model Routing
 
-![Flutter Article Analysis Settings Entry](../screenshots/flutter-analysis-settings-wide.png)
+![Flutter Article Analysis Settings](../screenshots/flutter-analysis-settings-wide.png)
 
-![Web API Profile Editor (Mobile Portrait)](../screenshots/web-api-profile-editor-portrait.png)
+![Web API Profile Editor (Portrait)](../screenshots/web-api-profile-editor-portrait.png)
 
-![Web Model Routing (Mobile Portrait)](../screenshots/web-model-routing-portrait.png)
+![Web Model Routing (Portrait)](../screenshots/web-model-routing-portrait.png)
 
-![Flutter Model Routing (Mobile Portrait)](../screenshots/flutter-model-routing-portrait.png)
+![Flutter Model Routing (Portrait)](../screenshots/flutter-model-routing-portrait.png)
 
-## 4.5 Keyboard Focus State Machine and Headless Visual Regression
+## Keyboard Focus Restoration and Automated Layout Checks
 
-Both frontends maintain explicit focus-restoration anchors for keyboard-only users (Web uses `data-study-focus` attributes paired with a focus restoration map; Flutter uses a `FocusNode` map indexed by semantic business keys):
-
-- When navigating from Article Review into "Language elements" or "Original sentence" context and then pressing "Back", focus returns precisely to the triggering button and the list's scroll position is restored.
-- In narrow-screen Standard Study Mode at 200% browser zoom, Web applies `:root.standard-study { scroll-padding-block-end: var(--compact-navigation-space); }` to prevent focused grammar buttons from being covered by the bottom navigation bar.
-- Headless testing and screenshot verification loop: `app/scripts/smoke_linux.py` (13,593 lines) drives real Tauri WebKitGTK windows alongside Chrome and Firefox browsers to verify all critical interactions; `app/scripts/capture_docs_screenshots.py` automatically captures all 47 core screens (including widescreen and portrait views of remote API profiles, the profile editor, connection verification, and model routing) and overwrites `docs/screenshots/` in place, combining DOM geometry assertions (such as `speakerToRomajiGap < 10 px` and `baseToPunctDiff <= 1.0 px`) to enforce typography quality as a release gate.
+- Deterministic focus maps: Web tracks `data-study-focus` return anchors and Flutter maintains keyed `FocusNode` tables so returning from `Language elements`, `Original sentence`, note editors, or pickers restores both keyboard focus and scroll offset, while `:root.standard-study { scroll-padding-block-end: var(--compact-navigation-space); }` keeps focused controls clear of the bottom bar even at `200%` browser zoom.
+- Headless verification: `app/scripts/smoke_linux.py` exercises native WebKitGTK windows alongside Chrome and Firefox, and `app/scripts/capture_docs_screenshots.py` refreshes all 47 screenshots in `content/screenshots/` while asserting pixel-level layout invariants (`speakerToRomajiGap < 10 px`, `baseToPunctDiff <= 1.0 px`).

@@ -6,13 +6,13 @@
 
 ## 进入与返回
 
-- 从 [我的练习](01e_practice_library.md) 通过`发现课文`进入。
-- 从 [导入课文（粘贴）](02b_import_text.md) 通过`取消 / 返回`进入。
-- 从 [导入课文（文件）](02c_import_file.md) 通过`取消 / 返回`进入。
-- 从 [导入课文（网址）](02d_import_url.md) 通过`取消 / 返回`进入。
-- 从 [筛选资讯来源](02e_source_filter.md) 通过`选择来源 / 取消`进入。
+- 从 [我的练习](01e_practice_library.md) 通过 `发现课文` 进入。
+- 从 [导入课文（粘贴）](02b_import_text.md) 通过 `取消 / 返回` 进入。
+- 从 [导入课文（文件）](02c_import_file.md) 通过 `取消 / 返回` 进入。
+- 从 [导入课文（网址）](02d_import_url.md) 通过 `取消 / 返回` 进入。
+- 从 [筛选资讯来源](02e_source_filter.md) 通过 `选择来源 / 取消` 进入。
 
-此视图属于应用的 [共享导航](../../README.md#shared-navigation-and-overlays)。
+此视图属于应用的 [共享导航](../../README.md)。
 
 | 控件或事件 | 目标与行为 |
 | --- | --- |
@@ -26,7 +26,7 @@
 | 管理离线副本 | [移除离线副本](02g_offline_copy.md)，用于管理已导入的公开课文。 |
 | 下载离线副本 | [离线副本已移除](02h_removed_copy.md)。在原结果条目中恢复该公开课文。 |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 采用单列结果卡片布局并展示其可用来源入口；选择卡片会打开对应课文自身的概览页。
 
@@ -36,4 +36,4 @@
 
 已保存的资讯文章在其原始来源筛选下仅占一条结果，并从本地存储打开。当头条从资讯源轮换下架后，仍保留已保存的发布日期、难度与来源署名。
 
-[发现与导入](../../../product/vision-and-prd.md#32-discover--import-articles-view-02_discover_articlessvg--02_discover_articles_widesvg) · [文章检索与资源操作](../../../architecture/engine-protocol.md#2-article-lookup-and-resource-operations)
+[发现与导入](../../../study-and-interface.md) · [文章检索与资源操作](../../../engine-protocol.md)

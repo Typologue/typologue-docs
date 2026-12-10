@@ -17,8 +17,8 @@ Create or edit a third-party LLM API profile, switch between API key and subscri
 | 保存 / 取消 / 删除配置 | [远端 API 配置](04t_api_profiles_wide.md). Deleting clears routes bound to the removed profile. |
 | 返回 | [远端 API 配置](04t_api_profiles_wide.md). |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Pair `配置名称` with `接口协议` on row 1, place `思考深度`, `超时时间（秒）`, and `启用此配置` on one aligned control row, and keep `测试连接` / `删除配置` separated from `取消` / `保存`. Never echo raw secrets after save.
 
-[Remote LLM providers and structured outputs](../../../subsystems/remote-llm-and-routing.md) · [Storage schema](../../../architecture/storage-and-backup.md#8-remote-llm-profiles-credentials-and-task-model-routing)
+[Remote LLM providers and structured outputs](../../../analysis-and-models.md) · [Storage schema](../../../storage-and-backup.md)

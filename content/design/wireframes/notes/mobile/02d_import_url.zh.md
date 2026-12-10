@@ -6,9 +6,9 @@
 
 ## 进入与返回
 
-- 从 [发现与导入](02_discover_articles.md) 通过`输入文章网址`进入。
-- 从 [导入课文（粘贴）](02b_import_text.md) 通过`文章网址`进入。
-- 从 [导入课文（文件）](02c_import_file.md) 通过`文章网址`进入。
+- 从 [发现与导入](02_discover_articles.md) 通过 `输入文章网址` 进入。
+- 从 [导入课文（粘贴）](02b_import_text.md) 通过 `文章网址` 进入。
+- 从 [导入课文（文件）](02c_import_file.md) 通过 `文章网址` 进入。
 
 当下列操作路由至调用方时，使用来源视图作为返回或取消目标，并保留其选中状态与滚动位置。
 
@@ -20,7 +20,7 @@
 | 获取课文 | [摘要准备中](06b_article_overview_pending.md) |
 | 取消 / 返回 | [发现与导入](02_discover_articles.md) |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 将网址输入框置于语言选择与提交控件上方。
 
@@ -30,4 +30,4 @@
 
 提取失败后将焦点移至“获取课文”以便重试。点击返回或取消时，若源自手动提交的网址则恢复发现页的搜索框，若源自资讯流条目则恢复该文章原本的操作入口。
 
-[发现与导入](../../../product/vision-and-prd.md#32-discover--import-articles-view-02_discover_articlessvg--02_discover_articles_widesvg) · [文章检索与资源操作](../../../architecture/engine-protocol.md#2-article-lookup-and-resource-operations)
+[发现与导入](../../../study-and-interface.md) · [文章检索与资源操作](../../../engine-protocol.md)

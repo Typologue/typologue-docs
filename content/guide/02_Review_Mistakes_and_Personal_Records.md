@@ -1,70 +1,67 @@
-# Review, Mistake Words, and Personal Records
+# Review, Mistakes, and Personal Records
 
-Finishing typing an article is just the starting point of comprehension. Once you complete a passage, Typologue transitions automatically to "Review article" and connects your mistyped words, favorited entries, personal notes, and recurring cross-article language elements into a local personal knowledge base built for ongoing review.
+Finishing a passage is only the beginning of learning from it. As soon as you complete the last sentence of a lesson or portion, Typologue opens `Review article` and links your mistyped words, favorites, personal notes, and recurring vocabulary or grammar across texts.
 
-## Post-Practice Review: Intensive Review of Article, Words, and Grammar
+## Three-Tab Passage Review
 
-After you finish typing the final sentence of a short lesson or a long-work portion, the app opens "Review article" automatically (you can also reopen it anytime via "My Practice -> Studied articles -> Review"). The summary metrics card at the top displays your study time, pace, accuracy, input errors, character count, word count, and sentence count for that session.
+Completed sessions open `Review article` automatically (and can be reopened anytime from `My Practice -> Studied articles -> Review`). A calm summary bar at the top shows your active reading time, pace, accuracy, error count, characters, words, and sentences.
 
-### Article Tab
+### Passage Tab
 
-Revisit the full practiced passage along with reading annotations and the language-pack summary, with one-click read-aloud for the entire article. If the lesson belongs to a multi-lesson series (such as sequential VOA English lessons or Japanese café dialogues), a "Next lesson" button appears directly at the top so you can continue seamlessly:
+Re-read the entire passage with its reading annotations and summary, or play the full text aloud in one click. When the lesson belongs to a sequence (such as VOA English lessons or the Japanese café dialogues), a `Next lesson` button appears right at the top:
 
-![Article Review · Article tab](../screenshots/web-review-passage-wide.png)
+![Article Review · Passage tab](../screenshots/web-review-passage-wide.png)
 
 ### Words Tab
 
-Lists every word appearing in the lesson in one place. Click any entry to view its full definitions, accepted input variants, and original sentences; words that still feel unfamiliar can be marked as unfamiliar ("Mark unfamiliar") for focused follow-up review:
+Browse every word in the passage grouped by dictionary sense, filter by unfamiliar status, session mistakes, part of speech, or curriculum/exam level, and mark words that still feel new as `Unfamiliar` for follow-up review:
 
 ![Article Review · Words tab](../screenshots/web-review-vocab-wide.png)
 
 ### Grammar Tab
 
-Filter the grammar points covered in the lesson by sentence number (All / First sentence / Second sentence…) and curriculum level. Selecting any grammar card highlights the matching span in the "Original sentence" panel on the right, and clicking "View article" jumps straight back to that sentence in its full passage context:
+Filter grammar constructions by sentence number or level. Selecting any construction highlights the exact span in the `Original sentence` preview on the right, and `View article` jumps straight back into the full passage context:
 
-![Article Review · Grammar tab with original sentence highlighting](../screenshots/web-review-grammar-wide.png)
+![Article Review · Grammar tab with highlighted source sentence](../screenshots/web-review-grammar-wide.png)
 
-## Word Detail Page: Variants, Source Passages, Favorites, and Notes
+## Word Details: Variants, Occurrences, Favorites, and Notes
 
-Whether you click "View word" in the right panel during Standard Study Mode or open an entry from "Review article", Typologue opens the dedicated "Word" detail page:
+Clicking `View word` during study or selecting a word in review opens its dedicated `Word` detail page:
 
-![Word detail page (pronunciation, accepted variants, Favorites, and note editor)](../screenshots/web-word-detail-wide.png)
+![Word detail page showing pronunciation, accepted variants, favorites, and notes](../screenshots/web-word-detail-wide.png)
 
-On the detail page, you can:
+- Click the speaker icon in the top right to replay pronunciation.
+- Check `Direct romaji input · variants allowed` to see valid romanization spellings accepted for that word.
+- Click `Favorite` to bookmark the sense, or `Edit note` to write your own mnemonic, nuance note, or example.
+- Select any card under `Appears in` to jump directly back to the exact sentence where you encountered the word.
 
-- Click the speaker icon in the top-right corner to replay the pronunciation and practice shadowing.
-- Inspect the "Direct romaji input · variants allowed" section to see all commonly accepted spellings for the word at a glance.
-- Click "Favorite" to save the entry to your personal Favorites, or click "Edit note" to jot down your own mnemonics, example sentences, or usage distinctions.
-- Click any card under "Appears in" below to jump directly back to the full original passage where the word occurs.
+## Mistake Drills
 
-## Mistake Words: Targeted Practice for Frequently Mistyped Words
+Whenever you mistype a key on a word during practice, Typologue records it in that language's mistake queue. Click `Mistake Words` at the top of `My Practice` for a focused drill:
 
-Whenever a keystroke error occurs on a word during regular practice, the engine automatically adds it to the mistake queue for that learning language. Click "Mistake Words" at the top of "My Practice" to start a targeted drill:
+![Mistake Words drill and source-sentence navigation](../screenshots/web-mistakes-wide.png)
 
-![Mistake Words practice view and source-article navigation](../screenshots/web-mistakes-wide.png)
-
-- Previously mistyped entries are presented one by one. Type the matching keys and click "Check" (or press Enter) to verify your answer; Japanese mistake practice also fully supports lenient Japanese romaji matching.
-- If you are unsure, click "Skip word" to revisit it later, or click "Appears in" below to review the word in its original context.
-- If you want to organize your records externally, you can also export your mistake list as a standard CSV file under "Settings -> Backup and restore".
+- Mistyped words appear one at a time; type the word and click `Check` (or press `Enter`) using the same input rules — including full lenient Japanese romaji.
+- Click `Skip word` if you want to come back later, or open `Appears in` below to inspect the original sentence context without altering your passage checkpoints.
+- You can also export your mistake list as a standard `.csv` spreadsheet under `Settings -> Backup and restore`.
 
 ## Favorites and Study Notes
 
-Click "Favorites" in the left navigation bar to open your personal records hub, organized into four category tabs at the top: "Words", "Grammar", "Sentences", and "Notes":
+Open `Favorites` from the main navigation bar to browse your saved `Words`, `Grammar`, `Sentences`, and `Notes` across four tabs:
 
-![Favorites page (word list, details, source passages, and notes access)](../screenshots/web-personal-favorites-wide.png)
+![Favorites hub showing saved words, source sentences, and notes](../screenshots/web-personal-favorites-wide.png)
 
-- The left list displays your saved items along with brief definitions. Selecting an item updates the right panel with audio playback, accepted variants, source dictionary details, "Appears in" passages, and any attached personal notes.
-- Click the pencil icon on the "Notes" card on the right to add to or edit a note anytime. Saved changes stay anchored to the original article revision, so editing the article later will not lose the reference location.
-- The Flutter client shares the same four-tab structure and workflow as the Web client:
+- Selecting any saved item displays its audio button, accepted input variants, dictionary citation, source passages, and attached notes on the right.
+- Click the pencil icon on the `Notes` section to add or edit a note anytime; notes stay pinned to the exact article revision where they were written even if you edit the article later.
+- Both Web and Flutter editions share the same four-tab layout:
 
-![Favorites page on the Flutter client](../screenshots/flutter-personal-wide.png)
+![Favorites page in the Flutter client](../screenshots/flutter-personal-wide.png)
 
-## Language Elements: Cross-Article Search and Relationship Graph
+## Language Elements and Relationship Graph
 
-Click "Language elements" in the top-right corner of "Review article" for structured review across Words, Grammar, and Sentences from either the current article or all studied articles:
+Click `Language elements` in the top right of `Review article` to explore vocabulary and grammar across `This article` or `Studied articles`:
 
-![Language Elements page (scope switcher, part-of-speech/level/sort filters, and detail panel)](../screenshots/web-elements-list-wide.png)
+![Language Elements view with scope switcher, part-of-speech/level filters, and detail pane](../screenshots/web-elements-list-wide.png)
 
-- Use the scope switcher at the top to toggle between "This article" and "Studied articles".
-- Quickly narrow entries by word group ("All words", "Noun", "Demonstrative", and "Other word groups"), curriculum level, and sort order (such as "Source order").
-- When a word or grammar point has cataloged semantic or pragmatic contrast relationships (such as polite vs. casual request forms in Japanese), switch to the "Graph" view to explore connected nodes visually and navigate freely between related items and their original sentences using arrow keys or clicks.
+- Filter by word group (`All words`, `Noun`, `Demonstrative`, and `Other word groups`), curriculum or exam level, and sort order (`Source order`, reading, or headword).
+- When a word or construction has source-backed links (such as WordNet synonyms/antonyms or paired polite vs. casual request patterns), switch from `List` to `Graph` to explore related items visually and jump between connected senses and source sentences.

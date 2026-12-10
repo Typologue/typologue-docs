@@ -15,7 +15,7 @@
 | 选择来源 / 取消 | [发现与导入](02_discover_articles_wide.md) |
 | 管理资讯来源 | [资讯来源](04k_feed_manager_wide.md) |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 打开居中的选择器，并在当前来源行显示勾选标记。选择某一行后立即应用筛选并关闭选择器。无论完成选择还是取消，均将焦点返回至触发控件。
 
@@ -27,4 +27,4 @@
 
 为当前所选学习语言展示维基百科精选来源，并在韩语选择器中展示 KBS WORLD Radio 韩语娱乐订阅源。选择任一来源后刷新以更新其头条列表。
 
-[发现与导入](../../../product/vision-and-prd.md#32-discover--import-articles-view-02_discover_articlessvg--02_discover_articles_widesvg) · [课文操作](../../../architecture/engine-protocol.md#2-article-lookup-and-resource-operations)
+[发现与导入](../../../study-and-interface.md) · [课文操作](../../../engine-protocol.md)

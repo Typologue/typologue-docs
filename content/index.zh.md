@@ -1,13 +1,13 @@
-# Typologue 文档中心
+# Typologue 文档
 
-欢迎查阅 Typologue 完整文档。本站提供与当前软件一致的使用说明、产品设计、技术实现、实测验证与变更日志，可通过右上角语言切换器在 **简体中文** 与 **English** 之间自由切换。
+Typologue 是一款本地优先的日语、英语与韩语打字阅读学习软件。你随时可以通过页面右上角的语言切换器在简体中文与 English 之间切换。
 
-Typologue 全部仓库均公开托管于 [github.com/Typologue](https://github.com/Typologue)：[typologue-app](https://github.com/Typologue/typologue-app)（软件本体与安装包）、[typologue-resources](https://github.com/Typologue/typologue-resources)（离线语言包与模型）与 [typologue-docs](https://github.com/Typologue/typologue-docs)（文档）。如需立即安装，请直接查看 [下载与安装](guide/00_Download_and_Install.md)。
+Typologue 全部仓库均开源托管于 [github.com/Typologue](https://github.com/Typologue)：[typologue-app](https://github.com/Typologue/typologue-app)（软件本体与各平台安装包）、[typologue-resources](https://github.com/Typologue/typologue-resources)（离线语言包、翻译模型与语音包）以及 [typologue-docs](https://github.com/Typologue/typologue-docs)（双语文档）。如果想马上安装体验，请直接阅读 [下载与安装](guide/00_Download_and_Install.md)。
 
 ## 文档导航
 
-- [使用说明](guide/README.md)：面向学习者的完整操作手册，配有 47 张最新 Web 与 Flutter 实机界面截图，覆盖无包冷启动、打字练习、日语宽容罗马音、专注模式、回顾复习、4 类外部离线资源导入、远端大模型路由、本地联网公开辞典与备份恢复。
-- [产品设计](design/README.md)：自顶向下组织的产品愿景与需求（`design/product/`）、系统架构与数据契约（`design/architecture/`）、核心学习与 AI 子系统（`design/subsystems/`）以及 72 组手机/宽屏线框图（`design/wireframes/`）。
-- [技术实现](implementation/README.md)：面向开发者的技术路径、三仓解耦交付架构、Rust 单核引擎、外部离线资源与本地语言小 Agent Harness、远端大模型结构化输出以及核心工程取舍。
-- [开发进度矩阵](DEVELOPMENT_PROGRESS.md)、[交付交接记录](HANDOFF.md) 与 [验证报告归档](verification/local-llm-harness-and-web-agent-eval.md)：记录各平台功能覆盖、实机验证证据与本地模型评测结果。
-- [变更日志与历史归档](CHANGELOG.md)：集中记录版本里程碑、语言包演进历史与已废弃的历史设计。
+- [使用说明](guide/README.md)：配有 47 张真实界面截图的上手指南，串联软件与语言包安装、日常打字精读、日语宽容罗马音、专注模式、长篇名著分段阅读、错词与个人笔记回顾、导入自定义读物与离线模型、连接可选第三方大模型以及备份恢复。
+- [产品设计](design/README.md)：阐述 Typologue 的设计思考——沉静无竞速的阅读理念、与同类工具的定位差异、各界面交互流程、离线与远端模型协作机制、跨平台架构、数据与本地存储结构、产品路线图以及 72 组竖屏与宽屏线框图。
+- [技术实现](implementation/README.md)：面向开发者的工程解析，涵盖 Rust 核心引擎、不可变文章版本存储、假名图罗马音匹配、本地与远端模型管线、Web 与 Flutter 双前端中日韩排版算法及关键技术取舍。
+- [测试与验证](DEVELOPMENT_PROGRESS.md)：五大平台当前功能与真机验证进展、[本地小模型评测](verification/local-llm-harness-and-web-agent-eval.md)、[词典查询性能测试](verification/phase2-dictionary-linux.md)及历史测试记录归档。
+- [变更日志](CHANGELOG.md)：版本里程碑、语言包演进记录与已退役的早期设计。

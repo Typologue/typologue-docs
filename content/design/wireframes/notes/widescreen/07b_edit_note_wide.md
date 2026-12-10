@@ -14,10 +14,10 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | Control or event | Destination and behavior |
 | --- | --- |
 | 打开原句 | [课文原句](05e_passage_occurrence_wide.md) |
-| 保存笔记 / 取消 / 返回 | [Originating screen](../../README.md#shared-navigation-and-overlays). Return to the originating card or Favorites. |
+| 保存笔记 / 取消 / 返回 | [Originating screen](../../README.md). Return to the originating card or Favorites. |
 | 朗读 / 取消收藏 | Same screen. Apply the action to the current saved element and keep the active note draft. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Keep the occurrence next to the note editor. Align the actions at the lower right of the editor.
 
@@ -25,4 +25,4 @@ Save the note and its durable snapshot together. Keep notes after cache cleanup 
 
 Keyboard entry focuses Back. Cancel, Back and Save restore the calling card, its scroll position and the opening action when it is still present. Deleting the final note for an item removed from Notes selects a remaining item or focuses the empty Notes tab.
 
-[Review and personal records](../../../product/vision-and-prd.md#35-passage-completion-and-article-review-05_completion_summarysvg--05_completion_summary_widesvg) · [Knowledge review and notes](../../../subsystems/knowledge-graph-and-notes.md)
+[Review and personal records](../../../study-and-interface.md)

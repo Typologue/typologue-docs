@@ -15,17 +15,17 @@
 | --- | --- |
 | 导入更新 | [选择资源文件](03h_resource_file_picker.md)。将当前语音包标识传入校验流程。 |
 | 卸载 | [确认卸载资源](03g_remove_resource.md) |
-| 返回 | [来源页面](../../README.md#shared-navigation-and-overlays)。返回打开此资源的资源目录或存储列表。 |
+| 返回 | [来源页面](../../README.md)。返回打开此资源的资源目录或存储列表。 |
 | 试听 | 停留于当前页面，播放本地语音示例。 |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 使用独立详情页，并将“导入更新”与“卸载”作为分离的操作入口。
 
 标明所属语言与语音类型，并显示应用归属的已安装占用大小。点击旁边的扬声器按钮可播放语音示例。
 
-在 Linux 方案草案中，每种可用语言都会试听来自该语音包版本的句子录音；如需更新或卸载，需打开其所属的语言资料包详情页。
+在 Linux 构建中，每种可用语言都会试听来自该语音包版本的句子录音；如需更新或卸载，需打开其所属的语言资料包详情页。
 
 对于托管的神经网络语音，同一详情页会显示语言、运行时、已安装大小以及该语音对应的朗读音色；“导入更新”要求导入包与当前语言一致。可通过重启桌面应用或就地重载移动端引擎使切换选择生效，并在该版本处于未启用状态时允许移除。桌面端配置（`app/README.md`） · 移动端配置（`app/README.md`）
 
-[离线资源与模型管理](../../../product/vision-and-prd.md#33-offline-resource--model-manager-03_resource_managersvg--03_resource_manager_widesvg) · [分发与按需安装](../../../subsystems/local-analysis.md#32-distribution-and-on-demand-installation)
+[离线资源与模型管理](../../../study-and-interface.md) · [分发与按需安装](../../../analysis-and-models.md)

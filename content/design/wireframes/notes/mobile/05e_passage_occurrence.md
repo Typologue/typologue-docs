@@ -24,9 +24,9 @@ When opened with the keyboard, focus the highlighted original sentence or the un
 | --- | --- |
 | 打开课文概览 | [课文概览](06_article_overview.md) for the exact retained lesson or portion revision, when available. |
 | 朗读原句 | Same screen. Play the anchored sentence. |
-| 返回 | [Originating screen](../../README.md#shared-navigation-and-overlays). Return to the exact card, note, element or study panel that opened the anchor. |
+| 返回 | [Originating screen](../../README.md). Return to the exact card, note, element or study panel that opened the anchor. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Show the source speaker above the highlighted utterance when the pinned dialogue supplies a name. Mark speaker changes in the neighboring lines.
 
@@ -36,4 +36,4 @@ Resolve the pinned revision and source sentence, show it with neighbors from tha
 
 Show the author and available publication credit under the article title. Keep the sentence highlighted and emphasize the anchored word, construction or full sentence within it. An unavailable source keeps its saved credit and excerpt when present.
 
-[Review and personal records](../../../product/vision-and-prd.md#35-passage-completion-and-article-review-05_completion_summarysvg--05_completion_summary_widesvg) · [Knowledge review and notes](../../../subsystems/knowledge-graph-and-notes.md)
+[Review and personal records](../../../study-and-interface.md)

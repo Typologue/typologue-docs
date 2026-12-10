@@ -21,9 +21,9 @@
 | 查找建议 | 同页。为所选语法出现位置生成有界数量的本地模型对照结果。选择一条建议会打开[课文原句](05e_passage_occurrence_wide.md)。 |
 | 收藏 / 朗读 | 同页。对当前语言要素执行对应操作。 |
 | 恢复语言要素 | 同页。为“本篇”和当前激活的标签页重建已清除的索引。 |
-| 返回 | [来源页面](../../README.md#shared-navigation-and-overlays)。返回进入前的课文回顾或长文片段完成页面。 |
+| 返回 | [来源页面](../../README.md)。返回进入前的课文回顾或长文片段完成页面。 |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 将与内容区同宽的范围按钮置于内容标签页上方。空间允许时，将分类、级别与排序控件放在同一行。左侧保留结果列表，右侧显示所选要素详情，即使仅有一条结果也是如此。结果行与来源行末尾显示引导箭头。
 
@@ -39,4 +39,4 @@
 
 当已清除的来源限制了当前范围时，在结果上方显示状态提示。若在分页浏览期间来源发生变更，则从第一页起刷新结果。
 
-[复习与个人记录](../../../product/vision-and-prd.md#35-passage-completion-and-article-review-05_completion_summarysvg--05_completion_summary_widesvg) · [知识复习与笔记](../../../subsystems/knowledge-graph-and-notes.md)
+[复习与个人记录](../../../study-and-interface.md)

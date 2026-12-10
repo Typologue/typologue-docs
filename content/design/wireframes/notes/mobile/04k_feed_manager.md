@@ -17,12 +17,12 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | Control or event | Destination and behavior |
 | --- | --- |
 | 添加来源 / 编辑来源 | [编辑资讯来源](04l_feed_editor.md) |
-| 返回 | [Originating screen](../../README.md#shared-navigation-and-overlays). Return to the discovery source filter or Settings. |
+| 返回 | [Originating screen](../../README.md). Return to the discovery source filter or Settings. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Use a stacked list with a separate Add action.
 
 Keep source identity stable and read feeds within the permitted offline-first network boundary. Keep the existing discovery search filter when returning from source management.
 
-[Preferences and configuration](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [Preference and backup contracts](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[Preferences and configuration](../../../study-and-interface.md) · [Local storage and backup](../../../storage-and-backup.md)

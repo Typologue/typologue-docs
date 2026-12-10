@@ -13,12 +13,12 @@
 
 | 控件或事件 | 目标页面与行为 |
 | --- | --- |
-| 精简 / 取消 | [来源页面](../../README.md#shared-navigation-and-overlays)。返回调用方的单篇或全部缓存列表，并在精简成功后刷新占用大小。 |
+| 精简 / 取消 | [来源页面](../../README.md)。返回调用方的单篇或全部缓存列表，并在精简成功后刷新占用大小。 |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 为清理确认操作与“取消”提供独立的触控目标。
 
 显示准确的作用范围与预估可回收字节数。精简操作会保留紧凑的要素锚点，并保护课文原文、学习进度、收藏与笔记。
 
-[存储管理](../../../product/vision-and-prd.md#331-storage-management) · [存储计量](../../../architecture/storage-and-backup.md#7-storage-inventory-and-size-accounting)
+[存储管理](../../../study-and-interface.md) · [存储计量](../../../storage-and-backup.md)

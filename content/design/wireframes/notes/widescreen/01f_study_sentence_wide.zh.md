@@ -24,7 +24,7 @@
 | 参考语言 | [选择参考语言](04f_reference_picker_wide.md)。为当前句子选择有效参考语言。 |
 | 重试译文 | 留在本页。重新准备当前句子及所选参考语言的失败译文。 |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 当文本来源提供说话人名称时，在当前句子上方、现有朗读控件旁显示说话人名称。
 
@@ -38,4 +38,4 @@
 
 在现有译文区域显示失败的译文及重试操作。保持键盘焦点先留在准备中状态，结果返回后再移至就绪译文或重试操作。切换参考语言或当前激活句子时，新的请求优先并取代先前的返回结果。
 
-[练习与响应式布局](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [每日学习与选段预览](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[练习与响应式布局](../../../study-and-interface.md)

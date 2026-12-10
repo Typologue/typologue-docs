@@ -6,16 +6,16 @@
 
 ## 进入与返回
 
-- 从 [语法准备中](01d_typing_grammar_pending.md) 通过`准备完成`进入。
-- 从 [专注模式](01b_typing_practice_focus.md) 通过`退出专注模式 / Esc`进入。
-- 从 [专注查词](01c_focus_word_lookup.md) 通过`退出专注模式`进入。
-- 从 [我的练习](01e_practice_library.md) 通过`继续练习`进入。
-- 从 [当前句子](01f_study_sentence.md) 通过`语法`进入。
-- 从 [当前单词](01g_study_word.md) 通过`语法`进入。
-- 从 [长文选段](09_portion_preview.md) 通过`开始学习`进入。
-- 从 [双语选段](09b_portion_preview_bilingual.md) 通过`开始学习`进入。
-- 从 [课文概览](06_article_overview.md) 通过`开始练习`进入。
-- 从 [摘要准备中](06b_article_overview_pending.md) 通过`开始练习`进入。
+- 从 [语法准备中](01d_typing_grammar_pending.md) 通过 `准备完成` 进入。
+- 从 [专注模式](01b_typing_practice_focus.md) 通过 `退出专注模式 / Esc` 进入。
+- 从 [专注查词](01c_focus_word_lookup.md) 通过 `退出专注模式` 进入。
+- 从 [我的练习](01e_practice_library.md) 通过 `继续练习` 进入。
+- 从 [当前句子](01f_study_sentence.md) 通过 `语法` 进入。
+- 从 [当前单词](01g_study_word.md) 通过 `语法` 进入。
+- 从 [长文选段](09_portion_preview.md) 通过 `开始学习` 进入。
+- 从 [双语选段](09b_portion_preview_bilingual.md) 通过 `开始学习` 进入。
+- 从 [课文概览](06_article_overview.md) 通过 `开始练习` 进入。
+- 从 [摘要准备中](06b_article_overview_pending.md) 通过 `开始练习` 进入。
 
 当下列操作路由至调用方时，使用来源视图作为返回或取消目标，并保留其选中状态与滚动位置。
 
@@ -31,7 +31,7 @@
 | 完成短课文 | [课文回顾](05_completion_summary.md) |
 | 完成长文片段 | [长文片段完成](05f_portion_complete.md) |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 对于带说话人的对话体原文，在说话人每轮发言首句上方显示来源名称，并将说话人名称排除在学习者需要输入的内容之外。
 
@@ -45,4 +45,4 @@
 
 直接练习开始或恢复后即可使用实体键盘输入。在默认快捷键绑定下，当学习者将焦点移至按钮后，按 `Space` 键可激活该按钮。
 
-[精读练习与响应式布局](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [每日学习量与分段边界](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[精读练习与响应式布局](../../../study-and-interface.md)

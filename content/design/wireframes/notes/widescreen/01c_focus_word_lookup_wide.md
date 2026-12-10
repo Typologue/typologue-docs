@@ -16,7 +16,7 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 退出专注模式 | [常规精读](01_typing_practice_wide.md) |
 | 朗读当前单词 | Same screen. Play the word locally. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Use `关闭查词` for the dismiss control’s accessible name.
 
@@ -24,6 +24,6 @@ Keep the lookup in the single sheet without restoring the inspector.
 
 Retain the same caret, ruby alignment and input state. Keep the speaker next to the headword. Esc dismisses a visible speaker tooltip and keeps focus on the speaker. The next Esc closes the lookup, and Esc from Focus with the lookup closed exits the mode. Keyboard activation focuses the close control, and keyboard dismissal restores focus to the word or Lookup control that opened the card. Keep focus through the definition update.
 
-[Practice and responsive layouts](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [Daily study and portion preview](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[Practice and responsive layouts](../../../study-and-interface.md)
 
-The speaker reflects availability for the selected word. The Linux draft can use an installed voice and the pinned reading when the pack has no clip for that word.
+The speaker reflects availability for the selected word. The Linux engine can use an installed voice and the pinned reading when the pack has no clip for that word.

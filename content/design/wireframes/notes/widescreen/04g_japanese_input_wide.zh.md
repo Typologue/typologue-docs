@@ -14,10 +14,10 @@
 | --- | --- |
 | 选择模式 / 取消 | [设置（日语）](04_settings_wide.md) |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 在支持键盘操作的浮层中展示两种选项。
 
 直接罗马字模式使用 nn 输入 ん，日语输入法模式则接收已确认上屏的输入。保留当前活动会话已锁定的输入计划及其部分已输入内容。
 
-[偏好与配置](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [偏好与备份契约](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[偏好与配置](../../../study-and-interface.md) · [本地存储与备份](../../../storage-and-backup.md)

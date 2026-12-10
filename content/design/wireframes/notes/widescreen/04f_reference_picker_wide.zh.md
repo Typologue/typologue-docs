@@ -16,7 +16,7 @@
 | 选择语言 / 不使用 / 取消 | [参考语言](04d_reference_languages_wide.md) |
 | 精读中的“选择语言 / 取消” | 返回同一精读面板及参考语言控件。 |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 在支持键盘操作的浮层中提供相同的选项。
 
@@ -24,4 +24,4 @@
 
 在精读中列出当前生效的两种参考语言并标记当前选中项。选择语言后会更新当前译文与释义；点击“取消”或按 Escape 键则保留原参考语言。选择器在关闭前接收键盘输入，已输入的前缀保持不变。
 
-[偏好与配置](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [偏好与备份契约](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[偏好与配置](../../../study-and-interface.md) · [本地存储与备份](../../../storage-and-backup.md)

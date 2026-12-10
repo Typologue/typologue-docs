@@ -17,9 +17,9 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 使用此版本 / 使用内置资料包 | Same screen. Verify the selected release and record it for the next launch. |
 | 重启并使用资料包 | [My Practice](01e_practice_library.md). Open the chosen release with the same study data. |
 | 卸载 | [确认卸载资源](03g_remove_resource.md) |
-| 返回 | [Originating screen](../../README.md#shared-navigation-and-overlays). Return to the catalog or storage list that opened this resource. |
+| 返回 | [Originating screen](../../README.md). Return to the catalog or storage list that opened this resource. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Use a dedicated screen with separate Import Update and Uninstall actions.
 
@@ -29,4 +29,4 @@ Populate Contents from this release's manifest. Show the current and next-launch
 
 Show which release the current window uses and which release is selected for the next launch. The bundled pack remains available as a fallback. Uninstall applies to inactive imported releases.
 
-[Resource and model management](../../../product/vision-and-prd.md#33-offline-resource--model-manager-03_resource_managersvg--03_resource_manager_widesvg) · [Distribution and installation](../../../subsystems/local-analysis.md#32-distribution-and-on-demand-installation)
+[Resource and model management](../../../study-and-interface.md) · [Distribution and installation](../../../analysis-and-models.md)

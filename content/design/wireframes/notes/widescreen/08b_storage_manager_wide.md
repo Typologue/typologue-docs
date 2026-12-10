@@ -25,12 +25,12 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 管理文章缓存 | [文章缓存](08_analysis_cache_wide.md) |
 | 查看文章缓存行 | [管理单篇缓存](08d_cache_article_wide.md) |
 | 查看其他本地数据 | [其他本地数据](08c_storage_other_wide.md) |
-| 返回 | [Originating screen](../../README.md#shared-navigation-and-overlays). Return to the resource catalog or settings entry. |
+| 返回 | [Originating screen](../../README.md). Return to the resource catalog or settings entry. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Show resources and article caches in separate columns under the same overview.
 
 Give every item a size in consistent decimal units. Use a proportional segmented bar, with names and amounts in the legend. Keep small categories readable and count shared bytes once.
 
-[Storage management](../../../product/vision-and-prd.md#331-storage-management) · [Storage accounting](../../../architecture/storage-and-backup.md#7-storage-inventory-and-size-accounting)
+[Storage management](../../../study-and-interface.md) · [Storage accounting](../../../storage-and-backup.md)

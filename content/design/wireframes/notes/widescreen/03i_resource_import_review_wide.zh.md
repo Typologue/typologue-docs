@@ -11,9 +11,9 @@
 | 控件或事件 | 目标与行为 |
 | --- | --- |
 | 导入 | [正在导入](03f_resource_transfer_wide.md) |
-| 取消 / 返回 | [来源界面](../../README.md#shared-navigation-and-overlays)。返回至打开文件选择器的资源目录或详情页。 |
+| 取消 / 返回 | [来源界面](../../README.md)。返回至打开文件选择器的资源目录或详情页。 |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 在发行版名称下方显示所选文件名。通过键盘进入时，校验完成后默认聚焦“返回”，返回后将焦点恢复至来源导入操作。
 
@@ -25,4 +25,4 @@
 
 当所选语言模型归档包含运行器时，显示可执行运行器提示。模型预览还会显示模型名称与实测归档大小。
 
-[导入存储契约](../../../architecture/storage-and-backup.md#31-published-pack-and-local-installation-formats) · [资源导入设计](../../../product/vision-and-prd.md#332-importing-local-resource-files)
+[本地存储与备份](../../../storage-and-backup.md) · [资源导入设计](../../../study-and-interface.md)

@@ -16,13 +16,13 @@
 | 控件或事件 | 目标页面与行为 |
 | --- | --- |
 | 选择快捷键 | [修改快捷键](04i_shortcut_capture_wide.md) |
-| 返回 | [来源页面](../../README.md#shared-navigation-and-overlays)。返回来源语言的设置页面。 |
+| 返回 | [来源页面](../../README.md)。返回来源语言的设置页面。 |
 | 恢复默认 | 当前页面。在此偏好视图中恢复默认快捷键配置。 |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 在每项操作旁持续显示其按键绑定。
 
 默认保留 Alt+S 用于句子朗读、Alt+W 用于单词朗读。任何修改都必须通过显式编辑完成。保留专注模式的退出按键行为，避免在编辑器外误捕获学习按键。
 
-[偏好与配置](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [偏好与备份契约](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[偏好与配置](../../../study-and-interface.md) · [本地存储与备份](../../../storage-and-backup.md)

@@ -14,10 +14,10 @@
 | --- | --- |
 | 保存 / 取消 | [备份与恢复](04m_backup.md) |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 展示本地保存交接界面，不暗示存在任何云端存储。
 
 由宿主系统控制保存对话框及覆盖确认行为。备份使用 ZIP 格式，错词报告使用 CSV 格式，操作结果均返回至“备份与恢复”页面。
 
-[偏好与配置](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [偏好与备份契约](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[偏好与配置](../../../study-and-interface.md) · [本地存储与备份](../../../storage-and-backup.md)

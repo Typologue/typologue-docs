@@ -29,7 +29,7 @@ Passage playback follows the reviewed revision or accepted range. Summary playba
 
 Keep the three review tabs available after the heading scrolls out of view. Each tab restores its own reading position and selection within the current review. Keyboard activation keeps focus on the selected tab.
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 The passage speaker uses `Read this portion aloud` for an accepted long-work range.
 
@@ -45,4 +45,4 @@ Place `语言要素` at the upper right beside the title. When the current cours
 
 Use reading pace as descriptive feedback only. Use the saved run for pace and accuracy, with a dash when a measure is unavailable. Count total characters and words in the pinned passage or range. Save metrics with the completed range and keep the reference-language order. Allow passage, word and grammar review and open language elements only when the optional feature is enabled.
 
-[Review and personal records](../../../product/vision-and-prd.md#35-passage-completion-and-article-review-05_completion_summarysvg--05_completion_summary_widesvg) · [Knowledge review and notes](../../../subsystems/knowledge-graph-and-notes.md)
+[Review and personal records](../../../study-and-interface.md)

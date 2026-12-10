@@ -20,7 +20,7 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 导入课文 | [摘要准备中](06b_article_overview_pending_wide.md) |
 | 取消 / 返回 | [发现与导入](02_discover_articles_wide.md) |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Keep the text field wide enough to verify punctuation and line breaks.
 
@@ -28,4 +28,4 @@ Keep the typed text local and show errors in place. Preserve the input when chan
 
 Use an equal-width mode selector and Cancel and Import action row. Keyboard entry focuses Back. Returning to Discover restores the import action, search, source filter and scroll position.
 
-[Discover and import](../../../product/vision-and-prd.md#32-discover--import-articles-view-02_discover_articlessvg--02_discover_articles_widesvg) · [Article operations](../../../architecture/engine-protocol.md#2-article-lookup-and-resource-operations)
+[Discover and import](../../../study-and-interface.md) · [Article operations](../../../engine-protocol.md)

@@ -18,8 +18,8 @@
 | 管理远端 API 配置 | [远端 API 配置](04t_api_profiles_wide.md)。 |
 | 返回 | 来源页面。 |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 在宽屏视图中将每个场景的提供方选择器、模型字段和思考深度控件保持在同一水平行内。当场景使用本地提供方（例如 `本地分词器`）时，隐藏仅用于远端的模型和思考深度选择器。
 
-[远端 LLM 提供商与结构化输出](../../../subsystems/remote-llm-and-routing.md#4-per-task-model-routing-taskmodelroutingconfig) · [引擎协议](../../../architecture/engine-protocol.md#7-remote-llm-profiles-subscription-auth-and-per-task-routing-operations)
+[远端 LLM 提供商与结构化输出](../../../analysis-and-models.md) · [引擎协议](../../../engine-protocol.md)

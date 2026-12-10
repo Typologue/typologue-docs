@@ -15,10 +15,10 @@
 | 学习语言 | [选择学习语言](04e_learning_language.md) |
 | 保存 / 取消 | [资讯来源](04k_feed_manager.md) |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 采用纵向表单字段与便于触控的语言选择器。
 
 通过稳定的 ID 解析来源。校验公开资讯源地址，并在校验出错后保留已编辑的字段内容。表单中使用已配置的来源网址作为示例。
 
-[偏好与配置](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [偏好与备份契约](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[偏好与配置](../../../study-and-interface.md) · [本地存储与备份](../../../storage-and-backup.md)

@@ -14,7 +14,7 @@
 | --- | --- |
 | 返回 | [存储管理](08b_storage_manager_wide.md) |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 在独立列表中展示实测数据与归因估算数据。
 
@@ -22,4 +22,4 @@
 
 当空闲数据库维护将可复用空间归还文件系统时，刷新实测占用大小。
 
-[存储管理](../../../product/vision-and-prd.md#331-storage-management) · [存储空间统计](../../../architecture/storage-and-backup.md#7-storage-inventory-and-size-accounting)
+[存储管理](../../../study-and-interface.md) · [存储空间统计](../../../storage-and-backup.md)

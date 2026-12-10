@@ -1,4 +1,4 @@
-# Android build and offline verification
+# Android Build Archive
 
 The Android host was built with Tauri CLI 2.11.5, JDK 21, Android SDK Platform 36, and NDK r30. The Web and Flutter builds use the same native application ID and the same starter language pack. Android build instructions (`typologue-app: README.md#android`)
 
@@ -192,7 +192,7 @@ Activation kept the same app process and loaded the selected model. Standard Stu
 
 The Linux regression verifies detached Android-style model staging, update direction mismatches, malformed archives and receipt replay. It also verifies loaded translation release leases. The shared Rust library and backup suite passed 102 tests, with 11 opt-in tests skipped. The iOS simulator target cross-checked the shared resource import and activation code.
 
-The Android 11 x86-64 probe with the updated bridge translated `Please close the door.` as `请关上门` using `>>cmn_Hans<<`. It returned an error and zero bytes for a token missing from the vocabulary. The same probe translated an untagged Japanese greeting as `Hi.`. The ARM64 and x86-64 translation archives both passed their native link checks. [Tagged model format](../design/architecture/storage-and-backup.md#31-published-pack-and-local-installation-formats)
+The Android 11 x86-64 probe with the updated bridge translated `Please close the door.` as `请关上门` using `>>cmn_Hans<<`. It returned an error and zero bytes for a token missing from the vocabulary. The same probe translated an untagged Japanese greeting as `Hi.`. The ARM64 and x86-64 translation archives both passed their native link checks. [Tagged model format](../design/storage-and-backup.md)
 
 ## Managed neural speech
 
@@ -226,4 +226,4 @@ The installation published 491,411,805 bytes, retained the original archive and 
 
 The resumed sentence translation and a new article overview both reached the 60-second inference limit on the software emulator. Each returned a failed state with no generated text, while the app remained open. The native probe used a longer deadline to verify real generation separately.
 
-The Rust regression exercises background deferral and retry, and verifies that a cached overview stays available while the provider is paused. A Linux smoke probe called the same Rust provider and native bridge with the real model, verifying model reuse, idle release, cancellation on an injected pressure event and successful generation after foreground entry. Resource tests cover checksum validation, staging, lease protection and rejection of a language model archive containing an executable. [Scheduling and lifecycle](../design/subsystems/local-analysis.md#4-scheduling-and-lifecycle)
+The Rust regression exercises background deferral and retry, and verifies that a cached overview stays available while the provider is paused. A Linux smoke probe called the same Rust provider and native bridge with the real model, verifying model reuse, idle release, cancellation on an injected pressure event and successful generation after foreground entry. Resource tests cover checksum validation, staging, lease protection and rejection of a language model archive containing an executable. [Scheduling and lifecycle](../design/analysis-and-models.md)

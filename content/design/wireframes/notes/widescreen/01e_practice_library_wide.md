@@ -15,7 +15,7 @@ Open the Practice destination and find unfinished and completed passages.
 - From [语法回顾](05c_review_grammar_wide.md) via `返回`.
 - From [长文片段完成](05f_portion_complete_wide.md) via `返回`.
 
-This view belongs to the app’s [shared navigation](../../README.md#shared-navigation-and-overlays).
+This view belongs to the app’s [shared navigation](../../README.md).
 
 | Control or event | Destination and behavior |
 | --- | --- |
@@ -27,13 +27,13 @@ This view belongs to the app’s [shared navigation](../../README.md#shared-navi
 | 加载更多 | Append the next archive page in the same learning language. |
 | 发现课文 | [发现与导入](02_discover_articles_wide.md) |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Keep the list inside the application navigation shell.
 
 Returning from active Study saves and pauses the run. Continue Studying shows the most recently accepted unfinished portion with its chapter where available and its source sentence range. Completing a newer portion makes the previous unfinished portion available again. A started whole-article practice has its own continuation row from the time the session is saved, with the sentence counter and an earlier-revision label when applicable. Each row resumes its saved revision, scope and exact matcher checkpoint. Keep the copy and counters calm and preserve long-work progress across sessions.
 
-[Practice and responsive layouts](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [Daily study and portion preview](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[Practice and responsive layouts](../../../study-and-interface.md)
 
 The wireframe shows Earlier Practice expanded. Its records show the source revision, any accepted sentence range, completion status and archive time in newest-first order. Keyboard entry focuses Back at the top of the review. Back returns to the expanded list and its previous scroll position and restores keyboard focus to the same record's Review action.
 

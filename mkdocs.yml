@@ -1,5 +1,5 @@
 site_name: Typologue Documentation
-site_description: Offline-first multilingual typing and reading study app — User Guide, Product Design, Technical Implementation, and Verification
+site_description: Local-first multilingual typing and reading app — User Guide, Product Design, Technical Implementation, and Testing
 site_url: https://typologue.github.io/typologue-docs/
 repo_url: https://github.com/Typologue
 repo_name: Typologue
@@ -63,57 +63,48 @@ plugins:
           name: English
           build: true
           site_name: Typologue Documentation
-          site_description: Offline-first multilingual typing and reading study app — User Guide, Product Design, Technical Implementation, and Verification
+          site_description: Local-first multilingual typing and reading app — User Guide, Product Design, Technical Implementation, and Testing
         - locale: zh
           default: false
           name: 简体中文
           build: true
-          site_name: Typologue 文档中心
-          site_description: Typologue 离线优先多语种打字与阅读学习应用 — 使用说明、产品设计、技术实现与验证文档
+          site_name: Typologue 文档
+          site_description: 本地优先的多语种打字与阅读学习软件 — 使用说明、产品设计、技术实现与测试记录
           nav_translations:
             Home: 首页
             User Guide: 使用说明
             Download and Install: 下载与安装
             Core Study Workflow: 核心学习流程
             Review, Mistakes, and Personal Records: 回顾、错词与个人记录
-            Import Content, Resources, Remote Models, and Backup: 导入内容、资源、远端模型与备份
-            Technical Implementation: 技术实现
-            Architecture and Cross-Platform Delivery: 总体架构与跨平台交付
-            Core Engine, Storage, and Input Pipeline: 核心引擎、存储与输入管线
-            Offline Resources, Local/Remote Analysis, and Speech: 外部离线资源、本地/远端解读与语音
-            Dual Frontend UI and Typography: 双前端 UI 与排版引擎
-            Engineering Trade-offs and Verification Metrics: 核心技术取舍与实测指标
+            Import Content, Resources, Remote Models, and Backup: 导入内容、离线资源、远端模型与备份
             Product Design: 产品设计
-            Product and Experience: 产品与体验
-            Product Vision and PRD: 产品愿景与 PRD
-            Product Naming: 产品命名决策
-            Competitive Landscape: 竞品调研与定位
-            Implementation Roadmap: 实施路线图
-            Architecture and Contracts: 系统架构与契约
-            Cross-Platform Tech Stack: 跨平台技术选型
-            Domain Data Schema: 领域数据模型
-            Local Storage and Backup Schema: 本地存储与备份契约
-            Engine Protocol: 引擎通信协议
-            App Interface Messages: 界面文案词条契约
-            Runtime and Language Packs: 运行时与外部语言包格式
-            Core Subsystems: 核心子系统规格
-            Segmented Study and Pace: 分段学习与节奏估算
-            Knowledge Graph and Notes: 知识图谱与学习笔记
-            Local Article Analysis: 本地课文解读管线
-            Local Agent Harness and Public Dictionary: 本地语言小 Agent Harness 与公开辞典
-            Remote LLM API and Routing: 远端大模型 API 与结构化输出
-            Wireframe Gallery: 线框图索引
-            Verification and Progress: 验证与进度
-            Development Progress: 开发进度矩阵
-            Handoff Notes: 交付交接记录
-            Local Model and Harness Evaluation: 本地模型与 Harness 评测
-            Linux Verification Log: Linux 实机验证记录
-            Android Verification: Android 验证记录
-            iOS Verification: iOS 验证记录
-            Dictionary Performance Verification: 词典性能验证
-            Qwen Offline Analysis Verification: Qwen 离线解读验证
-            Contextual Quality Verification: 语境质量验证
-            Wireframe Evidence: 线框图验收证据
+            Similar Tools and Positioning: 同类工具与定位
+            Study Workflow and Interface: 学习流程与界面设计
+            Text Analysis and Models: 课文解读与模型设计
+            Architecture and Offline Resources: 跨平台架构与离线资源
+            Data Model: 核心数据模型
+            Local Storage and Backup: 本地存储与备份
+            Engine Protocol: 前后端通信协议
+            Roadmap: 产品路线图
+            Interface Wireframes: 界面线框图
+            Archived Android Notes: 早期 Android 方案归档
+            Technical Implementation: 技术实现
+            Runtime and Cross-Platform Delivery: 运行时与跨平台交付
+            Engine, Storage, and Input Matching: 核心引擎、存储与输入匹配
+            Offline Resources, Models, and Speech: 离线资源、模型解读与朗读
+            Web and Flutter Frontends and Typography: 双前端与中日韩排版
+            Design Trade-offs and Benchmarks: 技术取舍与实测数据
+            Testing and Verification: 测试与验证
+            Feature and Platform Status: 功能与平台状态
+            Local Model Evaluation: 本地小模型评测
+            Dictionary Lookup Benchmark: 词典查询性能测试
+            Offline Summary and Translation Tests: 离线摘要与句译测试
+            Contextual Sense and Grammar Tests: 语境词义与语法测试
+            Screen Test Index: 界面测试索引
+            Linux Verification Archive: Linux 测试记录归档
+            Android Build Archive: Android 构建记录归档
+            iOS Build Archive: iOS 构建记录归档
+            Prototype Release Checkpoints: 早期候选版检查点归档
             Changelog: 变更日志
 
 markdown_extensions:
@@ -125,6 +116,7 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
+      slugify: !!python/name:markdown.extensions.toc.slugify_unicode
   - pymdownx.arithmatex:
       generic: true
   - pymdownx.details
@@ -162,43 +154,34 @@ nav:
       - Core Study Workflow: guide/01_Core_Study_Workflow.md
       - Review, Mistakes, and Personal Records: guide/02_Review_Mistakes_and_Personal_Records.md
       - Import Content, Resources, Remote Models, and Backup: guide/03_Import_Resources_Settings_and_Backup.md
-  - Technical Implementation:
-      - implementation/README.md
-      - Architecture and Cross-Platform Delivery: implementation/01_Architecture_and_Runtime_Delivery.md
-      - Core Engine, Storage, and Input Pipeline: implementation/02_Engine_Storage_and_Input_Pipeline.md
-      - Offline Resources, Local/Remote Analysis, and Speech: implementation/03_Offline_Resources_Analysis_and_Speech.md
-      - Dual Frontend UI and Typography: implementation/04_Dual_Frontend_UI_and_Typography.md
-      - Engineering Trade-offs and Verification Metrics: implementation/05_Engineering_Tradeoffs_and_Verification.md
   - Product Design:
       - design/README.md
-      - Product and Experience:
-          - Product Vision and PRD: design/product/vision-and-prd.md
-          - Product Naming: design/product/naming.md
-          - Competitive Landscape: design/product/competitive-landscape.md
-          - Implementation Roadmap: design/product/roadmap.md
-      - Architecture and Contracts:
-          - Cross-Platform Tech Stack: design/architecture/tech-stack.md
-          - Domain Data Schema: design/architecture/domain-schema.md
-          - Local Storage and Backup Schema: design/architecture/storage-and-backup.md
-          - Engine Protocol: design/architecture/engine-protocol.md
-          - App Interface Messages: design/architecture/i18n-catalog.md
-          - Runtime and Language Packs: design/architecture/runtime-and-language-packs.md
-      - Core Subsystems:
-          - Segmented Study and Pace: design/subsystems/segmented-study-and-pace.md
-          - Knowledge Graph and Notes: design/subsystems/knowledge-graph-and-notes.md
-          - Local Article Analysis: design/subsystems/local-analysis.md
-          - Local Agent Harness and Public Dictionary: design/subsystems/local-agent-harness.md
-          - Remote LLM API and Routing: design/subsystems/remote-llm-and-routing.md
-      - Wireframe Gallery: design/wireframes/README.md
-  - Verification and Progress:
-      - Development Progress: DEVELOPMENT_PROGRESS.md
-      - Handoff Notes: HANDOFF.md
-      - Local Model and Harness Evaluation: verification/local-llm-harness-and-web-agent-eval.md
-      - Linux Verification Log: verification/draft-linux/README.md
-      - Android Verification: verification/android.md
-      - iOS Verification: verification/ios.md
-      - Dictionary Performance Verification: verification/phase2-dictionary-linux.md
-      - Qwen Offline Analysis Verification: verification/phase3-qwen25-linux.md
-      - Contextual Quality Verification: verification/contextual-linux-quality.md
-      - Wireframe Evidence: verification/wireframe-evidence.md
+      - Similar Tools and Positioning: design/positioning.md
+      - Study Workflow and Interface: design/study-and-interface.md
+      - Text Analysis and Models: design/analysis-and-models.md
+      - Architecture and Offline Resources: design/architecture-and-resources.md
+      - Data Model: design/data-model.md
+      - Local Storage and Backup: design/storage-and-backup.md
+      - Engine Protocol: design/engine-protocol.md
+      - Roadmap: design/roadmap.md
+      - Interface Wireframes: design/wireframes/README.md
+      - Archived Android Notes: design/archive/android_initial_notes.md
+  - Technical Implementation:
+      - implementation/README.md
+      - Runtime and Cross-Platform Delivery: implementation/01_Architecture_and_Runtime_Delivery.md
+      - Engine, Storage, and Input Matching: implementation/02_Engine_Storage_and_Input_Pipeline.md
+      - Offline Resources, Models, and Speech: implementation/03_Offline_Resources_Analysis_and_Speech.md
+      - Web and Flutter Frontends and Typography: implementation/04_Dual_Frontend_UI_and_Typography.md
+      - Design Trade-offs and Benchmarks: implementation/05_Engineering_Tradeoffs_and_Verification.md
+  - Testing and Verification:
+      - Feature and Platform Status: DEVELOPMENT_PROGRESS.md
+      - Local Model Evaluation: verification/local-llm-harness-and-web-agent-eval.md
+      - Dictionary Lookup Benchmark: verification/phase2-dictionary-linux.md
+      - Offline Summary and Translation Tests: verification/phase3-qwen25-linux.md
+      - Contextual Sense and Grammar Tests: verification/contextual-linux-quality.md
+      - Screen Test Index: verification/wireframe-evidence.md
+      - Linux Verification Archive: verification/draft-linux/README.md
+      - Android Build Archive: verification/android.md
+      - iOS Build Archive: verification/ios.md
+      - Prototype Release Checkpoints: HANDOFF.md
   - Changelog: CHANGELOG.md

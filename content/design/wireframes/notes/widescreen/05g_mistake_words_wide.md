@@ -18,7 +18,7 @@ Retry a word from the learner's committed mistakes and inspect its original occu
 | 显示可用输入 | Reveal the accepted input after an incorrect answer. Keep the current answer editable. |
 | 下一个词 / 跳过此词 | Advance within this drill. The final word leads to the result on this screen. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Keep the word, input and source list in one reading column beside the navigation rail. The illustrated Japanese item uses the observed `吾輩` from the opening of *I Am a Cat*, its reading `わがはい`, and the accepted direct input `wagahai`. Show the Japanese IME input label for a word captured under that profile.
 
@@ -26,4 +26,4 @@ On keyboard entry, focus Back and keep that focus while loading the first word.
 
 Any completed current passage or portion can open a scoped drill. Mistakes from earlier attempts remain available after a clean redo. Show the empty message on this route when the entire scope has no mistakes. A finished drill shows the answered count and a restart action here. Checking, skipping and restarting use drill state. Practice checkpoints and recorded mistakes stay intact.
 
-[Mistake drill protocol](../../../architecture/engine-protocol.md#22-draft-mistake-drill-binding) · Published sample source (`resources/language-packs/definitions/ja/corpus/README.md`)
+[Mistake drill protocol](../../../engine-protocol.md) · Published sample source (`resources/language-packs/definitions/ja/corpus/README.md`)

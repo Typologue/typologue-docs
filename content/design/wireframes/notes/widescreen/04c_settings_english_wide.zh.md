@@ -8,7 +8,7 @@
 
 - 来自[选择学习语言](04e_learning_language_wide.md)，通过 `英语（设置）` 进入。
 
-该视图属于应用的[共享导航](../../README.md#shared-navigation-and-overlays)。
+该视图属于应用的[共享导航](../../README.md)。
 
 | 控件或事件 | 目标页面与行为 |
 | --- | --- |
@@ -23,12 +23,12 @@
 | 资讯来源 | [资讯来源](04k_feed_manager_wide.md) |
 | 语言包与模型 | [离线资源](03_resource_manager_wide.md) |
 
-## 布局与已确认约束
+## 界面与交互要点
 
-凡是显示解读开关的位置，均使用统一的内容标签 `语法` 与 `单词`。
+凡是显示解读开关的位置，均使用统一的内容标签 `语法 ` 与 ` 单词`。
 
 将英语国际音标（IPA）设置卡片、解读与数据分区保留在同一设置外壳中。
 
 英语 IPA 属于显示偏好设置。在常规精读的单词面板和专注查词中于本地渲染词典音标。保持拼写匹配器以及已保存的日语配置不变。将英语排除在其自身的参考语言可选项之外。
 
-[偏好与配置](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [偏好与备份契约](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[偏好与配置](../../../study-and-interface.md) · [本地存储与备份](../../../storage-and-backup.md)

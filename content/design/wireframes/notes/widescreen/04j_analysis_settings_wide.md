@@ -18,11 +18,11 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 语言包与模型 | [离线资源](03_resource_manager_wide.md) |
 | 模型路由 | [模型路由](04v_model_routing_wide.md) |
 | 远端 API 配置 | [远端 API 配置](04t_api_profiles_wide.md) |
-| 返回 | [Originating screen](../../README.md#shared-navigation-and-overlays). Return to the active settings profile. |
+| 返回 | [Originating screen](../../README.md). Return to the active settings profile. |
 | 摘要 / 语法 / 单词 | Same screen. Change the view preferences in place. |
 | 跨篇复习 | Same screen. Enable or pause the shared cross-article index and its associated lists. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Use the content labels `语法` and `单词` for their switches.
 
@@ -30,4 +30,4 @@ The same controls can be reached from the analysis area of Settings.
 
 Keep analysis local and asynchronous. Reuse active reference preferences instead of introducing a separate translation-language order. Settings changes preserve accepted session state.
 
-[Preferences and configuration](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [Preference and backup contracts](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[Preferences and configuration](../../../study-and-interface.md) · [Local storage and backup](../../../storage-and-backup.md)

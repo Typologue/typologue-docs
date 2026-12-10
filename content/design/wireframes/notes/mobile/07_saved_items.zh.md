@@ -6,7 +6,7 @@
 
 ## 进入与返回
 
-本视图属于应用的[共享导航](../../README.md#shared-navigation-and-overlays)。
+本视图属于应用的[共享导航](../../README.md)。
 
 | 控件或事件 | 去向与行为 |
 | --- | --- |
@@ -17,7 +17,7 @@
 | 取消收藏 / 朗读 | 本页内操作。在不离开当前页面的前提下更新或朗读当前项目。 |
 | 关系图 | [关系图](07d_relationship_graph.md)。当已收藏项目具有两条或以上已发布关联时，切换展示其关联网络。 |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 从纵向堆叠的记录中分别在其各自目标界面打开原句与笔记操作。
 
@@ -29,4 +29,4 @@
 
 当其他已学课文的部分或全部来源已被清除时，显示索引覆盖范围；若跨页切换期间覆盖范围发生变化，则刷新检索结果。
 
-[回顾与个人记录](../../../product/vision-and-prd.md#35-passage-completion-and-article-review-05_completion_summarysvg--05_completion_summary_widesvg) · [知识回顾与笔记](../../../subsystems/knowledge-graph-and-notes.md)
+[回顾与个人记录](../../../study-and-interface.md)

@@ -15,10 +15,10 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 学习语言 | [选择学习语言](04e_learning_language_wide.md) |
 | 保存 / 取消 | [资讯来源](04k_feed_manager_wide.md) |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Keep long feed URLs in the editable field and the actions aligned.
 
 Resolve the source by stable ID. Validate the public feed address and keep the edited fields after validation errors. Configured source URLs illustrate the form.
 
-[Preferences and configuration](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [Preference and backup contracts](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[Preferences and configuration](../../../study-and-interface.md) · [Local storage and backup](../../../storage-and-backup.md)

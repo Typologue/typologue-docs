@@ -31,7 +31,7 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 完成短课文 | [课文回顾](05_completion_summary.md) |
 | 完成长文片段 | [长文片段完成](05f_portion_complete.md) |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 For authored dialogue, show the source name above the first sentence of a speaker's turn. Keep names outside the text learners type.
 
@@ -45,4 +45,4 @@ When resuming or typing, keep the active word and its key hint in the visible pa
 
 Hardware typing is available as soon as direct practice starts or resumes. With the default bindings, `Space` activates a button after the learner moves focus to it.
 
-[Practice and responsive layouts](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [Daily study and portion preview](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[Practice and responsive layouts](../../../study-and-interface.md)

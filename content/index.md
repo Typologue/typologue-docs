@@ -1,13 +1,13 @@
 # Typologue Documentation
 
-Welcome to the Typologue documentation. Browse the User Guide, Product Design, Technical Implementation, Verification logs, and Changelog in **English** or **简体中文** using the language switcher in the top bar.
+Typologue is a local-first typing and reading app for learning Japanese, English, and Korean. Switch between English and 简体中文 at any time using the language selector in the top bar.
 
-All Typologue repositories are publicly hosted under [github.com/Typologue](https://github.com/Typologue): [typologue-app](https://github.com/Typologue/typologue-app) (application & installers), [typologue-resources](https://github.com/Typologue/typologue-resources) (language packs & offline models), and [typologue-docs](https://github.com/Typologue/typologue-docs) (documentation). Looking to install right away? Start with [Download and Install](guide/00_Download_and_Install.md).
+All project repositories are hosted publicly under [github.com/Typologue](https://github.com/Typologue): [typologue-app](https://github.com/Typologue/typologue-app) (application and installers), [typologue-resources](https://github.com/Typologue/typologue-resources) (language packs and offline models), and [typologue-docs](https://github.com/Typologue/typologue-docs) (documentation). Ready to install? Start with [Download and Install](guide/00_Download_and_Install.md).
 
-## Documentation Map
+## Where to Go Next
 
-- [User Guide](guide/README.md): End-to-end learner manual illustrated with 47 up-to-date Web and Flutter screenshots, covering packless first-run startup, typing practice, lenient Japanese romaji, Focus Mode, review and mistakes, importing all four external offline resource kinds, remote LLM routing, scoped public-dictionary lookup, and backup/restore.
-- [Product Design](design/README.md): Top-down specifications organized into Product and Experience (`design/product/`), Architecture and Contracts (`design/architecture/`), Core Subsystems (`design/subsystems/`), and 72 paired portrait/widescreen wireframes (`design/wireframes/`).
-- [Technical Implementation](implementation/README.md): Cross-platform delivery architecture, shared Rust engine, external offline resources and the local language mini-agent harness, structured remote LLM routing, dual-frontend typography, and engineering trade-offs.
-- [Development Progress](DEVELOPMENT_PROGRESS.md), [Handoff Notes](HANDOFF.md), and [Verification Reports](verification/local-llm-harness-and-web-agent-eval.md): Feature coverage matrix, real-device platform verification records, and local model evaluations.
-- [Changelog and Historical Archive](CHANGELOG.md): Release milestones, language-pack revision history, and retired earlier designs.
+- [User Guide](guide/README.md): Step-by-step walkthrough with 47 interface screenshots covering installation, daily typing practice, lenient Japanese romaji, Focus Mode, long-book portion planning, review and mistake drills, importing your own texts and offline resources, optional remote LLM routing, and portable backups.
+- [Product Design](design/README.md): The design ideas behind Typologue — calm non-competitive reading, how it compares to neighboring tools, screen workflows, offline and remote model assistance, cross-platform architecture, data and storage structures, roadmap, and 72 paired portrait/widescreen wireframes.
+- [Technical Implementation](implementation/README.md): Engineering walkthrough of the shared Rust engine, SQLite revision storage, kana-graph romaji matcher, local and remote model pipelines, Web and Flutter CJK typography, and key design trade-offs.
+- [Testing and Verification](DEVELOPMENT_PROGRESS.md): Current feature and platform status, [Local Model Evaluation](verification/local-llm-harness-and-web-agent-eval.md), [Dictionary Lookup Benchmark](verification/phase2-dictionary-linux.md), and platform test archives.
+- [Changelog](CHANGELOG.md): Release milestones, language-pack updates, and retired early designs.

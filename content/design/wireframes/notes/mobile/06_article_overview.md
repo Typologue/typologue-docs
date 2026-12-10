@@ -26,12 +26,12 @@ An overview opened from an original sentence reads the exact source revision. Ba
 | --- | --- |
 | 开始练习 | [常规精读](01_typing_practice.md). Use this for a short piece or resume an accepted range. |
 | 开始练习（长文新片段） | [长文选段](09_portion_preview.md) |
-| 返回 | [Originating screen](../../README.md#shared-navigation-and-overlays). Return to discovery, the original sentence or the active practice session. |
+| 返回 | [Originating screen](../../README.md). Return to discovery, the original sentence or the active practice session. |
 | 朗读 | Same screen. Play the adjacent passage or summary. |
 | 重试英语译文 | Same screen. Retry the English translation of the displayed validated summary. |
 | 原文依据 | Expand or collapse the cited original sentences inside the summary card. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 The passage speaker uses `Read this portion aloud` for an accepted long-work range.
 
@@ -45,8 +45,8 @@ Show the source control when the generated summary has valid citations. Open the
 
 For a speaker-labeled dialogue, place the speaker's name above the first sentence of each turn. The passage speaker plays the original conversation recording when the pack includes it.
 
-Keep the validated Japanese summary and ready Chinese translation visible when the English translation fails. Place the retry action in the English row. Replace it with that language's pending status during the retry and with its translation when ready. Offer a language-specific preparation action when generation of a missing translation requires an explicit request. A keyboard retry or preparation keeps focus on that language's pending row and eventual result or retry action. If the learner moves focus during preparation, leave it at their chosen control. Keep the Start action available. [Summary translation requirements](../../../subsystems/local-analysis.md#2-workloads-and-model-boundaries)
+Keep the validated Japanese summary and ready Chinese translation visible when the English translation fails. Place the retry action in the English row. Replace it with that language's pending status during the retry and with its translation when ready. Offer a language-specific preparation action when generation of a missing translation requires an explicit request. A keyboard retry or preparation keeps focus on that language's pending row and eventual result or retry action. If the learner moves focus during preparation, leave it at their chosen control. Keep the Start action available. [Summary translation requirements](../../../analysis-and-models.md)
 
-In the Linux draft, an available passage recording plays first. Otherwise play the sentences of the selected article or accepted portion in order when all spoken sentences have local audio. The summary speaker reads the displayed original-language summary. Leaving the overview stops its playback.
+In Linux builds, an available passage recording plays first. Otherwise play the sentences of the selected article or accepted portion in order when all spoken sentences have local audio. The summary speaker reads the displayed original-language summary. Leaving the overview stops its playback.
 
-[Practice and responsive layouts](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [Daily study and portion preview](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[Practice and responsive layouts](../../../study-and-interface.md)

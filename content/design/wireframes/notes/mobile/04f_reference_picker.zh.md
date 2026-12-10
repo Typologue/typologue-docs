@@ -6,8 +6,8 @@
 
 ## 进入与返回
 
-- 通过`首选参考语言 / 第二参考语言`从[参考语言](04d_reference_languages.md)进入。
-- 通过`参考语言`从[当前句子](01f_study_sentence.md)或常规精读课文页进入。
+- 通过 `首选参考语言 / 第二参考语言` 从[参考语言](04d_reference_languages.md)进入。
+- 通过 `参考语言` 从[当前句子](01f_study_sentence.md)或常规精读课文页进入。
 
 当下方操作需路由回调用方时，使用来源视图处理“返回”或“取消”，并保留其选中项与滚动位置。
 
@@ -16,7 +16,7 @@
 | 选择语言 / 不使用 / 取消 | [参考语言](04d_reference_languages.md) |
 | 在精读中选择语言 / 取消 | 返回原精读面板与参考语言控件。 |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 列出可用的参考语言以及明确的置空选项。
 
@@ -24,4 +24,4 @@
 
 在精读界面中，列出当前生效的两种参考语言并标记已选语言。选择语言会更新当前句子译文与解读说明；点击“取消”或按 Esc 键则保留原参考语言。选择器在关闭前接收键盘输入，已输入的前缀保持原位不变。
 
-[偏好与配置](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [偏好与备份契约](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[偏好与配置](../../../study-and-interface.md) · [本地存储与备份](../../../storage-and-backup.md)

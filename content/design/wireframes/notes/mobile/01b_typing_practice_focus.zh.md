@@ -6,11 +6,11 @@
 
 ## 进入与返回
 
-- 从 [常规精读](01_typing_practice.md) 通过`专注模式`进入。
-- 从 [语法准备中](01d_typing_grammar_pending.md) 通过`专注模式`进入。
-- 从 [专注查词](01c_focus_word_lookup.md) 通过`关闭查词 / Esc`进入。
-- 从 [当前句子](01f_study_sentence.md) 通过`专注模式`进入。
-- 从 [当前单词](01g_study_word.md) 通过`专注模式`进入。
+- 从 [常规精读](01_typing_practice.md) 通过 `专注模式` 进入。
+- 从 [语法准备中](01d_typing_grammar_pending.md) 通过 `专注模式` 进入。
+- 从 [专注查词](01c_focus_word_lookup.md) 通过 `关闭查词 / Esc` 进入。
+- 从 [当前句子](01f_study_sentence.md) 通过 `专注模式` 进入。
+- 从 [当前单词](01g_study_word.md) 通过 `专注模式` 进入。
 
 当下列操作路由至调用方时，使用来源视图作为返回或取消目标，并保留其选中状态与滚动位置。
 
@@ -23,7 +23,7 @@
 | 完成长文片段 | [长文片段完成](05f_portion_complete.md) |
 | 完成短课文 | [课文回顾](05_completion_summary.md) |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 保持对话轮次在同一阅读纸面上清晰可读，在每轮发言开头显示原文说话人名称，同时输入光标继续停留在发言正文中。
 
@@ -33,4 +33,4 @@
 
 恢复练习或继续输入时，将当前单词及其按键提示保持在标题栏下方的可见正文区域内。手动滚动可自由浏览正文其他位置，并在下一次输入手势或按键时继续跟随输入目标。
 
-[精读练习与响应式布局](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [每日学习量与分段边界](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[精读练习与响应式布局](../../../study-and-interface.md)

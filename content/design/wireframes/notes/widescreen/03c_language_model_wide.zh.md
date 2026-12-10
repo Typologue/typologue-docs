@@ -15,9 +15,9 @@
 | --- | --- |
 | 导入更新 | [选择资源文件](03h_resource_file_picker_wide.md)，并将选择器筛选范围限定为兼容的模型配套包。 |
 | 卸载 | [确认卸载资源](03g_remove_resource_wide.md) |
-| 返回 | [来源界面](../../README.md#shared-navigation-and-overlays)。返回至打开此资源的目录或存储列表。 |
+| 返回 | [来源界面](../../README.md)。返回至打开此资源的目录或存储列表。 |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 将所有发行版详情与对应操作保持在资源工作区内。
 
@@ -25,4 +25,4 @@
 
 桌面端构建会为每个已导入的配套包显示实测权重、运行器及支持文件体积。详情页为该发行版提供导入更新、下次启动版本选择、重启及卸载控件。
 
-[资源与模型管理](../../../product/vision-and-prd.md#33-offline-resource--model-manager-03_resource_managersvg--03_resource_manager_widesvg) · [分发与安装](../../../subsystems/local-analysis.md#32-distribution-and-on-demand-installation)
+[资源与模型管理](../../../study-and-interface.md) · [分发与安装](../../../analysis-and-models.md)

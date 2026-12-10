@@ -17,9 +17,9 @@
 | 使用此版本 / 使用内置资料包 | 停留于当前页面。校验所选版本并将其记录为下次启动使用。 |
 | 重启并使用资料包 | [我的练习](01e_practice_library.md)。在保留同一份学习数据的前提下启用所选版本。 |
 | 卸载 | [确认卸载资源](03g_remove_resource.md) |
-| 返回 | [来源页面](../../README.md#shared-navigation-and-overlays)。返回打开此资源的资源目录或存储列表。 |
+| 返回 | [来源页面](../../README.md)。返回打开此资源的资源目录或存储列表。 |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 使用独立详情页，并将“导入更新”与“卸载”作为分离的操作入口。
 
@@ -29,4 +29,4 @@
 
 明确显示当前窗口正在使用的版本以及为下次启动选择的版本。内置资料包始终保留作为兜底版本；“卸载”仅适用于当前未启用的已导入版本。
 
-[离线资源与模型管理](../../../product/vision-and-prd.md#33-offline-resource--model-manager-03_resource_managersvg--03_resource_manager_widesvg) · [分发与按需安装](../../../subsystems/local-analysis.md#32-distribution-and-on-demand-installation)
+[离线资源与模型管理](../../../study-and-interface.md) · [分发与按需安装](../../../analysis-and-models.md)

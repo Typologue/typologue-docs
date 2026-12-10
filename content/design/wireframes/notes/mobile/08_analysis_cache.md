@@ -17,10 +17,10 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 清除解读（全部） | [确认清除解读](08f_cache_clear.md) |
 | 返回 | [存储管理](08b_storage_manager.md) |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Stack the two article cards and place all-cache actions below them.
 
 Show each article and component size, including tokenization and sentence boundaries, derived analysis and input plans. Keep occupied bytes distinct from reclaimable space. Preserve durable records.
 
-[Storage management](../../../product/vision-and-prd.md#331-storage-management) · [Storage accounting](../../../architecture/storage-and-backup.md#7-storage-inventory-and-size-accounting)
+[Storage management](../../../study-and-interface.md) · [Storage accounting](../../../storage-and-backup.md)

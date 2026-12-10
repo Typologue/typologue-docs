@@ -6,9 +6,9 @@
 
 ## 进入与返回
 
-- 从 [常规精读](01_typing_practice.md) 通过`句子 / 当前句子`进入。
-- 从 [语法准备中](01d_typing_grammar_pending.md) 通过`句子`进入。
-- 从 [当前单词](01g_study_word.md) 通过`句子`进入。
+- 从 [常规精读](01_typing_practice.md) 通过 `句子 / 当前句子` 进入。
+- 从 [语法准备中](01d_typing_grammar_pending.md) 通过 `句子` 进入。
+- 从 [当前单词](01g_study_word.md) 通过 `句子` 进入。
 
 当下列操作路由至调用方时，使用来源视图作为返回或取消目标，并保留其选中状态与滚动位置。
 
@@ -24,7 +24,7 @@
 | 参考语言 | [选择参考语言](04f_reference_picker.md)。为当前句子选择有效的参考语言。 |
 | 重试译文 | 当前界面。为当前句子和参考语言重新生成失败的译文。 |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 当原文提供说话人名称时，在当前句子上方靠近既有朗读控件的位置显示该名称。
 
@@ -38,4 +38,4 @@
 
 在既有译文区域内展示失败提示及重试操作。键盘聚焦时先停留在准备中状态，随后移至就绪结果或重试操作上。若在此期间切换了参考语言或当前句子，则丢弃先前的返回结果。
 
-[精读练习与响应式布局](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [每日学习量与分段边界](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[精读练习与响应式布局](../../../study-and-interface.md)

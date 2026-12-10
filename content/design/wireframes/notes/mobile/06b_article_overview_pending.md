@@ -18,9 +18,9 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 摘要已就绪 | [课文概览](06_article_overview.md) |
 | 开始练习 | [常规精读](01_typing_practice.md) |
 | 开始练习（长文新片段） | [长文选段](09_portion_preview.md) |
-| 返回 | [Originating screen](../../README.md#shared-navigation-and-overlays). Return to the originating list or session. |
+| 返回 | [Originating screen](../../README.md). Return to the originating list or session. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 When a language-pack summary exists, show it under its source label during local generation. Replace it with the generated summary when ready and append each completed translation. Keep `开始练习` usable throughout.
 
@@ -32,4 +32,4 @@ Keep the full-width Start action above bottom navigation while the source and su
 
 Once the summary is ready, show each pending translation at its position in the [课文概览](06_article_overview.md) reference order while keeping any ready translation visible.
 
-[Practice and responsive layouts](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [Daily study and portion preview](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[Practice and responsive layouts](../../../study-and-interface.md)

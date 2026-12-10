@@ -6,9 +6,9 @@
 
 ## 进入与返回
 
-- 通过`英语（设置）`从[选择学习语言](04e_learning_language.md)进入。
+- 通过 `英语（设置）` 从[选择学习语言](04e_learning_language.md)进入。
 
-本视图属于应用的[共享导航](../../README.md#shared-navigation-and-overlays)。
+本视图属于应用的[共享导航](../../README.md)。
 
 | 控件或事件 | 目标与行为 |
 | --- | --- |
@@ -23,12 +23,12 @@
 | 资讯来源 | [资讯来源](04k_feed_manager.md) |
 | 语言包与模型 | [离线资源](03_resource_manager.md) |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
-凡显示解读开关之处，均使用共享的内容标签`语法`和`单词`。
+凡显示解读开关之处，均使用共享的内容标签 `语法` 和 `单词`。
 
 在英语专属区域显示 IPA 音标开关，并将通用控件分置其下。
 
 英语 IPA 音标为显示偏好设置，用于在常规精读的“单词”标签页及专注查词中本地渲染词典音标。保留拼写匹配器以及已存储的日语学习配置，并在英语的参考语言选项中排除英语自身。
 
-[偏好与配置](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [偏好与备份契约](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[偏好与配置](../../../study-and-interface.md) · [本地存储与备份](../../../storage-and-backup.md)

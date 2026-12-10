@@ -15,7 +15,7 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 选择来源 / 取消 | [发现与导入](02_discover_articles.md) |
 | 管理资讯来源 | [资讯来源](04k_feed_manager.md) |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Use a touch chooser with a checkmark on the current source and separate Cancel and Manage buttons. Choosing a source applies it and closes the chooser.
 
@@ -27,4 +27,4 @@ Custom imports brings together pasted text, local files, EPUB chapters and artic
 
 Show the Wikipedia featured source for the selected learning language. Show KBS WORLD Radio's Korean entertainment feed in the Korean chooser. Refresh after choosing either source to update its headlines.
 
-[Discover and import](../../../product/vision-and-prd.md#32-discover--import-articles-view-02_discover_articlessvg--02_discover_articles_widesvg) · [Article operations](../../../architecture/engine-protocol.md#2-article-lookup-and-resource-operations)
+[Discover and import](../../../study-and-interface.md) · [Article operations](../../../engine-protocol.md)

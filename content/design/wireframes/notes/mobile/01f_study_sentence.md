@@ -24,7 +24,7 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 参考语言 | [选择参考语言](04f_reference_picker.md). Choose an active reference for this sentence. |
 | 重试译文 | Same screen. Prepare the failed translation for the current sentence and reference. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 When the source supplies a speaker name, show it above the current sentence beside the existing playback control.
 
@@ -38,4 +38,4 @@ Keep keyboard focus on the translation toggle or reference selector after a chan
 
 Show a failed translation and its retry action in the existing translation area. Keep keyboard focus on the pending status and then on the ready result or retry action. A change of reference or active sentence supersedes the earlier reply.
 
-[Practice and responsive layouts](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [Daily study and portion preview](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[Practice and responsive layouts](../../../study-and-interface.md)

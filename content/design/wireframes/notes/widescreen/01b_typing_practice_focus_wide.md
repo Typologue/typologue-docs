@@ -23,7 +23,7 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 完成长文片段 | [长文片段完成](05f_portion_complete_wide.md) |
 | 完成短课文 | [课文回顾](05_completion_summary_wide.md) |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Keep dialogue turns readable on the same passage sheet. Show the source speaker's name at the start of each turn while typing continues on the utterance.
 
@@ -33,4 +33,4 @@ Preserve the same word alignment, partial input and nn rule. Keep only number-fr
 
 When resuming or typing, keep the active word and its key hint in the visible passage below the header. Manual scrolling can browse elsewhere in the passage. Continue following the target on the next input gesture.
 
-[Practice and responsive layouts](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [Daily study and portion preview](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[Practice and responsive layouts](../../../study-and-interface.md)

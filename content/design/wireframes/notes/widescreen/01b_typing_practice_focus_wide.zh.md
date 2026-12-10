@@ -23,7 +23,7 @@
 | 完成长文片段 | [长文片段完成](05f_portion_complete_wide.md) |
 | 完成短课文 | [课文回顾](05_completion_summary_wide.md) |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 在同一阅读页中保持对话轮次清晰可读。在每轮对话开始处显示来源说话人名称，同时打字输入仅在话语正文中继续。
 
@@ -33,4 +33,4 @@
 
 恢复练习或继续输入时，使当前激活单词及其按键提示保持在顶部栏下方的正文可见区域内。允许手动滚动浏览正文其他位置，并在下一次输入操作时继续跟随目标词。
 
-[练习与响应式布局](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [每日学习与选段预览](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[练习与响应式布局](../../../study-and-interface.md)

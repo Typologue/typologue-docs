@@ -19,8 +19,8 @@ Use the originating view for Back when returning to Article Analysis settings or
 | 按场景分配模型 | [模型路由](04v_model_routing_wide.md). |
 | 返回 | Originating screen. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Display each profile's name, protocol, default model, thinking-depth setting, and non-secret credential state in a single scannable row. Never display raw API keys or OAuth tokens.
 
-[Remote LLM providers and structured outputs](../../../subsystems/remote-llm-and-routing.md) · [Engine protocol](../../../architecture/engine-protocol.md#7-remote-llm-profiles-subscription-auth-and-per-task-routing-operations)
+[Remote LLM providers and structured outputs](../../../analysis-and-models.md) · [Engine protocol](../../../engine-protocol.md)

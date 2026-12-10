@@ -17,12 +17,12 @@
 | 精简缓存 | [确认精简缓存](08e_cache_slim_wide.md) |
 | 清除解读 | [确认清除解读](08f_cache_clear_wide.md) |
 | 重新解析 | [重新解析](08g_cache_rebuild_wide.md) |
-| 返回 | [来源页面](../../README.md#shared-navigation-and-overlays)。返回文章缓存列表或存储概览页面。 |
+| 返回 | [来源页面](../../README.md)。返回文章缓存列表或存储概览页面。 |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 在操作按钮上方清晰展示所选文章与作用范围。
 
 将分词解析、生成结果与输入方案的占用大小分开展示。保护学习进度检查点与个人学习记录所引用的数据。仅重建所选范围的缓存。
 
-[存储管理](../../../product/vision-and-prd.md#331-storage-management) · [存储空间统计](../../../architecture/storage-and-backup.md#7-storage-inventory-and-size-accounting)
+[存储管理](../../../study-and-interface.md) · [存储空间统计](../../../storage-and-backup.md)

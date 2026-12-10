@@ -17,9 +17,9 @@
 | 使用此版本 / 使用内置资料包 | 留在本界面。校验所选发行版并记录供下次启动时使用。 |
 | 重启并使用资料包 | [我的练习](01e_practice_library_wide.md)。保留原有学习数据并打开所选发行版。 |
 | 卸载 | [确认卸载资源](03g_remove_resource_wide.md) |
-| 返回 | [来源界面](../../README.md#shared-navigation-and-overlays)。返回至打开此资源的目录或存储列表。 |
+| 返回 | [来源界面](../../README.md)。返回至打开此资源的目录或存储列表。 |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 将所有发行版详情与对应操作保持在资源工作区内。
 
@@ -29,4 +29,4 @@
 
 标明当前窗口正在使用的发行版以及下次启动选用的发行版。内置资料包始终可作为兜底选项。卸载操作仅适用于未处于激活状态的已导入发行版。
 
-[资源与模型管理](../../../product/vision-and-prd.md#33-offline-resource--model-manager-03_resource_managersvg--03_resource_manager_widesvg) · [分发与安装](../../../subsystems/local-analysis.md#32-distribution-and-on-demand-installation)
+[资源与模型管理](../../../study-and-interface.md) · [分发与安装](../../../analysis-and-models.md)

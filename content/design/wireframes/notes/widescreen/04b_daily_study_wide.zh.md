@@ -15,13 +15,13 @@
 | 控件或事件 | 目标页面与行为 |
 | --- | --- |
 | 学习语言 | [选择学习语言](04e_learning_language_wide.md) |
-| 保存 / 取消 | [来源页面](../../README.md#shared-navigation-and-overlays)。返回所选语言的设置配置页。 |
+| 保存 / 取消 | [来源页面](../../README.md)。返回所选语言的设置配置页。 |
 | 滑块 / 字数 / 词数 / 略多 | 当前页面。在原位更新数值、浮动方向与用时预估。 |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 在同一工作区内展示相同的数值输入框、单位选择、开关与用时预估。
 
 滑块与数值输入框共享同一个值。有效目标为 1 至 10,000 之间的整数。若输入无效，应保留该输入并显示范围提示信息，直至被修正或通过滑块更改。根据当前语言、数值与单位显示预估用时，并在采用学习者已保存的输入节奏时予以标注。布尔开关用于选择“略多于”或“略少于”目标，默认为“略少于”。该目标量用于整句选段建议。
 
-[偏好与配置](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [偏好与备份契约](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[偏好与配置](../../../study-and-interface.md) · [本地存储与备份](../../../storage-and-backup.md)

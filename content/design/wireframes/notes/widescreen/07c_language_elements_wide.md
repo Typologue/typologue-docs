@@ -21,9 +21,9 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 查找建议 | Same screen. Generate a bounded set of local model comparisons for the selected grammar occurrence. Selecting a suggestion opens [课文原句](05e_passage_occurrence_wide.md). |
 | 收藏 / 朗读 | Same screen. Apply the action to the current element. |
 | 恢复语言要素 | Same screen. Rebuild the cleared index for This article and the active tab. |
-| 返回 | [Originating screen](../../README.md#shared-navigation-and-overlays). Return to the originating review or completed portion. |
+| 返回 | [Originating screen](../../README.md). Return to the originating review or completed portion. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Place content-width scope buttons above the content tabs. Put the group, level and sort controls on one row when space allows. Keep the result list on the left and selected element details on the right, including when there is only one result. Use a trailing arrow on result and source rows.
 
@@ -39,4 +39,4 @@ When a local model can analyze an attested grammar occurrence, show Find suggest
 
 Show a status above the results when cleared sources limit the scope. Refresh from the first page if the sources change while paging.
 
-[Review and personal records](../../../product/vision-and-prd.md#35-passage-completion-and-article-review-05_completion_summarysvg--05_completion_summary_widesvg) · [Knowledge review and notes](../../../subsystems/knowledge-graph-and-notes.md)
+[Review and personal records](../../../study-and-interface.md)

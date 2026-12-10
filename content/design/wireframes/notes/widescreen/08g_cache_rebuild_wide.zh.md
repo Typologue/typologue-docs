@@ -15,7 +15,7 @@
 | 完成 / 取消解析 | [管理单篇缓存](08d_cache_article_wide.md) |
 | 返回 | [管理单篇缓存](08d_cache_article_wide.md) |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 在单篇缓存工作区内展示解析进度。
 
@@ -25,4 +25,4 @@
 
 统计全部适用译文与上下文结果均已就绪的完整句子数量。当任务结束时，报告部分完成的结果及未完成句子数。全程保持所选范围可见。
 
-[存储管理](../../../product/vision-and-prd.md#331-storage-management) · [存储空间统计](../../../architecture/storage-and-backup.md#7-storage-inventory-and-size-accounting)
+[存储管理](../../../study-and-interface.md) · [存储空间统计](../../../storage-and-backup.md)

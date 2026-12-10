@@ -6,10 +6,10 @@
 
 ## 进入与返回
 
-- 通过`日语（设置）`从[选择学习语言](04e_learning_language.md)进入。
-- 通过`选择模式 / 取消`从[日语输入方式](04g_japanese_input.md)进入。
+- 通过 `日语（设置）` 从[选择学习语言](04e_learning_language.md)进入。
+- 通过 `选择模式 / 取消` 从[日语输入方式](04g_japanese_input.md)进入。
 
-本视图属于应用的[共享导航](../../README.md#shared-navigation-and-overlays)。
+本视图属于应用的[共享导航](../../README.md)。
 
 | 控件或事件 | 目标与行为 |
 | --- | --- |
@@ -26,12 +26,12 @@
 | 语言包与模型 | [离线资源](03_resource_manager.md) |
 | 输入方式 | [日语输入方式](04g_japanese_input.md) |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
-凡显示解读开关之处，均使用共享的内容标签`语法`和`单词`。
+凡显示解读开关之处，均使用共享的内容标签 `语法` 和 `单词`。
 
 将日语专属选项置于通用设置及底部三项操作之上。
 
 假名与罗马字用于辅助确定汉字的输入方式。关闭行内提示时保留按需查读音功能，并通过新的输入方案应用匹配器变更。
 
-[偏好与配置](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [偏好与备份契约](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[偏好与配置](../../../study-and-interface.md) · [本地存储与备份](../../../storage-and-backup.md)

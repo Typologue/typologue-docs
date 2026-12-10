@@ -14,7 +14,7 @@
 | --- | --- |
 | 返回 | [存储管理](08b_storage_manager.md) |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 将各项大小纵向排布在对应类别标签旁。
 
@@ -22,4 +22,4 @@
 
 当后台空闲数据库维护将可复用空间归还给文件系统后，刷新实测占用大小。
 
-[存储管理](../../../product/vision-and-prd.md#331-storage-management) · [存储计量](../../../architecture/storage-and-backup.md#7-storage-inventory-and-size-accounting)
+[存储管理](../../../study-and-interface.md) · [存储计量](../../../storage-and-backup.md)

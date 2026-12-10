@@ -16,8 +16,8 @@
 | 管理远端 API 配置 | [远端 API 配置](04t_api_profiles.md)。 |
 | 返回 | 来源页面。 |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 在单个卡片内列出全部五个场景，并在每个场景标签下方清晰显示当前路由。路由变更会立即通过 `saveTaskModelRoutes` 持久化保存。
 
-[远端大语言模型与结构化输出](../../../subsystems/remote-llm-and-routing.md#4-per-task-model-routing-taskmodelroutingconfig) · [引擎协议](../../../architecture/engine-protocol.md#7-remote-llm-profiles-subscription-auth-and-per-task-routing-operations)
+[远端大语言模型与结构化输出](../../../analysis-and-models.md) · [引擎协议](../../../engine-protocol.md)

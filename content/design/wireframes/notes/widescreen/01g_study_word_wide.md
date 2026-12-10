@@ -21,7 +21,7 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 专注模式 | [专注模式](01b_typing_practice_focus_wide.md) |
 | 返回 | [我的练习](01e_practice_library_wide.md) |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Use `单词` for the study tab and `查看单词` for the detail action.
 
@@ -39,6 +39,6 @@ Show `汉字构成` below the definitions for written kanji with a complete grou
 
 Show available KANJIDIC2 evidence below the components. Each distinct written kanji has its own published stroke count, readings and English meanings where supplied. Cite the installed edition and keep the current word's contextual reading beside its headword.
 
-[Practice and responsive layouts](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [Daily study and portion preview](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[Practice and responsive layouts](../../../study-and-interface.md)
 
-The speaker reflects availability for the selected word. The Linux draft can use an installed voice and the pinned reading when the pack has no clip for that word.
+The speaker reflects availability for the selected word. The Linux engine can use an installed voice and the pinned reading when the pack has no clip for that word.

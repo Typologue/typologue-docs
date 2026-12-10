@@ -15,10 +15,10 @@ Use the originating view for Back or Cancel when an action below routes to the c
 
 | Control or event | Destination and behavior |
 | --- | --- |
-| 取消 | [Originating screen](../../README.md#shared-navigation-and-overlays). Return to the selected resource detail. |
-| 卸载 | [Originating screen](../../README.md#shared-navigation-and-overlays). Return to the catalog or storage after inventory refresh. |
+| 取消 | [Originating screen](../../README.md). Return to the selected resource detail. |
+| 卸载 | [Originating screen](../../README.md). Return to the catalog or storage after inventory refresh. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Use a centered confirmation and restore focus on cancel.
 
@@ -26,4 +26,4 @@ Show the selected resource and installed size. Preserve text, progress, favorite
 
 Focus Cancel on entry and return focus to Uninstall after canceling. When uninstalling a recommended pack from the resource catalog, refresh the list and focus Import on the restored recommendation.
 
-[Resource and model management](../../../product/vision-and-prd.md#33-offline-resource--model-manager-03_resource_managersvg--03_resource_manager_widesvg) · [Distribution and installation](../../../subsystems/local-analysis.md#32-distribution-and-on-demand-installation)
+[Resource and model management](../../../study-and-interface.md) · [Distribution and installation](../../../analysis-and-models.md)

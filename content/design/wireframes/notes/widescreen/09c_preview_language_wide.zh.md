@@ -15,10 +15,10 @@
 | 选择中文 / 英语 | [双语选段](09b_portion_preview_bilingual_wide.md) |
 | 取消 / Esc | [双语选段](09b_portion_preview_bilingual_wide.md) |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 使用居中选择器，并在关闭后将焦点恢复到语言切换触发按钮。
 
 使用所选学习档案及其最多两种已激活的参考语言。关闭选择器时保留原文锚点、起止手柄与当前位置。
 
-[练习与响应式布局](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [每日学习与选段预览](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[练习与响应式布局](../../../study-and-interface.md)

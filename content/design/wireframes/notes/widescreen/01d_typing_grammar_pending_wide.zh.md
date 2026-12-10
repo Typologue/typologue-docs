@@ -20,7 +20,7 @@
 | 单词 | [当前单词](01g_study_word_wide.md) |
 | 定位原句 | [课文原句](05e_passage_occurrence_wide.md) |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 将可选的实时输入速度、准确率与拒绝输入次数置于进度条右侧、专注模式按钮下方。复用共享的打字统计开关及已保存的 CPM 或 WPM 单位选择；速度或准确率不可用时显示短横线，可见错误计数从零开始；开关关闭时隐藏该组统计，同时保持会话计时、阅读时间估算与完成回顾可用。[打字统计设置](04s_typing_statistics_wide.md)
 
@@ -32,4 +32,4 @@
 
 在精读、回顾与课文原句视图中，对同一经校验的表达别名使用相同的语法结构标识与精确原文跨度。
 
-[练习与响应式布局](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [每日学习与选段预览](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[练习与响应式布局](../../../study-and-interface.md)

@@ -20,7 +20,7 @@
 | 获取课文 | [摘要准备中](06b_article_overview_pending_wide.md) |
 | 取消 / 返回 | [发现与导入](02_discover_articles_wide.md) |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 使用宽幅网址输入框，并保持相同的取消与提交状态。
 
@@ -28,6 +28,6 @@
 
 当发布方拒绝请求或要求读者在其网站上确认条款时，显示访问限制说明及原始发布方链接；遇到传输故障时使用常规重试提示。
 
-提取失败后，将焦点移至 `获取课文` 以便重试。点击 `返回` 或 `取消` 时，若来源为已提交的地址则恢复发现与导入界面的搜索框焦点，若来源为订阅源条目则恢复该文章的原始操作焦点。
+提取失败后，将焦点移至 `获取课文 ` 以便重试。点击 ` 返回 ` 或 ` 取消` 时，若来源为已提交的地址则恢复发现与导入界面的搜索框焦点，若来源为订阅源条目则恢复该文章的原始操作焦点。
 
-[发现与导入](../../../product/vision-and-prd.md#32-discover--import-articles-view-02_discover_articlessvg--02_discover_articles_widesvg) · [课文操作](../../../architecture/engine-protocol.md#2-article-lookup-and-resource-operations)
+[发现与导入](../../../study-and-interface.md) · [课文操作](../../../engine-protocol.md)

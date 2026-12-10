@@ -15,10 +15,10 @@
 | 添加 / 取消 | [参考语言](04d_reference_languages_wide.md) |
 | 搜索 / 选中候选 | 同一页面。在选择器内筛选并选中候选项。 |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 使用居中的可搜索选择器。
 
 支持应用对外提供的参考语言。添加到当前全局草稿中，同时不突破学习中最多启用两种参考语言的上限。防止重复添加条目，并保留当前显式的配置覆盖项。
 
-[偏好与配置](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [偏好与备份契约](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[偏好与配置](../../../study-and-interface.md) · [本地存储与备份](../../../storage-and-backup.md)

@@ -6,10 +6,10 @@
 
 ## 进入与返回
 
-- 来自[发现与导入](02_discover_articles.md)，通过`打开未生成摘要的课文`进入。
-- 来自[导入课文（粘贴）](02b_import_text.md)，通过`导入课文`进入。
-- 来自[导入课文（文件）](02c_import_file.md)，通过`导入课文`进入。
-- 来自[导入课文（网址）](02d_import_url.md)，通过`获取课文`进入。
+- 来自[发现与导入](02_discover_articles.md)，通过 `打开未生成摘要的课文` 进入。
+- 来自[导入课文（粘贴）](02b_import_text.md)，通过 `导入课文` 进入。
+- 来自[导入课文（文件）](02c_import_file.md)，通过 `导入课文` 进入。
+- 来自[导入课文（网址）](02d_import_url.md)，通过 `获取课文` 进入。
 
 当下方操作路由回调用方时，使用来源界面执行返回或取消，并保留其选中状态与滚动位置。
 
@@ -18,11 +18,11 @@
 | 摘要已就绪 | [课文概览](06_article_overview.md) |
 | 开始练习 | [常规精读](01_typing_practice.md) |
 | 开始练习（长文新片段） | [长文选段](09_portion_preview.md) |
-| 返回 | [来源界面](../../README.md#shared-navigation-and-overlays)。返回来源列表或会话。 |
+| 返回 | [来源界面](../../README.md)。返回来源列表或会话。 |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
-当存在语言资料包自带摘要时，在本地生成期间于其来源标签下先行展示；待本地生成的摘要就绪后予以替换，并逐一追加完成的译文。全程保持`开始练习`按钮可用。
+当存在语言资料包自带摘要时，在本地生成期间于其来源标签下先行展示；待本地生成的摘要就绪后予以替换，并逐一追加完成的译文。全程保持 `开始练习` 按钮可用。
 
 在课文下方预留紧凑的准备中提示区域。
 
@@ -32,4 +32,4 @@
 
 摘要就绪后，按[课文概览](06_article_overview.md)的参考语言顺序在对应位置显示每条待生成译文，同时保持已就绪的译文可见。
 
-[练习与响应式布局](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [每日学习量与片段预览](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[练习与响应式布局](../../../study-and-interface.md)

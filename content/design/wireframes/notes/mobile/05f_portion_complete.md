@@ -19,7 +19,7 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 语言要素 | [语言要素](07c_language_elements.md) |
 | 返回 | [我的练习](01e_practice_library.md) |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Stack the actual completed excerpt above review and next-portion actions.
 
@@ -29,4 +29,4 @@ Show pinned Japanese readings in the excerpt according to the kana and romaji se
 
 Place the `朗读本段` speaker below the excerpt at its trailing edge when the accepted range can play. Playback follows the pinned sentence order and keeps the completed checkpoint intact.
 
-[Review and personal records](../../../product/vision-and-prd.md#35-passage-completion-and-article-review-05_completion_summarysvg--05_completion_summary_widesvg) · [Knowledge review and notes](../../../subsystems/knowledge-graph-and-notes.md)
+[Review and personal records](../../../study-and-interface.md)

@@ -20,7 +20,7 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 单词 | [当前单词](01g_study_word_wide.md) |
 | 定位原句 | [课文原句](05e_passage_occurrence_wide.md) |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Place the optional live pace, accuracy and rejected-input count to the right of the progress bar and beneath the Focus Mode button. Use the shared typing statistics switch and saved CPM or WPM selection. Show a dash for unavailable pace or accuracy. Keep the visible error count from zero. Hide the group when the switch is off. Keep session tracking, reading-time estimates, and completion review available. [Typing statistics settings](04s_typing_statistics_wide.md)
 
@@ -32,4 +32,4 @@ Refresh the visible explanation when the result for the current sentence and ref
 
 Use the same construction identity and exact source span for a verified expression alias in Study, review and the original sentence view.
 
-[Practice and responsive layouts](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [Daily study and portion preview](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[Practice and responsive layouts](../../../study-and-interface.md)

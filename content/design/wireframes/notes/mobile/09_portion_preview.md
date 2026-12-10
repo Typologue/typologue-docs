@@ -19,13 +19,13 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 设置参考语言 | [参考语言](04d_reference_languages.md). Offer this when the work has no active reference language. Save or Back returns to the same draft and reading position. |
 | 开始学习 | [常规精读](01_typing_practice.md) |
 | 恢复建议 | Same screen. Use the latest validated suggestion and keep already saved progress. |
-| 返回 | [Originating screen](../../README.md#shared-navigation-and-overlays). Return to the originating overview or completed portion. |
+| 返回 | [Originating screen](../../README.md). Return to the originating overview or completed portion. |
 
 The long-work entry in My Practice and the article card in Discover can also open this editor. Back restores their list position. Use the Back control as the first keyboard focus in the editor and restore the originating entry after keyboard Back.
 
-## Layout and accepted constraints
+## Layout and Interaction
 
-The draft displays the complete source works through overlapping text windows. Scrolling across a window edge keeps the currently visible source sentence in place and retains the exact selection. Dragging an inline marker snaps to a complete sentence, and holding it at the viewport edge continues scrolling. The endpoint buttons and arrow keys on a focused marker move by one sentence. Chapter jumps and explicit browse actions start at the first source sentence in the requested window and retain the current draft. Keep the activated control available for repeated keyboard navigation. At either end, focus the available browse direction.
+The preview displays the complete source works through overlapping text windows. Scrolling across a window edge keeps the currently visible source sentence in place and retains the exact selection. Dragging an inline marker snaps to a complete sentence, and holding it at the viewport edge continues scrolling. The endpoint buttons and arrow keys on a focused marker move by one sentence. Chapter jumps and explicit browse actions start at the first source sentence in the requested window and retain the current draft. Keep the activated control available for repeated keyboard navigation. At either end, focus the available browse direction.
 
 Use one scrolling source column with touch-accessible start and end handles.
 
@@ -39,4 +39,4 @@ Starting a fresh range from the current bundled edition uses its reviewed readin
 
 If saved progress changes before confirmation, keep the draft and scroll position. Show `学习进度已刷新，请重新确认选段。` beside the updated footer totals and keep the learner in the editor until they confirm again. After keyboard activation, return focus to the confirmation control.
 
-[Practice and responsive layouts](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [Daily study and portion preview](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[Practice and responsive layouts](../../../study-and-interface.md)

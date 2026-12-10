@@ -6,7 +6,7 @@
 
 ## 进入与返回
 
-- 从 [发现与导入](02_discover_articles.md) 通过`青空文庫`进入。
+- 从 [发现与导入](02_discover_articles.md) 通过 `青空文庫` 进入。
 
 当下列操作路由至调用方时，使用来源视图作为返回或取消目标，并保留其选中状态与滚动位置。
 
@@ -15,7 +15,7 @@
 | 选择来源 / 取消 | [发现与导入](02_discover_articles.md) |
 | 管理资讯来源 | [资讯来源](04k_feed_manager.md) |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 使用触控友好的选择器，在当前来源旁显示勾选标记，并提供独立的取消与管理按钮。选中某个来源后立即生效并关闭选择器。
 
@@ -27,4 +27,4 @@
 
 为当前所选学习语言显示维基百科精选来源，并在韩语选择器中显示 KBS WORLD Radio 韩语娱乐资讯源。选中上述任一来源后自动刷新以更新头条列表。
 
-[发现与导入](../../../product/vision-and-prd.md#32-discover--import-articles-view-02_discover_articlessvg--02_discover_articles_widesvg) · [文章检索与资源操作](../../../architecture/engine-protocol.md#2-article-lookup-and-resource-operations)
+[发现与导入](../../../study-and-interface.md) · [文章检索与资源操作](../../../engine-protocol.md)

@@ -19,12 +19,12 @@
 | --- | --- |
 | 导出备份 / 导出错词表 | [保存导出文件](04q_save_file_wide.md) |
 | 恢复备份 | [选择备份文件](04o_file_picker_wide.md) |
-| 返回 | [来源页面](../../README.md#shared-navigation-and-overlays)。返回当前激活的设置配置页。 |
+| 返回 | [来源页面](../../README.md)。返回当前激活的设置配置页。 |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 在每项操作旁显示对应的文件格式。
 
 使用本地备份与文件系统目标路径。保留包含的阅读历史、学习进度与笔记。将 CSV 视为报告文件，并在替换本地数据前校验备份内容。
 
-[偏好与配置](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [偏好与备份契约](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[偏好与配置](../../../study-and-interface.md) · [本地存储与备份](../../../storage-and-backup.md)

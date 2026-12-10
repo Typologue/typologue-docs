@@ -8,7 +8,7 @@
 
 - 从 [选择学习语言](04e_learning_language_wide.md) 通过 `韩语（设置）` 进入。
 
-此视图属于应用的[共享导航](../../README.md#shared-navigation-and-overlays)。
+此视图属于应用的[共享导航](../../README.md)。
 
 | 控件或事件 | 目标页面与行为 |
 | --- | --- |
@@ -23,10 +23,10 @@
 | 资讯来源 | [资讯来源](04k_feed_manager_wide.md) |
 | 语言包与模型 | [离线资源](03_resource_manager_wide.md) |
 
-## 布局与已确认约束
+## 界面与交互要点
 
 在应用外壳内排列相同的共享配置项与跳转链接。
 
 使用当前韩语能力集，并保持共享打字控件可用。最多保留两种启用中的参考语言，且保持其他目标语言的设置相互独立。
 
-[偏好与配置](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [偏好与备份契约](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[偏好与配置](../../../study-and-interface.md) · [本地存储与备份](../../../storage-and-backup.md)

@@ -18,9 +18,9 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 查看翻译资源 | [资源](03_resource_manager_wide.md). Offer this when a sentence in the current window has an unavailable translation. Back or a resource activation reload restores this draft and source position and retries missing translations. |
 | 开始学习 | [常规精读](01_typing_practice_wide.md) |
 | 恢复建议 | Same screen. Restore the recommended range. |
-| 返回 | [Originating screen](../../README.md#shared-navigation-and-overlays). Return to the originating overview or completed portion. |
+| 返回 | [Originating screen](../../README.md). Return to the originating overview or completed portion. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Align source and selected translation in two columns.
 
@@ -36,4 +36,4 @@ Bind each arriving result to its source row and selected reference language. Swi
 
 When saved progress changes before confirmation, use the [single-language preview's confirmation behavior](09_portion_preview_wide.md) and keep the active translation and source window.
 
-[Practice and responsive layouts](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [Daily study and portion preview](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[Practice and responsive layouts](../../../study-and-interface.md)

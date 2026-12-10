@@ -1,10 +1,10 @@
-# Phase 2 offline dictionary lookup on Linux
+# Dictionary Lookup Benchmark
 
-All 3,096 warm dictionary requests and six first lookups after initialization met the 5 ms target on this Linux host. The largest warm observation was 0.896 ms. [Phase 2 roadmap](../design/product/roadmap.md#phase-2-public-rss-ingestion-morphological-pipeline-and-offline-sqlite-lexicons)
+All 3,096 warm dictionary requests and six first lookups after initialization met the 5 ms target on this Linux host. The largest warm observation was 0.896 ms. [Phase 2 roadmap](../design/roadmap.md)
 
 ## Setup
 
-The December 7, 2026 run used Debian 13.8 x86-64, Linux 6.9.10, glibc 2.41, an Intel Core i5-12500H and about 15.4 GiB of visible RAM. The debug Typologue daemon reported version 0.1.4, commit `72d304d` with a dirty worktree, and Rust 1.100.1. Its SHA-256 was `3fe97224ae0ca5138074a7bd5c835362729dcd9b63b4e5e2bb02f153203daf50`. The harness used Python 3.15.1 and a fresh temporary profile for each process. The daemon reported inference unavailable and served the queries offline. [Daemon process binding](../design/architecture/engine-protocol.md#11-draft-daemon-process-binding)
+The December 7, 2026 run used Debian 13.8 x86-64, Linux 6.9.10, glibc 2.41, an Intel Core i5-12500H and about 15.4 GiB of visible RAM. The debug Typologue daemon reported version 0.1.4, commit `72d304d` with a dirty worktree, and Rust 1.100.1. Its SHA-256 was `3fe97224ae0ca5138074a7bd5c835362729dcd9b63b4e5e2bb02f153203daf50`. The harness used Python 3.15.1 and a fresh temporary profile for each process. The daemon reported inference unavailable and served the queries offline. [Daemon process binding](../design/engine-protocol.md)
 
 | Revision-9 pack | Indexed sense rows | SHA-256 of `dictionary.sqlite3` |
 | --- | ---: | --- |
@@ -36,7 +36,7 @@ The first request followed `library` immediately on each of three fresh processe
 | Meet in `voa-welcome` | `en-zh-CN` | `(1, 4)` | ECDICT `meet:1` | 1.407 | 1.195 |
 | 갑니다 in `korean-library-dialogue` | `ko-en` | `(2, 3)` | KRDict `27500:1` | 2.104 | 0.998 |
 
-The harness verified every publisher dictionary row returned by the daemon against the corresponding read-only pack query, comparing ordered source IDs, sense IDs, headwords, readings and glosses. Japanese-to-Simplified-Chinese rows came from Tomoshi. The three Korean reference tracks used KRDict. [Pack and dictionary sources](../design/architecture/runtime-and-language-packs.md#portable-pack-format-1)
+The harness verified every publisher dictionary row returned by the daemon against the corresponding read-only pack query, comparing ordered source IDs, sense IDs, headwords, readings and glosses. Japanese-to-Simplified-Chinese rows came from Tomoshi. The three Korean reference tracks used KRDict. [Pack and dictionary sources](../design/architecture-and-resources.md)
 
 For both databases, `EXPLAIN QUERY PLAN` using the daemon's bundled SQLite 3.50.2 reported the following steps. The index covers the three equality constraints and the `rank, entry` ordering. Dictionary SQL (`typologue-app: src-tauri/src/review.rs`)
 

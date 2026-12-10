@@ -19,10 +19,10 @@ Use the originating view for Back when returning to Article Analysis settings or
 | 按场景分配模型 | [模型路由](04v_model_routing.md). |
 | 返回 | Originating screen. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Display each profile's user name, default model, and non-secret credential state (`已登录`, `已配置密钥`, `登录已过期`, or `未配置凭证`). Never display raw API keys or OAuth tokens in the list.
 
 Keep the action pair (`添加配置` and `按场景分配模型`) immediately below the profile list card.
 
-[Remote LLM providers and structured outputs](../../../subsystems/remote-llm-and-routing.md) · [Engine protocol](../../../architecture/engine-protocol.md#7-remote-llm-profiles-subscription-auth-and-per-task-routing-operations)
+[Remote LLM providers and structured outputs](../../../analysis-and-models.md) · [Engine protocol](../../../engine-protocol.md)

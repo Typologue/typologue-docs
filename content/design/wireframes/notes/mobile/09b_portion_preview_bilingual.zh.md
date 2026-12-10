@@ -18,9 +18,9 @@
 | 查看翻译资源 | [资源](03_resource_manager.md)。当当前窗口中有句子暂无可用译文时提供此入口；返回或启用资源重载后恢复当前草稿与原文位置，并重试缺失译文。 |
 | 开始学习 | [常规精读](01_typing_practice.md) |
 | 恢复建议 | 同页恢复推荐范围。 |
-| 返回 | [来源页面](../../README.md#shared-navigation-and-overlays)。返回进入时的概览或片段完成页面。 |
+| 返回 | [来源页面](../../README.md)。返回进入时的概览或片段完成页面。 |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 将每句译文直接堆叠在对应原句下方。
 
@@ -34,4 +34,4 @@
 
 若确认前已保存进度发生变化，沿用[单语选段预览的确认行为](09_portion_preview.md)，并保留当前激活的译文与原文窗口。
 
-[练习与响应式布局](../../../product/vision-and-prd.md#3-views-and-responsive-layout-specifications) · [每日学习量与选段边界](../../../subsystems/segmented-study-and-pace.md#2-daily-amount-and-portion-boundaries)
+[练习与响应式布局](../../../study-and-interface.md)

@@ -17,10 +17,10 @@
 | 清除解读（全部） | [确认清除解读](08f_cache_clear.md) |
 | 返回 | [存储管理](08b_storage_manager.md) |
 
-## 布局与已采纳约束
+## 界面与交互要点
 
 纵向堆叠两张文章缓存卡片，并将面向全部缓存的操作置于卡片下方。
 
 显示每篇文章及其各组成部分的大小，包括分词与句界、派生解读与输入计划。严格区分已占用字节与可回收空间，并完整保留持久化记录。
 
-[存储管理](../../../product/vision-and-prd.md#331-storage-management) · [存储计量](../../../architecture/storage-and-backup.md#7-storage-inventory-and-size-accounting)
+[存储管理](../../../study-and-interface.md) · [存储计量](../../../storage-and-backup.md)

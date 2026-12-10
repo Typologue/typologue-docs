@@ -15,10 +15,10 @@ Use the originating view for Back or Cancel when an action below routes to the c
 | 添加 / 取消 | [参考语言](04d_reference_languages_wide.md) |
 | 搜索 / 选中候选 | Same screen. Filter and select within the chooser. |
 
-## Layout and accepted constraints
+## Layout and Interaction
 
 Use a centered searchable chooser.
 
 Support languages the app exposes for reference. Add to the current global draft without raising the two-reference cap for active study. Prevent duplicate entries and preserve current explicit profile overrides.
 
-[Preferences and configuration](../../../product/vision-and-prd.md#34-preferences--configuration-04_settingssvg--04_settings_widesvg) · [Preference and backup contracts](../../../architecture/storage-and-backup.md#5-preferences-transfer-and-evolution)
+[Preferences and configuration](../../../study-and-interface.md) · [Local storage and backup](../../../storage-and-backup.md)
