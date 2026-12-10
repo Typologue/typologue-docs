@@ -4,7 +4,7 @@ This index covers all 69 portrait and widescreen pairs in the [wireframe route i
 
 ## Reproduce a native smoke case
 
-From `app/`, choose `frontend=web` or `frontend=flutter`, set `binary` to the matching built Tauri executable, and replace `--study-panels` with the relevant mode in the table. Run without a mode for the default workflow. A related mode covers the stated adjacent behavior. Set `captures` to a private temporary directory and match any model or archive fixture described by the linked verification section. The [Linux verification setup](../app/README.md#verification) documents the native driver and package prerequisites.
+From `app/`, choose `frontend=web` or `frontend=flutter`, set `binary` to the matching built Tauri executable, and replace `--study-panels` with the relevant mode in the table. Run without a mode for the default workflow. A related mode covers the stated adjacent behavior. Set `captures` to a private temporary directory and match any model or archive fixture described by the linked verification section. The Linux verification setup (`typologue-app: README.md#verification`) documents the native driver and package prerequisites.
 
 ```sh
 xvfb-run -a -s '-screen 0 1600x1000x24' \

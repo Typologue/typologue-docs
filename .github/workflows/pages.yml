@@ -32,7 +32,7 @@ jobs:
         run: pip install --no-cache-dir -r requirements.txt
 
       - name: Build static HTML documentation site
-        run: mkdocs build --clean -d site
+        run: mkdocs build --strict --clean -d site
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

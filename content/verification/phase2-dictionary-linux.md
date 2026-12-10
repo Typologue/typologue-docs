@@ -13,7 +13,7 @@ The December 7, 2026 run used Debian 13.8 x86-64, Linux 6.9.10, glibc 2.41, an I
 
 ## Results
 
-Each sample covers a serial EngineBridge `lookup` from writing the version-1 NDJSON request through decoding its reply. It includes transport, address resolution, the read-only SQLite connection, query preparation and result serialization. The process kept the normal OS file-cache state. These figures cover this workload and host. Desktop rendering and mobile devices were outside the measurement. [Lookup implementation](../app/src-tauri/src/lib.rs)
+Each sample covers a serial EngineBridge `lookup` from writing the version-1 NDJSON request through decoding its reply. It includes transport, address resolution, the read-only SQLite connection, query preparation and result serialization. The process kept the normal OS file-cache state. These figures cover this workload and host. Desktop rendering and mobile devices were outside the measurement. Lookup implementation (`typologue-app: src-tauri/src/lib.rs`)
 
 | Pack and source | Warm requests | Median, ms | p95, ms | p99, ms | Maximum, ms |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -38,7 +38,7 @@ The first request followed `library` immediately on each of three fresh processe
 
 The harness verified every publisher dictionary row returned by the daemon against the corresponding read-only pack query, comparing ordered source IDs, sense IDs, headwords, readings and glosses. Japanese-to-Simplified-Chinese rows came from Tomoshi. The three Korean reference tracks used KRDict. [Pack and dictionary sources](../design/architecture/runtime-and-language-packs.md#portable-pack-format-1)
 
-For both databases, `EXPLAIN QUERY PLAN` using the daemon's bundled SQLite 3.50.2 reported the following steps. The index covers the three equality constraints and the `rank, entry` ordering. [Dictionary SQL](../app/src-tauri/src/review.rs)
+For both databases, `EXPLAIN QUERY PLAN` using the daemon's bundled SQLite 3.50.2 reported the following steps. The index covers the three equality constraints and the `rank, entry` ordering. Dictionary SQL (`typologue-app: src-tauri/src/review.rs`)
 
 ```text
 SEARCH sense USING INDEX senses_lookup (target=? AND reference=? AND search=?)
@@ -49,7 +49,7 @@ SEARCH tag_set USING INTEGER PRIMARY KEY (rowid=?) LEFT-JOIN
 
 ## Reproduce
 
-Build the debug daemon and set `PACK` to an absolute path for a compiled revision-9 starter or expanded pack. Repeat with the other pack. [Pack build instructions](../resources/README.md)
+Build the debug daemon and set `PACK` to an absolute path for a compiled revision-9 starter or expanded pack. Repeat with the other pack. Pack build instructions (`typologue-resources: README.md`)
 
 ```bash
 cd app

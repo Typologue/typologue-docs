@@ -1,6 +1,6 @@
 # Android build and offline verification
 
-The Android host was built with Tauri CLI 2.11.5, JDK 21, Android SDK Platform 36, and NDK r30. The Web and Flutter builds use the same native application ID and the same starter language pack. [Android build instructions](../app/README.md#android)
+The Android host was built with Tauri CLI 2.11.5, JDK 21, Android SDK Platform 36, and NDK r30. The Web and Flutter builds use the same native application ID and the same starter language pack. Android build instructions (`typologue-app: README.md#android`)
 
 ## Stabilization candidate 0.1.5
 
@@ -8,7 +8,7 @@ Both standard Web and Flutter ARM64 APKs were built from clean commit `3c0198cb6
 
 ### Stabilization candidate 0.1.5-rc.14
 
-Both ARM64 debug APKs come from clean tag `v0.1.5-rc.14` (`4a6edf6d12cc819fcd654a9953f8af3f3240ccef`). Package identity (`org.typologue.desktop`), version `0.1.5` (`1005`), minimum SDK 30, target SDK 36, ARM64 ABI and APK Signature Scheme v2 certificate (`d1d2bf048c19942a24121fe1d8acc36d882cf4e47a47187357cb59c2e0b5b6c5`) match RC13. Both pass 16 KiB ZIP and ARM64 ELF PT_LOAD alignment, embedded RC14 commit and tag checks, SQLite integrity and foreign-key checks, and all 1,074 starter r37 payloads (`2899761501148b6d0bb6928ce82dd103994d2f7f58fa5259d1b0d761636ced88`, including `romaji/japanese-romaji.json`). Private Android build scratch was removed immediately after verification. Device installation and runtime checks remain open. [RC14 packages](../app/.artifacts/candidates/0.1.5-rc.14/android/)
+Both ARM64 debug APKs come from clean tag `v0.1.5-rc.14` (`4a6edf6d12cc819fcd654a9953f8af3f3240ccef`). Package identity (`org.typologue.desktop`), version `0.1.5` (`1005`), minimum SDK 30, target SDK 36, ARM64 ABI and APK Signature Scheme v2 certificate (`d1d2bf048c19942a24121fe1d8acc36d882cf4e47a47187357cb59c2e0b5b6c5`) match RC13. Both pass 16 KiB ZIP and ARM64 ELF PT_LOAD alignment, embedded RC14 commit and tag checks, SQLite integrity and foreign-key checks, and all 1,074 starter r37 payloads (`2899761501148b6d0bb6928ce82dd103994d2f7f58fa5259d1b0d761636ced88`, including `romaji/japanese-romaji.json`). Private Android build scratch was removed immediately after verification. Device installation and runtime checks remain open. RC14 packages (`app/.artifacts/candidates/0.1.5-rc.14/android/`)
 
 | APK | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -17,7 +17,7 @@ Both ARM64 debug APKs come from clean tag `v0.1.5-rc.14` (`4a6edf6d12cc819fcd654
 
 ### Stabilization candidate 0.1.5-rc.13
 
-Both ARM64 debug APKs come from clean tag `v0.1.5-rc.13` (`0c7754cda623fa569dc1b5308e6670f8e10285c3`). Package identity (`org.typologue.desktop`), version `0.1.5` (`1005`), minimum SDK 30, target SDK 36, ARM64 ABI and APK Signature Scheme v2 certificate (`d1d2bf048c19942a24121fe1d8acc36d882cf4e47a47187357cb59c2e0b5b6c5`) match RC12. Both pass 16 KiB ZIP and ARM64 ELF PT_LOAD alignment, embedded RC13 commit and tag checks, SQLite integrity and foreign-key checks, and all 1,074 starter r37 payloads (`2899761501148b6d0bb6928ce82dd103994d2f7f58fa5259d1b0d761636ced88`, including `romaji/japanese-romaji.json`). Private Android build scratch was removed immediately after verification. Device installation and runtime checks remain open. [RC13 packages](../app/.artifacts/candidates/0.1.5-rc.13/android/)
+Both ARM64 debug APKs come from clean tag `v0.1.5-rc.13` (`0c7754cda623fa569dc1b5308e6670f8e10285c3`). Package identity (`org.typologue.desktop`), version `0.1.5` (`1005`), minimum SDK 30, target SDK 36, ARM64 ABI and APK Signature Scheme v2 certificate (`d1d2bf048c19942a24121fe1d8acc36d882cf4e47a47187357cb59c2e0b5b6c5`) match RC12. Both pass 16 KiB ZIP and ARM64 ELF PT_LOAD alignment, embedded RC13 commit and tag checks, SQLite integrity and foreign-key checks, and all 1,074 starter r37 payloads (`2899761501148b6d0bb6928ce82dd103994d2f7f58fa5259d1b0d761636ced88`, including `romaji/japanese-romaji.json`). Private Android build scratch was removed immediately after verification. Device installation and runtime checks remain open. RC13 packages (`app/.artifacts/candidates/0.1.5-rc.13/android/`)
 
 | APK | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -26,7 +26,7 @@ Both ARM64 debug APKs come from clean tag `v0.1.5-rc.13` (`0c7754cda623fa569dc1b
 
 ### Stabilization candidate 0.1.5-rc.12
 
-Both ARM64 debug APKs come from clean tag `v0.1.5-rc.12` (`c5c373f53243952f51dc1fe74ec32e7c35d1d431`). Package identity (`org.typologue.desktop`), version `0.1.5` (`1005`), minimum SDK 30, target SDK 36, ARM64 ABI and APK Signature Scheme v2 certificate (`d1d2bf048c19942a24121fe1d8acc36d882cf4e47a47187357cb59c2e0b5b6c5`) match RC11. Both pass 16 KiB ZIP and ELF PT_LOAD alignment, embedded frontend asset verification (10 Web and 47 Flutter staged assets), SQLite integrity and foreign-key checks, and all 1,073 starter r36 payloads (`3cd0b96f0713e9f8e5a592ff4cc5f2947372d209906f86e413589ab5a48807bf`). All 976 prior WAVs and six prior MP3s match RC11 byte for byte, and all 65 added Japanese café WAVs decode cleanly as 48 kHz 16-bit mono PCM. [Build and verification records](../app/.artifacts/candidates/0.1.5-rc.12/android/)
+Both ARM64 debug APKs come from clean tag `v0.1.5-rc.12` (`c5c373f53243952f51dc1fe74ec32e7c35d1d431`). Package identity (`org.typologue.desktop`), version `0.1.5` (`1005`), minimum SDK 30, target SDK 36, ARM64 ABI and APK Signature Scheme v2 certificate (`d1d2bf048c19942a24121fe1d8acc36d882cf4e47a47187357cb59c2e0b5b6c5`) match RC11. Both pass 16 KiB ZIP and ELF PT_LOAD alignment, embedded frontend asset verification (10 Web and 47 Flutter staged assets), SQLite integrity and foreign-key checks, and all 1,073 starter r36 payloads (`3cd0b96f0713e9f8e5a592ff4cc5f2947372d209906f86e413589ab5a48807bf`). All 976 prior WAVs and six prior MP3s match RC11 byte for byte, and all 65 added Japanese café WAVs decode cleanly as 48 kHz 16-bit mono PCM. Build and verification records (`app/.artifacts/candidates/0.1.5-rc.12/android/`)
 
 | APK | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -37,7 +37,7 @@ Static APK qualification passed; physical device installation, in-place update a
 
 ### Stabilization candidate 0.1.5-rc.11
 
-Both ARM64 debug APKs came from the clean `897543feecbfe65617743f33778a247ddedcec85` tag. Their identity, version code and APK Signature Scheme v2 certificate match RC10. Both pass ZIP and ELF 16 KiB alignment and contain the exact Linux-verified starter r35 manifest and all 1,008 payloads. Both SQLite databases passed integrity checks, and all 982 audio files match the corresponding RC10 APKs byte for byte. [Build and verification records](../app/.artifacts/candidates/0.1.5-rc.11/android/)
+Both ARM64 debug APKs came from the clean `897543feecbfe65617743f33778a247ddedcec85` tag. Their identity, version code and APK Signature Scheme v2 certificate match RC10. Both pass ZIP and ELF 16 KiB alignment and contain the exact Linux-verified starter r35 manifest and all 1,008 payloads. Both SQLite databases passed integrity checks, and all 982 audio files match the corresponding RC10 APKs byte for byte. Build and verification records (`app/.artifacts/candidates/0.1.5-rc.11/android/`)
 
 | APK | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -196,7 +196,7 @@ The Android 11 x86-64 probe with the updated bridge translated `Please close the
 
 ## Managed neural speech
 
-The NDK built the CPU Sherpa-ONNX v1.12.20 bridge with ONNX Runtime 1.17.1 for ARM64 and x86-64. The combined speech and translation shared-library probes resolved both runtimes for both ABIs with 16 KiB load-segment alignment. A Web x86-64 debug APK built with both runtime archives. [Mobile runtime setup](../app/README.md#mobile-offline-neural-speech)
+The NDK built the CPU Sherpa-ONNX v1.12.20 bridge with ONNX Runtime 1.17.1 for ARM64 and x86-64. The combined speech and translation shared-library probes resolved both runtimes for both ABIs with 16 KiB load-segment alignment. A Web x86-64 debug APK built with both runtime archives. Mobile runtime setup (`typologue-app: README.md#mobile-offline-neural-speech`)
 
 An early APK aborted when ONNX Runtime raised a cancellation exception. The Android archive now preserves the original compiler objects and their unwind tables while renaming third-party symbols shared with the translation runtime. The combined libraries contain one C++ exception runtime and unwind records for both bridge entry points. The x86-64 Android probe returned errors for a malformed graph and an expired deadline and exited normally in both cases.
 
@@ -208,15 +208,15 @@ The initial 15-second budget expired on this software-emulated CPU, and the app 
 
 ### Korean eSpeak frontend
 
-The optional Korean builds for ARM64 and x86-64 passed the native links and the 16 KiB segment checks. The x86-64 Web APK with starter revision 31 passed signature and ZIP alignment verification. Its WebView assets include the licenses from the pinned eSpeak NG and Piper phonemizer sources. The full mobile build also verifies that the shared PCM variation check is available in Android's neural speech provider. [Mobile build](../app/README.md#korean-voices-in-mobile-builds)
+The optional Korean builds for ARM64 and x86-64 passed the native links and the 16 KiB segment checks. The x86-64 Web APK with starter revision 31 passed signature and ZIP alignment verification. Its WebView assets include the licenses from the pinned eSpeak NG and Piper phonemizer sources. The full mobile build also verifies that the shared PCM variation check is available in Android's neural speech provider. Mobile build (`typologue-app: README.md#korean-voices-in-mobile-builds`)
 
 The signed Web build opened the Android 11 system Files picker in airplane mode. Selecting `korean-voice.typovoice.tar` displayed Mimic 3 KSS Korean, its 63,713,280-byte archive size and its 63,697,973-byte installation estimate. The preview reported a configured runner and left the permanent deletion switch off. A generic app-level error banner was also visible; the picker returned this preview successfully. The run stopped at the import review. [Korean voice import review](android/web-korean-neural-voice-import-portrait.png)
 
-On the offline Android 11 x86-64 emulator, a native phonemizer probe converted the Mimic 3 greeting to IPA. It rejected missing, empty and corrupt phonemizer trees and reproduced the exact original IPA after loading the valid tree again in the same process. A whole-model synthesis probe reached the 210-second test deadline on the software CPU and returned zero audio. The same mobile bridge on native Linux synthesized real Korean Mimic 3 and English VCTK at 22.05 kHz with repeated loads and recovery. Korean playback inside Typologue still needs a device run. [Korean voice archive](../app/README.md#korean-mimic-3)
+On the offline Android 11 x86-64 emulator, a native phonemizer probe converted the Mimic 3 greeting to IPA. It rejected missing, empty and corrupt phonemizer trees and reproduced the exact original IPA after loading the valid tree again in the same process. A whole-model synthesis probe reached the 210-second test deadline on the software CPU and returned zero audio. The same mobile bridge on native Linux synthesized real Korean Mimic 3 and English VCTK at 22.05 kHz with repeated loads and recovery. Korean playback inside Typologue still needs a device run. Korean voice archive (`typologue-app: README.md#korean-mimic-3`)
 
 ## Local language models
 
-The NDK built linked llama.cpp archives for ARM64 and x86-64. A combined shared library containing llama.cpp, CTranslate2 and Sherpa-ONNX resolved all three native interfaces with one C++ exception runtime and 16 KiB load-segment alignment. The x86-64 Web debug APK and ARM64 Flutter debug APK passed signing and alignment checks with all three runtimes. [Build and model import](../app/README.md#mobile-offline-language-models)
+The NDK built linked llama.cpp archives for ARM64 and x86-64. A combined shared library containing llama.cpp, CTranslate2 and Sherpa-ONNX resolved all three native interfaces with one C++ exception runtime and 16 KiB load-segment alignment. The x86-64 Web debug APK and ARM64 Flutter debug APK passed signing and alignment checks with all three runtimes. Build and model import (`typologue-app: README.md#mobile-offline-language-models`)
 
 The Android 11 x86-64 emulator loaded the published Qwen2.5 0.5B Q4_K_M weights in airplane mode. Cancellation during decode returned an interruption with zero output in 0.73 seconds. A subsequent arithmetic prompt on the same model handle returned the expected `4`. That probe took 213 seconds under software CPU emulation. Device latency and memory acceptance remain open.
 

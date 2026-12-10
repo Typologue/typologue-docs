@@ -1,6 +1,6 @@
 # iOS build verification
 
-The iOS and iPadOS build uses the same staged Web or Flutter UI and starter pack as the other native hosts. Tauri's Xcode configuration links `AVFAudio`, `GameController`, `Network`, `Security` and `UniformTypeIdentifiers`, sets iPhone and iPad orientations, and includes the `assets/` bundle resource directory. [iOS build instructions](../app/README.md#ios-and-ipados)
+The iOS and iPadOS build uses the same staged Web or Flutter UI and starter pack as the other native hosts. Tauri's Xcode configuration links `AVFAudio`, `GameController`, `Network`, `Security` and `UniformTypeIdentifiers`, sets iPhone and iPad orientations, and includes the `assets/` bundle resource directory. iOS build instructions (`typologue-app: README.md#ios-and-ipados`)
 
 ## Cross-build checks
 
@@ -24,23 +24,23 @@ The ARM64 iOS 15 device build compiled the engine with the linked CTranslate2 an
 
 The Files picker resolves TAR by extension to support iOS 15. The shared importer regression exercised archive corruption, direction restrictions, private staging and receipt replay. The Linux core and backup suite passed 102 tests, with 11 opt-in cases skipped. The Android x86-64 Web APK rebuilt with the shared mobile build changes and passed signature and alignment checks. [Apple TAR type availability](https://developer.apple.com/documentation/uniformtypeidentifiers/uttypetararchive)
 
-An iPhone or iPad runtime test is still required for Files selection, Trash, in-place activation and actual OPUS-MT output. Use the same managed archive described in the build instructions and exercise Preview, Standard Study, cache reuse and inactive release removal in airplane mode. [Build instructions](../app/README.md#ios-and-ipados)
+An iPhone or iPad runtime test is still required for Files selection, Trash, in-place activation and actual OPUS-MT output. Use the same managed archive described in the build instructions and exercise Preview, Standard Study, cache reuse and inactive release removal in airplane mode. Build instructions (`typologue-app: README.md#ios-and-ipados`)
 
 The mobile bridge with model-defined source tags compiled for ARM64 iOS and both simulator architectures. The ARM64 iOS device probe linked the updated translation archive alongside the speech runtime. The two simulator link checks reached missing system export tables in the partial simulator SDK. [Tagged model format](../design/architecture/storage-and-backup.md#31-published-pack-and-local-installation-formats)
 
 ## Managed neural speech
 
-The patched Sherpa-ONNX v1.12.20 bridge and ONNX Runtime 1.17.1 compiled for the ARM64 device and both simulator architectures. A strict iOS 15 ARM64 Mach-O probe linked the speech and translation archives together, including their separate native dependency symbols. The ARM64 Rust shell probe linked both providers and the Files picker while allowing the eight Swift symbols supplied by Xcode. Both simulator Rust targets compiled. The simulator link requires a complete Xcode SDK. [Mobile runtime setup](../app/README.md#mobile-offline-neural-speech)
+The patched Sherpa-ONNX v1.12.20 bridge and ONNX Runtime 1.17.1 compiled for the ARM64 device and both simulator architectures. A strict iOS 15 ARM64 Mach-O probe linked the speech and translation archives together, including their separate native dependency symbols. The ARM64 Rust shell probe linked both providers and the Files picker while allowing the eight Swift symbols supplied by Xcode. Both simulator Rust targets compiled. The simulator link requires a complete Xcode SDK. Mobile runtime setup (`typologue-app: README.md#mobile-offline-neural-speech`)
 
 On Linux, the same bridge synthesized 22.05 kHz PCM from an English VCTK model and returned errors for a damaged tokenizer, an invalid graph, insufficient output capacity, and an expired deadline. iPhone and iPad acceptance remains pending for Files selection, exact-release preview and Study playback, update and deactivation in place, and removal of the inactive release.
 
-The optional eSpeak build of the pinned Sherpa-ONNX runtime cross-built for arm64 iOS 15 with the iPhoneOS 16.5 SDK. The standalone and combined Mach-O probes linked the lexicon and eSpeak entry points, including the CTranslate2 runtime in the combined probe. The arm64 Rust shell also cross-checked with the optional eSpeak archive selected. Files import and Korean playback on iPhone and iPad still need device verification. [Mobile Korean voices](../app/README.md#korean-voices-in-mobile-builds)
+The optional eSpeak build of the pinned Sherpa-ONNX runtime cross-built for arm64 iOS 15 with the iPhoneOS 16.5 SDK. The standalone and combined Mach-O probes linked the lexicon and eSpeak entry points, including the CTranslate2 runtime in the combined probe. The arm64 Rust shell also cross-checked with the optional eSpeak archive selected. Files import and Korean playback on iPhone and iPad still need device verification. Mobile Korean voices (`typologue-app: README.md#korean-voices-in-mobile-builds`)
 
 ## Local language models
 
 The linked llama.cpp runtime built for ARM64 devices and both ARM64 and Intel simulators with iOS 15 as the deployment target. Standalone native links resolved the GGUF bridge and libC++. The ARM64 device Rust application archive built with llama.cpp, CTranslate2 and Sherpa-ONNX. A combined native probe linked all three runtimes with the UIKit lifecycle bridge and resolved the foreground, background and memory-warning notifications. The two simulator Rust archives built with all three runtimes, and native llama.cpp and CTranslate2 linked together on both simulator architectures.
 
-The Linux cross-toolchain lacks the Tauri Swift objects for a complete device app link and several framework exports needed for the combined simulator link. Physical iPhone and iPad inference, lifecycle delivery and memory use remain open. [Build and model import](../app/README.md#mobile-offline-language-models)
+The Linux cross-toolchain lacks the Tauri Swift objects for a complete device app link and several framework exports needed for the combined simulator link. Physical iPhone and iPad inference, lifecycle delivery and memory use remain open. Build and model import (`typologue-app: README.md#mobile-offline-language-models`)
 
 ## Study keyboard
 

@@ -11,7 +11,7 @@ Date: 2026-12-10. This report records a controlled `3 Models x 4 Harnesses` benc
   - `qwen3-4b`: `Qwen3-4B-Instruct-2507 Q4_K_M` (2.50 GB on disk, ~4.3 GiB peak RSS).
 - Benchmark tasks (31 gold cases across Japanese, Korean, and English):
   - Exp 1 — Contextual Word Sense Disambiguation (WSD): 14 gold target words from the 10 sentences in [contextual-linux-gold.json](contextual-linux-gold.json) and [contextual-r32-expansion.json](contextual-r32-expansion.json), each paired with realistic multi-sense distractors.
-  - Exp 2 — Faithful Sentence Translation: all 11 gold sentences from [sentence-translation.json](../design/fixtures/sentence-translation.json) (`ja-en` 4, `en-zh-CN` 4, `ko-en` 3), scored automatically on proper-name fidelity, exact numeral and zero-quantity preservation, and negation polarity.
+  - Exp 2 — Faithful Sentence Translation: all 11 gold sentences from [sentence-translation.json](sentence-translation.json) (`ja-en` 4, `en-zh-CN` 4, `ko-en` 3), scored automatically on proper-name fidelity, exact numeral and zero-quantity preservation, and negation polarity.
   - Exp 3 — Hard Idioms and Unfamiliar OOV Vocabulary: 6 high-difficulty items (`鍵をかける`, `猫をかぶる`, `推し活`, `電話を切る`, `눈치`, `ubiquitous`) scored on both exact reading/phonetics and contextual meaning.
 - Four progressive harness architectures:
   - `H0` (Current Monolithic Baseline): single JSON GBNF call with optional empty array `{"cards":[]}` escape hatch (for WSD) or plain single-shot translation prompt (for Translation).
